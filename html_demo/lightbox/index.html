@@ -56,7 +56,7 @@
                 </div>
             </div>
             <div class="p-8">
-                <img src="" alt="">
+                <img id="modal-image" src="../img/loading.gif" alt="loading">
             </div>
         </dialog>
     </section>
@@ -68,16 +68,17 @@
             const pictureArray = [];
             const closeButton = document.getElementById('close-dialog');
             let isModal = false;
-            var globalOrder = 0;
-
+            var globalOrder = 0; //updates upon first click to gallery image
+            const modalImage = document.getElementById('modal-image');
+            const loadingSrc = modalImage.src;
 
             //todo touch events
 
             const openDialog = ()=>{ dialog.showModal(); isModal = true; };
-            const closeDialog = ()=>{ dialog.close(); isModal = false; };
+            const closeDialog = ()=>{ dialog.close(); isModal = false; populateDialog(loadingSrc); };
 
             const populateDialog = (source=null, order=null)=>{ 
-                const image = dialog.querySelector('img');
+                const image = modalImage;
                 image.src = source;
                 image.alt = 'flower';
                 image.width = '250';
@@ -125,7 +126,8 @@
                 pictureArray.push(
                     {
                         order : Number(pic.getAttribute('data-gallery-order')),
-                        source : pic.querySelector('img').src 
+                        source : pic.querySelector('img').src,
+                        //alt name essentially aria
                     }
                 )
                 //add eventlistener on click
