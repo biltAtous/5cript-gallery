@@ -120,15 +120,16 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 	// override default attributes with user attributes
 	$gallery_atts = shortcode_atts(
 		array(
-			'title' => 'Gallery 5cript',
+			'id' => 99,
 		), $atts, $tag
 	);
 
-
-    return esc_html( $gallery_atts['id'] );
+    return esc_html( 'id is : ' . $gallery_atts['id'] );
 }
 
-
+add_action('admin_init', function(){
+    gallery_shortcode_callback( ['id'=> 3,], null, 'gallery_shortcode');
+});
 
 /**
  * Central location to create all shortcodes.
