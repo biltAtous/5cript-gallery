@@ -36,6 +36,7 @@ function gallery_5cript_setup_db() {
         `shortcode` VARCHAR(200) NULL DEFAULT NULL, 
         `type` VARCHAR(200) NULL DEFAULT NULL ,
         `settings` JSON DEFAULT NULL,
+        `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)) $charset_collate; ";
 
     dbDelta( $sql_gallery_table );
@@ -68,9 +69,73 @@ function gallery_5cript_menu(){
         null,
         plugin_dir_url(__FILE__) . 'five.png',
     4 );    
+
+
+
+    add_submenu_page(
+        plugin_dir_path(__FILE__) . 'manage.php',
+        'new gallery',
+        'new',
+        'administrator',
+        'new',
+        'new_gallery'
+    );
+    
 }
 add_action('admin_menu', 'gallery_5cript_menu');
-    
+
+
+function new_gallery(){
+    require_once( plugin_dir_path(__FILE__) . 'new.php' );
+}
+
+
+function new_gallery_record_admin_action()
+{
+    // Do your stuff here
+    global $wpdb;
+
+    require_once( ABSPATH . 'wp-admin/includes/upgrade.php');
+    // $txt = $_REQUEST['data'];
+    $text = $_POST['title'];
 
 
 
+    $query = $wpdb->get_results(" INSERT INTO `wp_gallery_5cript` (`name`) VALUES ('$text') ", OBJECT);
+
+    wp_redirect( $_SERVER['HTTP_REFERER'] );
+    exit();
+}
+
+add_action( 'admin_post_gallery5criptnewaction', 'new_gallery_record_admin_action' );
+
+
+function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
+    // do something to $content
+    // always return
+
+    // normalize attribute keys, lowercase
+	$atts = array_change_key_case( (array) $atts, CASE_LOWER );
+
+	// override default attributes with user attributes
+	$gallery_atts = shortcode_atts(
+		array(
+			'title' => 'Gallery 5cript',
+		), $atts, $tag
+	);
+
+
+    return esc_html( $gallery_atts['id'] );
+}
+
+
+
+/**
+ * Central location to create all shortcodes.
+ */
+function gallery_5cript_shortcodes_init() {
+    if(!shortcode_exists('gallery_shortcode')){
+        add_shortcode('gallery_shortcode', 'gallery_shortcode_callback');
+    }
+}
+add_action( 'init', 'gallery_5cript_shortcodes_init' );
