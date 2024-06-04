@@ -57,9 +57,10 @@ function gallery_5cript_setup_db() {
 add_action( 'init', 'gallery_5cript_setup_db' );
 
 
-
-
-
+/**
+ * 
+ *  Admin Menus and Submenus
+ */
 function gallery_5cript_menu(){
     add_menu_page( 
         'Gallery5script', 
@@ -80,15 +81,30 @@ function gallery_5cript_menu(){
         'new',
         'new_gallery'
     );
-    
+
+    add_submenu_page(
+        plugin_dir_path(__FILE__) . 'manage.php',
+        'edit gallery',
+        'edit',
+        'administrator',
+        'edit',
+        'edit_gallery'
+    );
 }
 add_action('admin_menu', 'gallery_5cript_menu');
 
-
+/**
+ * callback function for submenu
+ */
 function new_gallery(){
     require_once( plugin_dir_path(__FILE__) . 'new.php' );
 }
-
+/**
+ * callback function for submenu
+ */
+function edit_gallery(){
+    require_once( plugin_dir_path(__FILE__) . 'edit.php' );
+}
 
 function new_gallery_record_admin_action()
 {
@@ -99,9 +115,8 @@ function new_gallery_record_admin_action()
     // $txt = $_REQUEST['data'];
     $text = $_POST['title'];
 
-
-
-    $query = $wpdb->get_results(" INSERT INTO `wp_gallery_5cript` (`name`) VALUES ('$text') ", OBJECT);
+    $gallery_table = $wpdb->prefix . "gallery_5cript";
+    $query = $wpdb->get_results(" INSERT INTO `$gallery_table` (`name`) VALUES ('$text') ", OBJECT);
 
     wp_redirect( $_SERVER['HTTP_REFERER'] );
     exit();
@@ -127,9 +142,6 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
     return esc_html( 'id is : ' . $gallery_atts['id'] );
 }
 
-add_action('admin_init', function(){
-    gallery_shortcode_callback( ['id'=> 3,], null, 'gallery_shortcode');
-});
 
 /**
  * Central location to create all shortcodes.

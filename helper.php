@@ -1,51 +1,33 @@
 <?php
 
 
-// function doesRandomHexExist($hex){
-//     global $wpdb;
-//     $gallery_table = $wpdb->prefix . "gallery_5cript";
-//     $query = $wpdb->get_results( " SELECT `match_id` FROM `$gallery_table` WHERE `shortcode` LIKE '".$hex."' " , OBJECT);
-//     return (count((array)$query)) ? true : false;
-// }
+function create_gallery_card_backend($id){
+    global $wpdb;
+    $gallery_table = $wpdb->prefix . "gallery_5cript";
 
-// function randomHexGenerator($numberOfDigits){
-// 	$outputCode = array();
-// 	for($index = 0 ; $index < $numberOfDigits ; $index++){ //iterate n-input times
-// 		//8 OR MORE DIGITS
-// 		if($numberOfDigits >= 8){  
-// 			if(in_array($index, [1, 2])){
-// 				$value = random_int(10,15); //force to be letter for the 2nd 3rd
-// 			}else{
-// 				$value = random_int(0,15); //hex 0-9
-// 			}
-// 		}else{
-//             $value = random_int(0,15); //hex 0-9
-//         }
-// 		//hex 10-15 aka a-f
-// 		if($value > 9){
-// 			switch ($value) {
-// 				case 10:
-// 					$value = 'a';
-// 					break;
-// 				case 11:
-// 					$value = 'b';
-// 					break;
-// 				case 12:
-// 					$value = 'c';
-// 					break;
-// 				case 13:
-// 					$value = 'd';
-// 					break;
-// 				case 14:
-// 					$value = 'e';
-// 					break;
-// 				case 15:
-// 					$value = 'f';
-// 					break;
-// 			}
-// 		}
-// 		array_push($outputCode, strval($value)); //MAKE STRING AND PUSH TO ARRAY
-// 	}
-// 	$outputCode = implode('', $outputCode); //JOIN ARRAY AND RETURN
-// 	return $outputCode;
-// }
+    $query = $wpdb->get_results(" SELECT * FROM `$gallery_table` WHERE `id` LIKE $id ", OBJECT);
+    ?>
+    <section style="padding:8px; display:flex; flex-direction:row; gap:8px; flex-wrap:wrap;">
+        <?php
+    foreach($query as $item){
+        $title = $item->name;
+        $type = $item->type;
+        $created_at = $item->created_at;
+        ?>
+            <a href="?page=edit&id=<?php echo $id; ?>" style="padding:4px; max-width:320px; border-radius:12px; border:1px solid gray; display:flex; flex-direction:column; gap:8px; flex-wrap:wrap;">
+                <h1><?php echo $title ?></h1>
+                <h2><?php echo $type ?></h2>
+                <h3><?php echo $created_at ?></h3>
+            </a>
+
+        <?php
+
+    }
+    ?>
+    </section>
+    <?php
+
+
+    return ;
+
+}
