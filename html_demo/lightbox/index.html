@@ -6,40 +6,69 @@
     <title>LightBox</title>  
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* dialog {
-            border:0;
-            padding:0;
-  
-        }
-        dialog[open]::backdrop {
-            background-color: rgb(0 0 0 / 65%);
-        }
-        */
 
-        dialog[open] {
-            -webkit-animation: show 1s ease normal;
+
+
+        dialog{
+            animation: vanish 1s;
+            -webkit-animation: vanish 1s;
+
         }
-        @-webkit-keyframes show{
-            from {
-                transform: translateY(-110%);
-            }
-            to {
-                transform: translateY(0%);
-            }
+
+        dialog[open]{
+            animation: appear 1s;
+            -webkit-animation: appear 1s;
+        }
+
+        dialog[open]::backdrop{
+            background-color: rgb(240, 240, 240, 50%);
         }
         
+
         dialog.hide{
-            -webkit-animation: hide 1s ease normal;
-            
+            animation: vanish 1s;
+            -webkit-animation: vanish 1s;
         }
-        @-webkit-keyframes hide{
-            to {
-                transform: translateY(-110%);
+
+
+        @keyframes appear {
+            from{
+                opacity: 0;
+            }
+
+            to{
+                opacity: 1;
             }
         }
 
+        @-webkit-keyframes appear {
+            from{                
+                opacity: 0;
+            }
 
+            to{
+                opacity: 1;
+            }
+        }
 
+        @-webkit-keyframes vanish{
+            from{
+                opacity: 1;
+            }
+            to{
+                opacity: 0;
+            }
+        }
+
+    
+        @keyframes vanish{
+            from{
+                opacity: 1;
+            }
+            to{
+                opacity: 0;
+            }
+        }
 
     </style>
 </head>
@@ -50,25 +79,25 @@
         <div class="gallery p-8">
             <h1 class="text-2xl text-center p-4">LightBox</h1>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <picture class="cursor-pointer" data-gallery-order="0">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="0">
                     <img class="object-cover object-center aspect-square" src="../img/flower1.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="1">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="1">
                     <img class="object-cover object-center aspect-square" src="../img/flower2.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="2">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="2">
                     <img class="object-cover object-center aspect-square" src="../img/flower3.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="3">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="3">
                     <img class="object-cover object-center aspect-square" src="../img/flower4.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="4">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="4">
                     <img class="object-cover object-center aspect-square" src="../img/flower5.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="5">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="5">
                     <img class="object-cover object-center aspect-square" src="../img/flower6.jpg" alt="flower">
                 </picture>
-                <picture class="cursor-pointer" data-gallery-order="6">
+                <picture class="cursor-pointer shadow-lg" data-gallery-order="6">
                     <img class="object-cover object-center aspect-square" src="../img/flower7.jpg" alt="flower">
                 </picture>
             </div>
@@ -76,7 +105,7 @@
     </section>
 
     <section>
-        <dialog id="lightbox-modal">
+        <dialog id="lightbox-modal" >
             <div class="w-18 h-18 bg-white fixed rounded-full top-10 right-10 cursor-pointer flex justify-center items-center">
                 <div id="close-dialog" class="w-12 h-12 border-4 border-black rounded-full relative flex justify-center items-center">                  
                     <div class="w-[95%] h-2 rounded-full bg-black rotate-45 absolute"></div>
@@ -91,7 +120,9 @@
 
     <footer>
         <script>
-            const dialog = document.getElementById('lightbox-modal');
+            
+            //const dialog = document.getElementById('lightbox-modal');
+            const dialog = document.querySelector("dialog");
             const pictures = document.querySelectorAll('picture');
             const pictureArray = [];
             const closeButton = document.getElementById('close-dialog');
@@ -104,20 +135,22 @@
 
             const openDialog = ()=>{ 
                 isModal = true;
+                dialog.showModal(); 
                 if(dialog.classList.contains('hide')){
                     dialog.classList.remove('hide');
                 }
-                dialog.showModal(); 
             };
-            const closeDialog = ()=>{ 
-                isModal = false; 
-                if(!dialog.classList.contains('hide')){
-                    dialog.classList.add('hide'); //animation
-                }
+            const closeDialog = () => {
+                isModal = false;
+
+                dialog.classList.add('hide');
                 setTimeout(()=>{
                     populateDialog(loadingSrc); 
-                    dialog.close(); 
+                    dialog.close();
                 }, 1000);
+                
+
+    
             };
 
             const populateDialog = (source=null, order=null)=>{ 
@@ -149,15 +182,16 @@
 
             dialog.addEventListener('click', (e)=>{
                 const doesTouchOutside = (e.target === dialog) ? false : true;
+                console.log(doesTouchOutside)
                 if(!doesTouchOutside){
                     closeDialog();
                 };
             });
 
-            //dialog.addEventListener('close', (e)=>{
+            dialog.addEventListener('close', (e)=>{
                 //for good measure
-            //    closeDialog();
-            //});
+                closeDialog();
+            });
 
             closeButton.addEventListener('click', (e)=>{
                 closeDialog();
@@ -178,8 +212,8 @@
                     //openDialog();
                     const source = e.target.src;
                     globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
-                    openDialog();
                     populateDialog(source);
+                    openDialog();
                 })
             });
 
@@ -194,13 +228,11 @@
                         globalOrder = (globalOrder -1 < 0 )? pictureArray.length - 1 : globalOrder - 1 ;
                         move(globalOrder);
                     }
-                    else if(key == 'ArrowDown' || key == 'ArrowUp'){
-                        e.preventDefault();
-                    }else if(key == 'Escape'){
+                    else if(key == "Escape"){
                         e.preventDefault();
                         closeDialog();
                     }
-                
+               
                 }
             });
 

@@ -33,7 +33,6 @@ function gallery_5cript_setup_db() {
     $sql_gallery_table = "CREATE TABLE IF NOT EXISTS $gallery_table (
         `id` INT(200) UNSIGNED NOT NULL AUTO_INCREMENT ,
         `name` VARCHAR(200) NULL NOT NULL, 
-        `shortcode` VARCHAR(200) NULL DEFAULT NULL, 
         `type` VARCHAR(200) NULL DEFAULT NULL ,
         `settings` JSON DEFAULT NULL,
         `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -113,10 +112,11 @@ function new_gallery_record_admin_action()
 
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php');
     // $txt = $_REQUEST['data'];
-    $text = $_POST['title'];
+    $text = isset($_POST['title'])? $_POST['title'] : '';
+    $type = isset($_POST['type'])? $_POST['type'] : '';
 
     $gallery_table = $wpdb->prefix . "gallery_5cript";
-    $query = $wpdb->get_results(" INSERT INTO `$gallery_table` (`name`) VALUES ('$text') ", OBJECT);
+    $query = $wpdb->get_results(" INSERT INTO `$gallery_table` (`name`, `type`) VALUES ('$text', '$type') ", OBJECT);
 
     wp_redirect( $_SERVER['HTTP_REFERER'] );
     exit();
@@ -152,3 +152,13 @@ function gallery_5cript_shortcodes_init() {
     }
 }
 add_action( 'init', 'gallery_5cript_shortcodes_init' );
+
+
+
+add_action( 'admin_enqueue_scripts', 'add_media_script' );
+
+function add_media_script( $hook_suffix ) {
+
+  wp_enqueue_media();
+
+}
