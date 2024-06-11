@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+dialog{
+    animation: vanish 1s forwards;
+    -webkit-animation: vanish 1s forwards;
+}
+
+dialog:not([open]){
+    animation: vanish 1s forwards;
+    -webkit-animation: vanish 1s forwards;
+}
+dialog[open]{
+    animation: appear 1s forwards;
+    -webkit-animation: appear 1s forwards;
+}
+
+dialog[open]::backdrop{
+    background-color: rgb(240, 240, 240, 50%);
+}
+
+
+dialog.hide{
+    animation: vanish 1s forwards;
+    -webkit-animation: vanish 1s forwards;
+}
+
+
+@keyframes appear {
+    from{
+        display:none;
+        opacity: 0;
+    }
+
+    to{
+        display:block;
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes appear {
+    from{             
+        display:none;              
+        opacity: 0;
+    }
+
+    to{
+        display:block;
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes vanish{
+    from{
+        display:block;
+        opacity: 1;
+    }
+    to{
+        display:none;              
+        opacity: 0;
+    }
+}
+
+
+@keyframes vanish{
+    from{
+        display:block;
+        opacity: 1;
+    }
+    to{
+        display:none;    
+        opacity: 0;
+    }
+}
