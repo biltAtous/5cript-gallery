@@ -10,14 +10,17 @@
 
 
         dialog{
-            animation: vanish 1s;
-            -webkit-animation: vanish 1s;
-
+            animation: vanish 1s forwards;
+            -webkit-animation: vanish 1s forwards;
         }
-
+        
+        dialog:not([open]){
+            animation: vanish 1s forwards;
+            -webkit-animation: vanish 1s forwards;
+        }
         dialog[open]{
-            animation: appear 1s;
-            -webkit-animation: appear 1s;
+            animation: appear 1s forwards;
+            -webkit-animation: appear 1s forwards;
         }
 
         dialog[open]::backdrop{
@@ -26,36 +29,42 @@
         
 
         dialog.hide{
-            animation: vanish 1s;
-            -webkit-animation: vanish 1s;
+            animation: vanish 1s forwards;
+            -webkit-animation: vanish 1s forwards;
         }
 
 
         @keyframes appear {
             from{
+                display:none;
                 opacity: 0;
             }
 
             to{
+                display:block;
                 opacity: 1;
             }
         }
 
         @-webkit-keyframes appear {
-            from{                
+            from{             
+                display:none;              
                 opacity: 0;
             }
 
             to{
+                display:block;
                 opacity: 1;
             }
         }
 
         @-webkit-keyframes vanish{
             from{
+                display:block;
                 opacity: 1;
             }
             to{
+                display:none;              
                 opacity: 0;
             }
         }
@@ -63,9 +72,11 @@
     
         @keyframes vanish{
             from{
+                display:block;
                 opacity: 1;
             }
             to{
+                display:none;    
                 opacity: 0;
             }
         }
@@ -134,24 +145,29 @@
             //todo touch events
 
             const openDialog = ()=>{ 
-                isModal = true;
-                dialog.showModal(); 
-                if(dialog.classList.contains('hide')){
-                    dialog.classList.remove('hide');
-                }
+                if(!isModal){
+                    if(dialog.classList.contains('hide')){
+                        dialog.classList.remove('hide');
+                    }
+                    dialog.showModal();
+                } 
             };
             const closeDialog = () => {
-                isModal = false;
-
-                dialog.classList.add('hide');
-                setTimeout(()=>{
-                    populateDialog(loadingSrc); 
-                    dialog.close();
-                }, 1000);
+                if(isModal){
+                    dialog.classList.add('hide');
+                    setTimeout(()=>{
+                        dialog.close();
+                        isModal = false;
+                        populateDialog(loadingSrc); 
+                    }, 1000);
+                }
                 
-
-    
             };
+            
+            dialog.addEventListener('animationend', ()=>{
+                //finish of animation when it OPENS
+                isModal = true;
+            });
 
             const populateDialog = (source=null, order=null)=>{ 
                 const image = modalImage;
@@ -182,7 +198,6 @@
 
             dialog.addEventListener('click', (e)=>{
                 const doesTouchOutside = (e.target === dialog) ? false : true;
-                console.log(doesTouchOutside)
                 if(!doesTouchOutside){
                     closeDialog();
                 };
