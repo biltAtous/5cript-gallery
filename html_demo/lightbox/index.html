@@ -145,21 +145,19 @@
             //todo touch events
 
             const openDialog = ()=>{ 
-                if(!isModal){
-                    if(dialog.classList.contains('hide')){
-                        dialog.classList.remove('hide');
-                    }
-                    dialog.showModal();
-                } 
+                if(dialog.classList.contains('hide')){
+                    dialog.classList.remove('hide');
+                }
+                dialog.showModal(); 
             };
             const closeDialog = () => {
                 if(isModal){
+                    isModal = false;
                     dialog.classList.add('hide');
                     setTimeout(()=>{
-                        dialog.close();
-                        isModal = false;
                         populateDialog(loadingSrc); 
-                    }, 1000);
+                        dialog.close();
+                    }, 900);
                 }
                 
             };
