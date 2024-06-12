@@ -659,6 +659,10 @@ video {
   inset: -0.25rem;
 }
 
+.bottom-12 {
+  bottom: 3rem;
+}
+
 .end-1 {
   inset-inline-end: 0.25rem;
 }
@@ -669,6 +673,10 @@ video {
 
 .right-2 {
   right: 0.5rem;
+}
+
+.right-8 {
+  right: 2rem;
 }
 
 .top-10 {
@@ -738,22 +746,6 @@ video {
 
 .mt-2 {
   margin-top: 0.5rem;
-}
-
-.mt-12 {
-  margin-top: 3rem;
-}
-
-.mt-1 {
-  margin-top: 0.25rem;
-}
-
-.mt-8 {
-  margin-top: 2rem;
-}
-
-.mb-4 {
-  margin-bottom: 1rem;
 }
 
 .box-border {
@@ -893,6 +885,10 @@ video {
 
 .max-w-\[1280px\] {
   max-width: 1280px;
+}
+
+.max-w-md {
+  max-width: 28rem;
 }
 
 .flex-shrink {
@@ -1761,10 +1757,6 @@ video {
   border-radius: 9999px;
 }
 
-.rounded-lg {
-  border-radius: 0.5rem;
-}
-
 .rounded-b {
   border-bottom-right-radius: 0.25rem;
   border-bottom-left-radius: 0.25rem;
@@ -1831,12 +1823,12 @@ video {
   border-width: 1px;
 }
 
-.border-4 {
-  border-width: 4px;
-}
-
 .border-2 {
   border-width: 2px;
+}
+
+.border-4 {
+  border-width: 4px;
 }
 
 .border-x {
@@ -2022,16 +2014,16 @@ video {
      object-position: center;
 }
 
+.p-2 {
+  padding: 0.5rem;
+}
+
 .p-4 {
   padding: 1rem;
 }
 
 .p-8 {
   padding: 2rem;
-}
-
-.p-2 {
-  padding: 0.5rem;
 }
 
 .px-4 {
@@ -2565,6 +2557,20 @@ video {
 
 dialog[open]::backdrop{
   background-color: rgba(97, 97, 97, 0.6);
+}
+
+/* input[type=checkbox]:checked+label{
+    border: 5px solid blue;
+    transform: scale(1.8);
+} */
+
+label:has(input[type=checkbox]:checked) {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  border: 4px solid #17bc91;
+  background: transparent;
+  margin: 0px;
 }
 
 @media (min-width: 640px) {

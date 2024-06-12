@@ -50,16 +50,16 @@ function get_all_attachments(){
     $query = $wpdb->get_results(" SELECT `ID` FROM $wp_posts WHERE `post_type` LIKE 'attachment' AND `post_status` LIKE 'inherit'; ", ARRAY_A);
     
 
-    return $query;
+    return array_reverse($query);  //newest first
 }
 
 
 function image_card($image_id){
         $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
     ?>
-        <label class="cursor-pointer shadow-lg relative gallery-image border-2">
-        <input class="absolute top-2 right-2" type="checkbox" name="id" value="<?php echo $image_id["ID"]; ; ?>" />
-            <img class="object-cover object-center max-h-[120px]" src="<?php echo $image_url; ?>" alt="image">
+        <label class="cursor-pointer shadow-lg relative gallery-image border-2" >
+            <input class="absolute top-2 right-2" type="checkbox" name="id" value="<?php echo $image_id["ID"]; ?>" />
+            <img loading="lazy" class="object-cover object-center max-h-[120px]" src="<?php echo $image_url; ?>" alt="image">
         </label>
 
 
@@ -71,14 +71,25 @@ function image_modal(){
     $image_ids = get_all_attachments();
     ?>
         <section class="p-8">
-            <button id="open-media-dialog" class="text-xl border p-4 shadow-lg">Add media</button>
-            <dialog id="media-dialog" class="p-8">
+            <class class="flex flex-row" style="gap:20px;">
+                <div class="max-w-md">
+                    <button id="open-media-dialog" class="text-xl border p-4 shadow-lg">Insert Media</button>
+                    <p>Already uploaded in<br> media gallery</p>
+                </div>
+                <div class="flex flex-col">
+                    <a class="text-xl border p-4 shadow-lg" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
+                    <p>Not yet in the media gallery</p>
+                </div>
+            </class>
+
+
+            <dialog id="media-dialog" class="p-8 relative">
 
                 <div class="flex justify-end">
                     <button id="close-dialog" class="p-2 px-4 border-2 text-2xl scale-75">X</button>
                 </div>
 
-                <div class="flex justify-center flex-row flex-wrap gap-4 py-8">
+                <div class="flex justify-start flex-row flex-wrap gap-4 py-8">
                     <?php 
                         foreach($image_ids as $id){
                             image_card($id);
@@ -86,9 +97,8 @@ function image_modal(){
                     ?>
                 </div>
 
-                <div class="flex justify-end">
-                    <button id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg">ADD</button>
-                </div>
+
+                <button id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg fixed bottom-12 right-8">ADD</button>
 
             </dialog>
         </section>

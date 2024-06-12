@@ -123,9 +123,8 @@ function edit_gallery(){
     require_once( plugin_dir_path(__FILE__) . 'edit.php' );
 }
 
-function new_gallery_record_admin_action()
-{
-    // Do your stuff here
+function new_gallery_record_admin_action(){
+
     global $wpdb;
 
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php');
