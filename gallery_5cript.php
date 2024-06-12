@@ -16,6 +16,11 @@
  */
 
 
+
+ if (!defined('PLUGIN_PATH')) {
+    define('PLUGIN_PATH', plugin_dir_url(__FILE__));
+}
+
  /**
  * Create tables
  */
@@ -56,6 +61,19 @@ function gallery_5cript_setup_db() {
 add_action( 'init', 'gallery_5cript_setup_db' );
 
 
+
+/**
+ * 
+ * Admin CSS
+ * 
+ * 
+ */
+
+function gallery_5cript_pluginStyles() {
+    wp_register_style('output_css',  plugin_dir_url(__FILE__) . 'output.css' );
+    wp_enqueue_style('output_css');
+}
+add_action( 'init', 'gallery_5cript_pluginStyles' );
 /**
  * 
  *  Admin Menus and Submenus

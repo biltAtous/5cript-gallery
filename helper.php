@@ -40,3 +40,86 @@ function get_gallery_images($id){
     return $query;
 
 }
+
+
+function get_all_attachments(){
+    $image_ids = [];
+    
+    global $wpdb;
+    $wp_posts = $wpdb->prefix . "posts";
+    $query = $wpdb->get_results(" SELECT `ID` FROM $wp_posts WHERE `post_type` LIKE 'attachment' AND `post_status` LIKE 'inherit'; ", ARRAY_A);
+    
+
+    return $query;
+}
+
+
+function image_card($image_id){
+        $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
+    ?>
+        <label class="cursor-pointer shadow-lg relative gallery-image border-2">
+        <input class="absolute top-2 right-2" type="checkbox" name="id" value="<?php echo $image_id["ID"]; ; ?>" />
+            <img class="object-cover object-center max-h-[120px]" src="<?php echo $image_url; ?>" alt="image">
+        </label>
+
+
+    <?php
+}
+
+
+function image_modal(){
+    $image_ids = get_all_attachments();
+    ?>
+        <section class="p-8">
+            <button id="open-media-dialog" class="text-xl border p-4 shadow-lg">Add media</button>
+            <dialog id="media-dialog" class="p-8">
+
+                <div class="flex justify-end">
+                    <button id="close-dialog" class="p-2 px-4 border-2 text-2xl scale-75">X</button>
+                </div>
+
+                <div class="flex justify-center flex-row flex-wrap gap-4 py-8">
+                    <?php 
+                        foreach($image_ids as $id){
+                            image_card($id);
+                        }
+                    ?>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg">ADD</button>
+                </div>
+
+            </dialog>
+        </section>
+        <script>
+            const openBtn = document.getElementById("open-media-dialog");
+            const dialog = document.querySelector('dialog#media-dialog');
+            const add = document.getElementById('add-media');
+            const imagesToAdd = [];
+            const closeDialog = document.getElementById("close-dialog");
+            
+            openBtn.addEventListener('click', ()=>{
+                dialog.showModal();
+            });
+            
+            add.addEventListener('click', ()=>{
+                const imgs = document.querySelectorAll('.gallery-image');
+                
+                imgs.forEach(img=>{
+                    const checkbox = img.querySelector('input');
+                    const checked = checkbox.checked;
+                    if(checked){
+                        imagesToAdd.push(checkbox.value);
+                    }
+                });
+                dialog.close();
+            });
+
+            closeDialog.addEventListener('click', ()=>{
+                dialog.close();
+            });
+
+        </script>
+    <?php   
+}

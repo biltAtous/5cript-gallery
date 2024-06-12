@@ -78,9 +78,7 @@ if(dialog){
                 }
             }
         }
-    }
-    
-    
+    };
     
     dialog.addEventListener('click', (e:any):void => {
         const doesTouchOutside = (e.target === dialog) ? false : true;
@@ -105,10 +103,10 @@ if(dialog){
             order: Number(pic.getAttribute('data-gallery-order')),
             source: pic?.querySelector('img').src,
             //alt name essentially aria
-        }
+        };
         pictureArray.push(
             imageItem
-        )
+        );
         //add eventlistener on click
         pic.addEventListener('click', (e:any):void => {
             //openDialog();
@@ -116,22 +114,18 @@ if(dialog){
             globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
             populateDialog(source);
             openDialog();
-        })
+        });
     });
     
     document.addEventListener('keydown', (e):void => {
         if (isModal) {
             const key = e.key;
             if (key == 'ArrowRight') {
-
                 globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
-                console.log(globalOrder);
                 move(globalOrder);
             }
             else if (key == 'ArrowLeft') {
                 globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
-                console.log(globalOrder);
-                
                 move(globalOrder);
             }
             else if (key == "Escape") {
