@@ -52,6 +52,7 @@ function gallery_5cript_setup_db() {
     $sql_gallery_media = "CREATE TABLE IF NOT EXISTS $gallery_table_media (
         `id` INT(200) UNSIGNED NOT NULL AUTO_INCREMENT ,
         `media_id` INT(200) NULL NOT NULL, 
+        `order` INT(200) UNSIGNED NULL, 
         `gallery_id` INT(200) NULL NOT NULL ,
         PRIMARY KEY (`id`)) $charset_collate; ";
 
@@ -140,6 +141,34 @@ function new_gallery_record_admin_action(){
 }
 
 add_action( 'admin_post_gallery5criptnewaction', 'new_gallery_record_admin_action' );
+
+
+function gallery5cript_insert_media_action(){
+
+    global $wpdb;
+
+    require_once( ABSPATH . 'wp-admin/includes/upgrade.php');
+    $ids = isset($_POST['ids']) ? $_POST['ids'] : [];
+    $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
+    $gallery_table = $wpdb->prefix . "gallery_5cript_media";
+
+    require_once( plugin_dir_path(__FILE__) . 'helper.php' );
+
+    $order = findMaxOrderInGallery($gallery_id);
+
+    foreach($ids as $id){
+        if($gallery_id){
+            $order += 1;
+            $query = $wpdb->get_results(" INSERT INTO `$gallery_table` (`media_id`, `order`, `gallery_id`) VALUES ('$id', '$order', '$gallery_id') ", OBJECT);
+        }
+    }
+    
+    wp_redirect( $_SERVER['HTTP_REFERER'] );
+    exit();
+}
+
+add_action( 'admin_post_gallery5cript_insert_media', 'gallery5cript_insert_media_action' );
+
 
 
 function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {

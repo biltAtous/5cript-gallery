@@ -40,7 +40,32 @@ function get_gallery_images($id){
     return $query;
 
 }
+function get_gallery_images_urls($id){
 
+    $images = [];
+    
+    global $wpdb;
+    $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
+    $query = $wpdb->get_results(" SELECT * FROM `$gallery_table_media` WHERE `gallery_id` LIKE $id ", ARRAY_A);
+
+    $urls = [];
+    foreach($query as $item){
+        $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
+        array_push($urls, $url);
+    }
+    return $urls;
+
+}
+
+function image_card_admin($url){
+    ?>
+        <div style="cursor:move;" class="shadow-lg relative gallery-image border" >
+            <img loading="lazy" class="object-cover object-center max-h-[120px]" src="<?php echo $url; ?>" alt="image">
+        </div>
+
+
+    <?php
+}
 
 function get_all_attachments(){
     $image_ids = [];
@@ -54,7 +79,7 @@ function get_all_attachments(){
 }
 
 
-function image_card($image_id){
+function image_card_modal($image_id){
         $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
     ?>
         <label class="cursor-pointer shadow-lg relative gallery-image border-2" >
@@ -67,7 +92,7 @@ function image_card($image_id){
 }
 
 
-function image_modal(){
+function image_modal_admin(){
     $image_ids = get_all_attachments();
     ?>
         <section class="p-8">
@@ -82,6 +107,7 @@ function image_modal(){
                 </div>
             </class>
 
+            
 
             <dialog id="media-dialog" class="p-8 relative">
 
@@ -92,37 +118,71 @@ function image_modal(){
                 <div class="flex justify-start flex-row flex-wrap gap-4 py-8">
                     <?php 
                         foreach($image_ids as $id){
-                            image_card($id);
+                            image_card_modal($id);
                         }
                     ?>
                 </div>
 
 
-                <button id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg fixed bottom-12 right-8">ADD</button>
-
+                <form id="form-media" method="POST" action="<?php echo admin_url( 'admin-post.php' ); ?>">
+                    <input type="hidden" name="action" value="gallery5cript_insert_media" />
+                    <input type="hidden" name="gallery_id" value="<?php echo $_GET['id']; ?>" />
+                    <input type="submit" value="ADD" id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg fixed bottom-12 right-8 cursor-pointer">
+                </form>
             </dialog>
         </section>
         <script>
             const openBtn = document.getElementById("open-media-dialog");
             const dialog = document.querySelector('dialog#media-dialog');
             const add = document.getElementById('add-media');
-            const imagesToAdd = [];
+            let imagesToAdd = [];
             const closeDialog = document.getElementById("close-dialog");
-            
+            const form = document.getElementById("form-media");
+
+            const createHiddenInput = (value)=>{
+                let inp = document.createElement('input');
+                inp.type = 'hidden';
+                inp.name = 'ids[]';
+                inp.value = value;
+                return inp;
+            } 
+
+            const injectToForm = (form, input)=>{
+                form.append(input);
+            }
+
+            const removeFromForm = (form, id)=>{
+                const inputs = form.querySelectorAll('input');
+                inputs.forEach(inp=>{
+                    if(inp.value === id){
+                        inp.remove();
+                    }
+                })
+            }
+
             openBtn.addEventListener('click', ()=>{
                 dialog.showModal();
+                const labels = dialog.querySelectorAll('label input');
+                imagesToAdd = [];
+                labels.forEach(lab=>{ 
+                    lab.addEventListener('click', (e)=>{
+                        let checked = e.target.checked;
+                        const imageId = e.target.value;
+                        if(checked){
+                            imagesToAdd.push(imageId);
+                            let inp = createHiddenInput(imageId);
+                            injectToForm(form, inp);
+                        }else{
+                            imagesToAdd.pop(imageId);
+                            removeFromForm(form, imageId);
+                        }   
+                    });
+                 });
             });
             
+
+
             add.addEventListener('click', ()=>{
-                const imgs = document.querySelectorAll('.gallery-image');
-                
-                imgs.forEach(img=>{
-                    const checkbox = img.querySelector('input');
-                    const checked = checkbox.checked;
-                    if(checked){
-                        imagesToAdd.push(checkbox.value);
-                    }
-                });
                 dialog.close();
             });
 
@@ -130,6 +190,25 @@ function image_modal(){
                 dialog.close();
             });
 
+
+
+
+
+
+
+            
         </script>
     <?php   
+}
+
+
+function findMaxOrderInGallery($gallery_id){
+    global $wpdb;
+    require_once( ABSPATH . 'wp-admin/includes/upgrade.php');    
+    $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `wp_gallery_5cript_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
+    $order = $query[0]["order"]; 
+    if($order !== NULL){
+        return intval($order);
+    }
+    return 0;
 }

@@ -7,10 +7,6 @@ dialog[open]::backdrop{
 }
 
 
-/* input[type=checkbox]:checked+label{
-    border: 5px solid blue;
-    transform: scale(1.8);
-} */
 
 
 label:has(input[type=checkbox]:checked) {
@@ -20,4 +16,5 @@ label:has(input[type=checkbox]:checked) {
     border: 4px solid #17bc91;
     background: transparent;
     margin: 0px;
+    transform: scale(0.9);
 }

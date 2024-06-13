@@ -9,8 +9,17 @@ if(isset($_GET['id'])){
     //case that has parameter so you get to edit the specific gallery
     $gallery_id = $_GET['id'];
     
-
-    image_modal();
+    $urls = get_gallery_images_urls($gallery_id);
+        ?>
+        <section class="flex flex-row flex-wrap gap-4 p-4">
+        <?php
+    foreach($urls as $url){
+        image_card_admin($url);
+    }
+        ?>
+        </section>
+        <?php
+    image_modal_admin();
 
     
 }else{
