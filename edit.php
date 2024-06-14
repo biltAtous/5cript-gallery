@@ -9,15 +9,80 @@ if(isset($_GET['id'])){
     //case that has parameter so you get to edit the specific gallery
     $gallery_id = $_GET['id'];
     
-    $urls = get_gallery_images_urls($gallery_id);
+    $image_objects = get_gallery_images_objects($gallery_id);
         ?>
-        <section class="flex flex-row flex-wrap gap-4 p-4">
+        <section class="p-4">
+            <div class="flex flex-row flex-wrap gap-4 dragdrop-container">
         <?php
-    foreach($urls as $url){
-        image_card_admin($url);
-    }
-        ?>
-        </section>
+            foreach($image_objects as $item){
+                $id = $item['id'];
+                $order = $item['order'];
+                $url = $item['url'];
+                image_card_admin($id, $order, $url);
+            }
+                ?>
+
+                <script>
+                    const draggables = document.querySelectorAll('[draggable="true"]');
+                    const container = document.querySelector('.dragdrop-container');
+                    draggables.forEach(draggable=>{
+                        draggable.addEventListener('dragstart',(e)=>{
+                            e.target.style.opacity = '70%';
+                            if(!e.target.classList.contains('dragging')){
+                                e.target.classList.add('dragging');
+                            }
+                        });
+                        draggable.addEventListener('dragend', (e)=>{
+                            e.target.style.opacity = '100%';
+                            if(e.target.classList.contains('dragging')){
+                                e.target.classList.remove('dragging');
+                            }
+                        });
+
+                    });
+                    if(container){
+                        container.addEventListener('dragover', (e)=>{
+                            e.preventDefault();
+                            const x = e.clientX;
+                            const y = e.clientY;
+                            console.log(x,y)
+                            const positionElement = repositionElement(container, x, y);
+                            // console.log('positionElement: ', positionElement);
+                            const draggable = document.querySelector('.dragging');
+                            if(positionElement == null){
+                                container.appendChild(draggable);
+                            }else{
+                                container.insertBefore(draggable, positionElement);
+                            }
+                            
+                        });
+                    }
+
+                    const repositionElement = (container, x, y)=>{
+                       const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')]
+                 
+                       return draggableElements.reduce((closest, child)=>{
+                        const box = child.getBoundingClientRect();
+                        // const offset = y - box.top - (box.height / 2);
+                        console.log(box)
+                        const offset = x - box.left - (box.width / 2);
+                        // if(offset < 0 && offset > closest.offset){
+                        if(offset > 0 && offset > closest.offset){
+
+                            return { offset: offset, element: child}
+                        }else{
+                            return closest;
+                        }
+                        // console.log(offsetX);
+                       },{offset: Number.NEGATIVE_INFINITY}).element
+
+                    }
+
+
+
+                </script> 
+            </div>
+    </section>
         <?php
     image_modal_admin();
 

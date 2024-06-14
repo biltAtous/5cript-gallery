@@ -40,29 +40,26 @@ function get_gallery_images($id){
     return $query;
 
 }
-function get_gallery_images_urls($id){
+function get_gallery_images_objects($id){
 
     $images = [];
     
     global $wpdb;
     $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
-    $query = $wpdb->get_results(" SELECT * FROM `$gallery_table_media` WHERE `gallery_id` LIKE $id ", ARRAY_A);
+    $query = $wpdb->get_results(" SELECT * FROM `$gallery_table_media` WHERE `gallery_id` LIKE $id ORDER BY `order` ASC ", ARRAY_A);
 
-    $urls = [];
+    $objects = [];
     foreach($query as $item){
         $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
-        array_push($urls, $url);
+        array_push($objects, ['id' => $item["id"], 'order' => $item["order"], 'url' => $url]);
     }
-    return $urls;
+    return $objects;
 
 }
 
-function image_card_admin($url){
+function image_card_admin($id, $order, $url){
     ?>
-        <div style="cursor:move;" class="shadow-lg relative gallery-image border" >
-            <img loading="lazy" class="object-cover object-center max-h-[120px]" src="<?php echo $url; ?>" alt="image">
-        </div>
-
+        <img draggable="true" data-id="<?php echo $id; ?>" data-order="<?php echo $order; ?>" loading="lazy" style="cursor:move;" class="shadow-lg relative dragdropelement border object-cover object-center max-h-[120px]" src="<?php echo $url; ?>" alt="image" />
 
     <?php
 }
