@@ -52,7 +52,7 @@ function get_gallery_images_objects($id){
     $objects = [];
     foreach($query as $item){
         $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
-        array_push($objects, ['id' => $item["id"], 'order' => $item["order"], 'url' => $url]);
+        array_push($objects, ['id' => $item["id"], 'order' => $item["order"], 'url' => $url, 'media_id' => $item['media_id']]);
     }
     return $objects;
 
@@ -60,7 +60,15 @@ function get_gallery_images_objects($id){
 
 function image_card_admin($id, $order, $url){
     ?>
-        <img draggable="true" data-id="<?php echo $id; ?>" data-order="<?php echo $order; ?>" loading="lazy" style="cursor:move;" class=" z-0 dragdropelement max-h-[120px]" src="<?php echo $url; ?>" alt="image" />
+        <img 
+        draggable="true" 
+        data-id="<?php echo $id; ?>" 
+        data-order="<?php echo $order; ?>" 
+        loading="lazy" 
+        class="object-cover object-center aspect-square cursor-move z-0 dragdropelement h-[120px] w-[120px]" 
+        src="<?php echo $url; ?>" 
+        alt="image" 
+        />
     <?php
 }
 
@@ -199,13 +207,29 @@ function image_modal_admin(){
 }
 
 
-function findMaxOrderInGallery($gallery_id){
+function find_max_order_in_gallery($gallery_id){
     global $wpdb;
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php');    
-    $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `wp_gallery_5cript_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
+    $table = $wpdb->prefix . `gallery_5cript_media`;
+    $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$table` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
     $order = $query[0]["order"]; 
     if($order !== NULL){
         return intval($order);
     }
     return 0;
+}
+
+
+function update_image_order($data){
+    global $wpdb;
+    require_once( ABSPATH . 'wp-admin/includes/upgrade.php');   
+    $table = $wpdb->prefix . 'gallery_5cript_media';
+    foreach($data as $item){
+        $id = $item['media_id'];
+        $order = $item['order'];
+        $query = $wpdb->get_results(" UPDATE $table SET `order`='$order' WHERE `media_id`='$id' ;  ", OBJECT);
+    }
+
+    return $query;
+
 }

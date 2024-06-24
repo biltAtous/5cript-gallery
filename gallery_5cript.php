@@ -154,7 +154,7 @@ function gallery5cript_insert_media_action(){
 
     require_once( plugin_dir_path(__FILE__) . 'helper.php' );
 
-    $order = findMaxOrderInGallery($gallery_id);
+    $order = find_max_order_in_gallery($gallery_id);
 
     foreach($ids as $id){
         if($gallery_id){
@@ -207,4 +207,31 @@ function add_media_script( $hook_suffix ) {
 
   wp_enqueue_media();
 
+}
+
+
+add_action( 'wp_ajax_save_images', 'save_images' );
+function save_images(){
+
+    if( 
+		! isset( $_REQUEST['nonce'] ) or 
+       	! wp_verify_nonce( $_REQUEST['nonce'], 'save_images_nonce' ) 
+    ) {
+    	wp_send_json_error( "You are not allowed for this!", 403 );
+  	}
+
+
+	if(isset($_POST['data'])){
+        require_once( plugin_dir_path(__FILE__) . 'helper.php' );
+		$data = $_POST['data'];	
+        $query = update_image_order($data);
+	
+    }
+
+    if(empty($query) || $query == [] ){
+        wp_send_json(['success' => true]);
+    }
+    
+    wp_send_json(['error' => 'something went wrong']);
+    
 }

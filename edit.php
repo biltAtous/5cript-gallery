@@ -14,13 +14,13 @@ if(isset($_GET['id'])){
         <section class="p-4">
 
             <div class="py-8">
-                <button class="border py-2 px-4 bg-gray-400">Save</button>
+                <button id="save" class="border py-2 px-4 bg-gray-400">Save</button>
             </div>
 
             <div class="flex flex-row flex-wrap gap-4 dragdrop-container">
         <?php
             foreach($image_objects as $item){
-                $id = $item['id'];
+                $id = $item['media_id'];
                 $order = $item['order'];
                 $url = $item['url'];
                 image_card_admin($id, $order, $url);
@@ -30,6 +30,8 @@ if(isset($_GET['id'])){
                 <script>
                     const draggables = document.querySelectorAll('[draggable="true"]');
                     const container = document.querySelector('.dragdrop-container');
+
+                    const saveBtn = document.getElementById('save');
 
                     var clientX = undefined;
                     var clientY = undefined;
@@ -77,6 +79,15 @@ if(isset($_GET['id'])){
 
                     }
 
+                    const informSave = ()=>{
+                        saveBtn.classList.add('bg-red-400');
+                    };
+
+                    const resetSave = ()=>{
+                        if(saveBtn.classList.contains('bg-red-400')){
+                            saveBtn.classList.remove('bg-red-400');
+                        }
+                    }
 
                     const reOrder = (container) => {
                         const elems = container.querySelectorAll('img');
@@ -85,7 +96,48 @@ if(isset($_GET['id'])){
                             elem.setAttribute('data-order', String(counter));
                             counter++;
                         });
+                        informSave();
                     };
+
+                    const gatherData = (container) =>{
+                        const data = [];
+                        const elems = container.querySelectorAll('img');
+                        elems.forEach(elem=>{
+                            const id = elem.getAttribute('data-id');
+                            const order = elem.getAttribute('data-order');
+                            data.push({media_id: id, order: order})
+                        });
+                        return data;
+                    }
+
+                    const sendImageData = () => {
+
+                        //jQuery ajax
+
+                        const data = gatherData(container);
+
+                        let passObj = {
+                            action : 'save_images',
+                            nonce : '<?php echo wp_create_nonce('save_images_nonce') ?>',
+                            data: data
+                        }
+                        //console.log(passObj)
+
+                        var ajax_url = '<?php echo admin_url('admin-ajax.php'); ?>';
+                        jQuery.ajax({
+                            url:ajax_url,
+                            type:"POST",
+                            data:  passObj,
+                            success : function( response ){
+                                console.log(response)
+
+                            },
+                        })
+                        setTimeout(() => {
+                            //location.reload();            
+                        }, 200);
+
+                    }
 
                     
 
@@ -127,12 +179,16 @@ if(isset($_GET['id'])){
 
                                 }
                                 reOrder(container);
+                            
                             }
                             
                         });
                     }
 
-
+                    saveBtn.addEventListener('click', (e)=>{
+                        sendImageData();
+                        resetSave();
+                    });
 
                 </script> 
             </div>
@@ -157,7 +213,7 @@ if(isset($_GET['id'])){
 
     }
     ?>
-    <section style="padding:8px; display:flex; flex-direction:row; flex-wrap: wrap; gap:8px;">
+    <section class="p-8 flex flex-row flex-wrap gap-4">
     <?php
     foreach($query as $id){
         array_push($ids, $id->id);
