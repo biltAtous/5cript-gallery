@@ -40,6 +40,7 @@ function get_gallery_images($id){
     return $query;
 
 }
+
 function get_gallery_images_objects($id){
 
     $images = [];
@@ -59,8 +60,7 @@ function get_gallery_images_objects($id){
 
 function image_card_admin($id, $order, $url){
     ?>
-        <img draggable="true" data-id="<?php echo $id; ?>" data-order="<?php echo $order; ?>" loading="lazy" style="cursor:move;" class="shadow-lg relative dragdropelement border object-cover object-center max-h-[120px]" src="<?php echo $url; ?>" alt="image" />
-
+        <img draggable="true" data-id="<?php echo $id; ?>" data-order="<?php echo $order; ?>" loading="lazy" style="cursor:move;" class=" z-0 dragdropelement max-h-[120px]" src="<?php echo $url; ?>" alt="image" />
     <?php
 }
 

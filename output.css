@@ -695,6 +695,10 @@ video {
   isolation: auto;
 }
 
+.z-0 {
+  z-index: 0;
+}
+
 .float-start {
   float: inline-start;
 }
@@ -965,10 +969,6 @@ video {
 
 .transform-none {
   transform: none;
-}
-
-.cursor-move {
-  cursor: move;
 }
 
 .cursor-pointer {
@@ -2607,10 +2607,6 @@ label:has(input[type=checkbox]:checked) {
       max-width: 1536px;
     }
   }
-}
-
-.hover\:cursor-move:hover {
-  cursor: move;
 }
 
 .hover\:font-bold:hover {

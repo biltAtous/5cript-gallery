@@ -71,7 +71,7 @@ add_action( 'init', 'gallery_5cript_setup_db' );
  */
 
 function gallery_5cript_pluginStyles() {
-    wp_register_style('output_css',  plugin_dir_url(__FILE__) . 'output.css' );
+    wp_register_style('output_css',  plugin_dir_url(__FILE__) . 'output.css', [], '1.2.2' );
     wp_enqueue_style('output_css');
 }
 add_action( 'init', 'gallery_5cript_pluginStyles' );

@@ -12,6 +12,11 @@ if(isset($_GET['id'])){
     $image_objects = get_gallery_images_objects($gallery_id);
         ?>
         <section class="p-4">
+
+            <div class="py-8">
+                <button class="border py-2 px-4 bg-gray-400">Save</button>
+            </div>
+
             <div class="flex flex-row flex-wrap gap-4 dragdrop-container">
         <?php
             foreach($image_objects as $item){
@@ -25,6 +30,65 @@ if(isset($_GET['id'])){
                 <script>
                     const draggables = document.querySelectorAll('[draggable="true"]');
                     const container = document.querySelector('.dragdrop-container');
+
+                    var clientX = undefined;
+                    var clientY = undefined;
+
+                    const correctOnX = container.getBoundingClientRect().x;
+                    const correctOnY = container.getBoundingClientRect().y;
+
+                    const distanceBetween = (x1, y1, x2, y2)=>{
+                        //pythagorian
+                        const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
+                        if(x2>x1){
+                            return {distance: gamma, placement: 1}; //means it's right
+                        }
+                        return {distance: gamma, placement: -1}; //means it's left
+                    }
+                    
+
+                    const overElement = (container, x, y) =>{
+                        const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')]
+
+                        let counter = 1;
+                        let closestDistance = Number.POSITIVE_INFINITY;
+                        let closestElement = 0;
+                        let distance = 0;
+                        let placement = -1; // let us know if they come after or before
+                        draggableElements.forEach((elem)=>{
+                            const x = (elem.getBoundingClientRect().x - correctOnX) + elem.getBoundingClientRect().width / 2 ;
+                            const y = (elem.getBoundingClientRect().y - correctOnY) + elem.getBoundingClientRect().height / 2 ;
+                            let distanceObject = distanceBetween(x, y, clientX, clientY);
+                            distance = distanceObject.distance;
+                            if( distance < closestDistance ){
+                                closestDistance = distance;
+                                closestElement = elem;
+                                placement = distanceObject.placement;
+                                if(placement === 1 && counter === draggableElements.length){
+                                    //it means it's the very last item
+                                    placement == null;
+                                }
+                            }
+                            //console.log(counter, ': ', distanceBetween(x, y, clientX, clientY));
+                            counter++;
+                        });
+                        //console.log(closestElement);
+                        return { elem: closestElement, placement: placement };
+
+                    }
+
+
+                    const reOrder = (container) => {
+                        const elems = container.querySelectorAll('img');
+                        let counter = 1;
+                        elems.forEach( (elem) => {
+                            elem.setAttribute('data-order', String(counter));
+                            counter++;
+                        });
+                    };
+
+                    
+
                     draggables.forEach(draggable=>{
                         draggable.addEventListener('dragstart',(e)=>{
                             e.target.style.opacity = '70%';
@@ -40,42 +104,32 @@ if(isset($_GET['id'])){
                         });
 
                     });
+
+
                     if(container){
                         container.addEventListener('dragover', (e)=>{
                             e.preventDefault();
-                            const x = e.clientX;
-                            const y = e.clientY;
-                            console.log(x,y)
-                            const positionElement = repositionElement(container, x, y);
-                            // console.log('positionElement: ', positionElement);
+                            clientX = e.clientX - correctOnX;
+                            clientY = e.clientY - correctOnY;
+                            //console.log('Mouse posisitions: ',clientX, clientY);
+                            const distanceObject = overElement(container, clientX, clientY);
+                            const placement = distanceObject.placement;
                             const draggable = document.querySelector('.dragging');
-                            if(positionElement == null){
+                            const element = distanceObject.elem;
+                            if( placement === null ){
                                 container.appendChild(draggable);
+                                reOrder(container);
                             }else{
-                                container.insertBefore(draggable, positionElement);
+                                if( placement < 0 ){
+                                    container.insertBefore(draggable, element);
+                                }else{
+                                    container.insertBefore(draggable, element.nextElementSibling);
+
+                                }
+                                reOrder(container);
                             }
                             
                         });
-                    }
-
-                    const repositionElement = (container, x, y)=>{
-                       const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')]
-                 
-                       return draggableElements.reduce((closest, child)=>{
-                        const box = child.getBoundingClientRect();
-                        // const offset = y - box.top - (box.height / 2);
-                        console.log(box)
-                        const offset = x - box.left - (box.width / 2);
-                        // if(offset < 0 && offset > closest.offset){
-                        if(offset > 0 && offset > closest.offset){
-
-                            return { offset: offset, element: child}
-                        }else{
-                            return closest;
-                        }
-                        // console.log(offsetX);
-                       },{offset: Number.NEGATIVE_INFINITY}).element
-
                     }
 
 
