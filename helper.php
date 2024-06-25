@@ -58,17 +58,28 @@ function get_gallery_images_objects($id){
 
 }
 
-function image_card_admin($id, $order, $url){
+function image_card_admin($media_id, $id, $order, $url){
     ?>
-        <img 
+    <div 
+        class="relative cursor-move drag-drop-element"
         draggable="true" 
-        data-id="<?php echo $id; ?>" 
+        data-media-id="<?php echo $media_id; ?>" 
         data-order="<?php echo $order; ?>" 
+        data-id="<?php echo $id; ?>" 
+    >
+        <img 
+        
         loading="lazy" 
-        class="object-cover object-center aspect-square cursor-move z-0 dragdropelement h-[120px] w-[120px]" 
+        class="object-cover object-center aspect-square z-0 h-[120px] w-[120px]" 
         src="<?php echo $url; ?>" 
         alt="image" 
         />
+        <div class="trash absolute z-10 cursor-pointer top-0 right-0 w-8 h-8 flex justify-center items-center bg-white">
+            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" ver sion="1.1" viewBox="0 0 110 110">
+                <path d="m40.02 14.312c-1.3047 0-2.3594 1.0547-2.3594 2.3594s1.0586 2.3594 2.3594 2.3594l19.957 0.003906c1.3047 0 2.3594-1.0586 2.3594-2.3633s-1.0547-2.3594-2.3594-2.3594zm39.711 13.051v6.3281h-59.465v-6.3281zm-42.457 18.531c-1.3047 0-2.3633 1.0586-2.3633 2.3633v22.469c0 1.3047 1.0586 2.3633 2.3633 2.3633 1.3047 0 2.3594-1.0586 2.3594-2.3633v-22.469c0-1.3047-1.0547-2.3633-2.3594-2.3633zm12.727 0c-1.3047 0-2.3633 1.0586-2.3633 2.3633v22.469c0 1.3047 1.0586 2.3633 2.3633 2.3633 1.3008 0 2.3594-1.0586 2.3594-2.3633v-22.469c0-1.3047-1.0586-2.3633-2.3594-2.3633zm12.723 0c-1.3047 0-2.3594 1.0586-2.3594 2.3633v22.469c0 1.3047 1.0547 2.3633 2.3594 2.3633 1.3047 0 2.3633-1.0586 2.3633-2.3633v-22.469c0-1.3047-1.0586-2.3633-2.3633-2.3633zm11.445-7.4805 0.003906 37.707v0.007812c0 2.6602-2.1523 4.8164-4.8086 4.832h-38.754c-2.6484-0.015626-4.793-2.1719-4.793-4.832v-0.007812l0.007813-37.703zm-56.262-15.777v0.003906h-0.007812c-0.625 0-1.2227 0.24609-1.6641 0.69141-0.44141 0.44141-0.69141 1.043-0.69141 1.668v11.055c0 0.625 0.25 1.2266 0.69141 1.668 0.44531 0.44531 1.043 0.69141 1.6719 0.69141l3.1992 0.003907v37.773c0.035156 5.2422 4.2852 9.4844 9.5273 9.4883h38.707c5.2539 0 9.5195-4.2461 9.5508-9.4883v-37.777h3.2031c1.3008 0 2.3594-1.0586 2.3594-2.3633v-11.051c0-1.3008-1.0586-2.3594-2.3594-2.3594z"/>
+            </svg>  
+        </div>
+    </div>
     <?php
 }
 
@@ -136,73 +147,6 @@ function image_modal_admin(){
                 </form>
             </dialog>
         </section>
-        <script>
-            const openBtn = document.getElementById("open-media-dialog");
-            const dialog = document.querySelector('dialog#media-dialog');
-            const add = document.getElementById('add-media');
-            let imagesToAdd = [];
-            const closeDialog = document.getElementById("close-dialog");
-            const form = document.getElementById("form-media");
-
-            const createHiddenInput = (value)=>{
-                let inp = document.createElement('input');
-                inp.type = 'hidden';
-                inp.name = 'ids[]';
-                inp.value = value;
-                return inp;
-            } 
-
-            const injectToForm = (form, input)=>{
-                form.append(input);
-            }
-
-            const removeFromForm = (form, id)=>{
-                const inputs = form.querySelectorAll('input');
-                inputs.forEach(inp=>{
-                    if(inp.value === id){
-                        inp.remove();
-                    }
-                })
-            }
-
-            openBtn.addEventListener('click', ()=>{
-                dialog.showModal();
-                const labels = dialog.querySelectorAll('label input');
-                imagesToAdd = [];
-                labels.forEach(lab=>{ 
-                    lab.addEventListener('click', (e)=>{
-                        let checked = e.target.checked;
-                        const imageId = e.target.value;
-                        if(checked){
-                            imagesToAdd.push(imageId);
-                            let inp = createHiddenInput(imageId);
-                            injectToForm(form, inp);
-                        }else{
-                            imagesToAdd.pop(imageId);
-                            removeFromForm(form, imageId);
-                        }   
-                    });
-                 });
-            });
-            
-
-
-            add.addEventListener('click', ()=>{
-                dialog.close();
-            });
-
-            closeDialog.addEventListener('click', ()=>{
-                dialog.close();
-            });
-
-
-
-
-
-
-
-            
-        </script>
     <?php   
 }
 
@@ -210,8 +154,8 @@ function image_modal_admin(){
 function find_max_order_in_gallery($gallery_id){
     global $wpdb;
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php');    
-    $table = $wpdb->prefix . `gallery_5cript_media`;
-    $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$table` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
+    $table = $wpdb->prefix . 'gallery_5cript_media';
+    $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM $table WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
     $order = $query[0]["order"]; 
     if($order !== NULL){
         return intval($order);
@@ -225,9 +169,23 @@ function update_image_order($data){
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php');   
     $table = $wpdb->prefix . 'gallery_5cript_media';
     foreach($data as $item){
-        $id = $item['media_id'];
+        $media_id = $item['media_id'];
+        $id = $item['id'];
         $order = $item['order'];
-        $query = $wpdb->get_results(" UPDATE $table SET `order`='$order' WHERE `media_id`='$id' ;  ", OBJECT);
+        $query = $wpdb->get_results(" UPDATE $table SET `order`='$order' WHERE `id`='$id' ;  ", OBJECT);
+    }
+
+    return $query;
+
+}
+
+function remove_images_from_gallery($data){
+    global $wpdb;
+    require_once( ABSPATH . 'wp-admin/includes/upgrade.php');   
+    $table = $wpdb->prefix . 'gallery_5cript_media';
+    foreach($data as $item){
+        $id = $item;
+        $query = $wpdb->get_results(" DELETE FROM $table WHERE `id`='$id' ;  ", OBJECT);
     }
 
     return $query;

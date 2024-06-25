@@ -1,0 +1,278 @@
+//modal
+
+const openBtn = document.getElementById("open-media-dialog");
+const dialog = document.querySelector('dialog#media-dialog');
+const add = document.getElementById('add-media');
+let imagesToAdd = [];
+const closeDialog = document.getElementById("close-dialog");
+const form = document.getElementById("form-media");
+
+const createHiddenInput = (value)=>{
+    let inp = document.createElement('input');
+    inp.type = 'hidden';
+    inp.name = 'ids[]';
+    inp.value = value;
+    return inp;
+} 
+
+const injectToForm = (form, input)=>{
+    form.append(input);
+}
+
+const removeFromForm = (form, id)=>{
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(inp=>{
+        if(inp.value === id){
+            inp.remove();
+        }
+    })
+}
+
+openBtn.addEventListener('click', ()=>{
+    dialog.showModal();
+    const labels = dialog.querySelectorAll('label input');
+    imagesToAdd = [];
+    labels.forEach(lab=>{ 
+        lab.addEventListener('click', (e)=>{
+            let checked = e.target.checked;
+            const numberOfNewItems = imagesToAdd.length === 0 ? '' : imagesToAdd.length;
+            const maxOrder = ()=>{
+                if(imagesToAdd.length === 0){
+                    return Number(findMaxOrder(container)) + 1 ;
+                }
+                return Number(findMaxOrder(container)) + 1 + imagesToAdd.length;
+            }
+            const imageId = e.target.value + ',' + maxOrder();
+            if(checked){
+                imagesToAdd.push(imageId);
+                let inp = createHiddenInput(imageId);
+                injectToForm(form, inp);
+            }else{
+                imagesToAdd.pop(imageId);
+                removeFromForm(form, imageId);
+            }   
+        });
+     });
+});
+
+
+
+add.addEventListener('click', ()=>{
+    dialog.close();
+});
+
+closeDialog.addEventListener('click', ()=>{
+    dialog.close();
+});
+
+
+//the rest
+
+
+const draggables = document.querySelectorAll('[draggable="true"]');
+const container = document.querySelector('.dragdrop-container');
+
+const saveBtn = document.getElementById('save');
+
+const trashBtns = document.querySelectorAll('.trash');
+const bin = []; //holds trashed items
+
+var clientX = undefined;
+var clientY = undefined;
+
+const correctOnX = container.getBoundingClientRect().x;
+const correctOnY = container.getBoundingClientRect().y;
+
+const distanceBetween = (x1, y1, x2, y2)=>{
+    //pythagorian
+    const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
+    if( x2 > x1 ){
+        return {distance: gamma, placement: 1}; //means it's right
+    }
+    return {distance: gamma, placement: -1}; //means it's left
+}
+
+
+const overElement = (container, x, y) =>{
+    const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')]
+
+    let counter = 1;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    let closestElement = 0;
+    let distance = 0;
+    let placement = -1; // let us know if they come after or before
+    draggableElements.forEach((elem)=>{
+        const x = (elem.getBoundingClientRect().x - correctOnX) + elem.getBoundingClientRect().width / 2 ;
+        const y = (elem.getBoundingClientRect().y - correctOnY) + elem.getBoundingClientRect().height / 2 ;
+        let distanceObject = distanceBetween(x, y, clientX, clientY);
+        distance = distanceObject.distance;
+        if( distance < closestDistance ){
+            closestDistance = distance;
+            closestElement = elem;
+            placement = distanceObject.placement;
+            if(placement === 1 && counter === draggableElements.length){
+                //it means it's the very last item
+                placement == null;
+            }
+        }
+        //console.log(counter, ': ', distanceBetween(x, y, clientX, clientY));
+        counter++;
+    });
+    //console.log(closestElement);
+    return { elem: closestElement, placement: placement };
+
+}
+
+const informSave = ()=>{
+    saveBtn.classList.add('bg-red-400');
+};
+
+const resetSave = ()=>{
+    if(saveBtn.classList.contains('bg-red-400')){
+        saveBtn.classList.remove('bg-red-400');
+    }
+}
+
+const findMaxOrder = (container)=>{
+    const lastItem = container.lastElementChild;
+    if(lastItem){
+        const order = lastItem.getAttribute('data-order');
+        return order;
+    }
+    return 0; //means no items in the gallery yet
+
+}
+
+
+const reOrder = (container) => {
+    const elems = container.querySelectorAll('.drag-drop-element');
+    let counter = 1;
+    elems.forEach( (elem) => {
+        elem.setAttribute('data-order', String(counter));
+        counter++;
+    });
+    informSave();
+};
+
+const gatherData = (container) =>{
+    const data = [];
+    const elems = container.querySelectorAll('.drag-drop-element');
+    elems.forEach(elem=>{
+        const id = elem.getAttribute('data-id');
+        const mediaId = elem.getAttribute('data-media-id');
+        const order = elem.getAttribute('data-order');
+        data.push({id: id, media_id: mediaId, order: order})
+    });
+    // console.log(data);
+    return data;
+}
+
+trashBtns.forEach(trash=>{
+    trash.addEventListener('click', (e)=>{
+        let grandpapa = e.target.parentElement.parentElement;
+        if(grandpapa.getAttribute('data-id')){  //typical js events
+            addToBin(grandpapa);
+        }else{
+            addToBin(grandpapa.parentElement);
+        }
+        
+    });
+});
+
+const addToBin = (item)=>{
+    informSave();
+    const id = item.getAttribute('data-id');
+    bin.push(id);
+    item.remove();
+    reOrder(container);
+    // console.log(bin)
+    // makeItemDisappear(item);
+}
+
+
+const makeItemDisappear = (item) =>{
+    item.classList.add('hide');
+};
+
+
+
+const sendImageData = () => {
+
+    //jQuery ajax
+
+    const toUpdate = gatherData(container);
+
+    let passObj = {
+        action : 'save_images',
+        nonce : edit_js_object.saveImagesNonce,
+        update: toUpdate,
+        delete: bin
+    }
+    //console.log(passObj)
+
+    var ajax_url = edit_js_object.ajaxurl;
+    jQuery.ajax({
+        url:ajax_url,
+        type:"POST",
+        data:  passObj,
+        success : function( response ){
+            console.log(response)
+
+        },
+    })
+    setTimeout(() => {
+        //location.reload();            
+    }, 200);
+
+}
+
+
+
+draggables.forEach(draggable=>{
+    draggable.addEventListener('dragstart',(e)=>{
+        e.target.parentElement.style.opacity = '70%';
+        // console.log(e.target.parentElement)
+        if(!e.target.parentElement.classList.contains('dragging')){
+            e.target.parentElement.classList.add('dragging');
+        }
+    });
+    draggable.addEventListener('dragend', (e)=>{
+        e.target.parentElement.style.opacity = '100%';
+        if(e.target.parentElement.classList.contains('dragging')){
+            e.target.parentElement.classList.remove('dragging');
+        }
+    });
+
+});
+
+
+if(container){
+    container.addEventListener('dragover', (e)=>{
+        e.preventDefault();
+        clientX = e.clientX - correctOnX;
+        clientY = e.clientY - correctOnY;
+        //console.log('Mouse posisitions: ',clientX, clientY);
+        const distanceObject = overElement(container, clientX, clientY);
+        const placement = distanceObject.placement;
+        const draggable = document.querySelector('.dragging');
+        const element = distanceObject.elem;
+        if( placement === null ){
+            container.appendChild(draggable);
+            reOrder(container);
+        }else{
+            if( placement < 0 ){
+                container.insertBefore(draggable, element);
+            }else{
+                container.insertBefore(draggable, element.nextElementSibling);
+            }
+            reOrder(container);
+        
+        }
+        
+    });
+}
+
+saveBtn.addEventListener('click', (e)=>{
+    sendImageData();
+    resetSave();
+});

@@ -75,6 +75,29 @@ function gallery_5cript_pluginStyles() {
     wp_enqueue_style('output_css');
 }
 add_action( 'init', 'gallery_5cript_pluginStyles' );
+
+
+/**
+ * 
+ * Admin JS
+ * 
+ * 
+ */
+
+ function gallery_5cript_plugin_javascript_admin() {
+	wp_enqueue_script( 'edit-js', plugin_dir_url(__FILE__) . 'admin/js/edit.js', array('jquery'), null, true );
+	wp_localize_script( 'edit-js', 'edit_js_object',
+		array( 
+			'ajaxurl' => admin_url( 'admin-ajax.php' ),
+            'saveImagesNonce' => wp_create_nonce('save_images_nonce')
+		)
+	);
+
+}
+add_action( 'init', 'gallery_5cript_plugin_javascript_admin' );
+
+
+
 /**
  * 
  *  Admin Menus and Submenus
@@ -156,7 +179,10 @@ function gallery5cript_insert_media_action(){
 
     $order = find_max_order_in_gallery($gallery_id);
 
-    foreach($ids as $id){
+    foreach($ids as $details){
+        $details = explode(',', $details);
+        $id = $details[0];
+        $order = $details[1];
         if($gallery_id){
             $order += 1;
             $query = $wpdb->get_results(" INSERT INTO `$gallery_table` (`media_id`, `order`, `gallery_id`) VALUES ('$id', '$order', '$gallery_id') ", OBJECT);
@@ -221,11 +247,16 @@ function save_images(){
   	}
 
 
-	if(isset($_POST['data'])){
+	if(isset($_POST['update'])){
         require_once( plugin_dir_path(__FILE__) . 'helper.php' );
-		$data = $_POST['data'];	
+		$data = $_POST['update'];	
         $query = update_image_order($data);
-	
+    }
+
+    if(isset($_POST['delete'])){
+        require_once( plugin_dir_path(__FILE__) . 'helper.php' );
+		$data = $_POST['delete'];	
+        $query = remove_images_from_gallery($data);
     }
 
     if(empty($query) || $query == [] ){
