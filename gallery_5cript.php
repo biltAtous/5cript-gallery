@@ -17,8 +17,8 @@
 
 
 
- if (!defined('PLUGIN_PATH')) {
-    define('PLUGIN_PATH', plugin_dir_url(__FILE__));
+ if (!defined('GALLERY_5CRIPT')) {
+    define('GALLERY_5CRIPT', plugin_dir_path(__FILE__));
 }
 
  /**
@@ -204,12 +204,19 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
     // normalize attribute keys, lowercase
 	$atts = array_change_key_case( (array) $atts, CASE_LOWER );
 
+
+    require_once( plugin_dir_path(__FILE__) . 'front/templates/lightbox.php' );
+    
+
 	// override default attributes with user attributes
 	$gallery_atts = shortcode_atts(
 		array(
 			'id' => 99,
 		), $atts, $tag
 	);
+
+    return esc_html( lightbox(2) );
+    
 
     return esc_html( 'id is : ' . $gallery_atts['id'] );
 }

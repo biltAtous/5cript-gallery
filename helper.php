@@ -57,6 +57,30 @@ function get_gallery_images_objects($id){
     return $objects;
 
 }
+function get_gallery_images_ids($gallery_id){
+
+    $images = [];
+    
+    global $wpdb;
+    $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
+    $query = $wpdb->get_results(" SELECT `media_id` FROM `$gallery_table_media` WHERE `gallery_id` LIKE $gallery_id ORDER BY `order` ASC ", ARRAY_A);
+
+    return $query;
+
+}
+
+
+function get_gallery_title($gallery_id){
+
+    global $wpdb;
+    $gallery_table = $wpdb->prefix . "gallery_5cript";
+
+
+    $query = $wpdb->get_results(" SELECT `name` FROM `$gallery_table` WHERE `id` LIKE $gallery_id ", ARRAY_A);
+
+    return $query[0]['name'];
+
+}
 
 function image_card_admin($media_id, $id, $order, $url){
     ?>
@@ -114,11 +138,11 @@ function image_modal_admin(){
         <section class="p-8">
             <class class="flex flex-row" style="gap:20px;">
                 <div class="max-w-md">
-                    <button id="open-media-dialog" class="text-xl border p-4 shadow-lg">Insert Media</button>
+                    <button id="open-media-dialog" class="text-xl border p-4 shadow-lg border border-2">Insert Media</button>
                     <p>Already uploaded in<br> media gallery</p>
                 </div>
                 <div class="flex flex-col">
-                    <a class="text-xl border p-4 shadow-lg" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
+                    <a class="text-xl border p-4 shadow-lg border border-2" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
                     <p>Not yet in the media gallery</p>
                 </div>
             </class>

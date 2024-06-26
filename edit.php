@@ -13,8 +13,9 @@ if(isset($_GET['id'])){
         ?>
         <section class="p-4">
 
-            <div class="py-8">
-                <button id="save" class="border py-2 px-4 bg-gray-400">Save</button>
+            <div class="py-8 flex flex-row gap-4">
+                <button id="save" class="border py-2 px-4 bg-gray-400 font-medium">Save</button>
+                <button id="reload-btn" class="border py-2 px-4 bg-blue-400 font-medium">Reload</button>
             </div>
 
             <div class="flex flex-row flex-wrap gap-4 dragdrop-container">

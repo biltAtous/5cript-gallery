@@ -73,6 +73,7 @@ const draggables = document.querySelectorAll('[draggable="true"]');
 const container = document.querySelector('.dragdrop-container');
 
 const saveBtn = document.getElementById('save');
+const reloadBtn = document.getElementById('reload-btn');
 
 const trashBtns = document.querySelectorAll('.trash');
 const bin = []; //holds trashed items
@@ -220,9 +221,9 @@ const sendImageData = () => {
 
         },
     })
-    setTimeout(() => {
-        //location.reload();            
-    }, 200);
+    // setTimeout(() => {
+    //     location.reload();            
+    // }, 200);
 
 }
 
@@ -276,3 +277,8 @@ saveBtn.addEventListener('click', (e)=>{
     sendImageData();
     resetSave();
 });
+
+reloadBtn.addEventListener('click', ()=>{
+    window.location.reload();
+});
+
