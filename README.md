@@ -28,7 +28,9 @@ This README would normally document whatever steps are necessary to get your app
 * Repo owner or admin
 * Other community or team contact
 
+# Tailwind
 
+You need to prefix each class with g-5
 
 # changelog
 

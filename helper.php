@@ -13,7 +13,7 @@ function create_gallery_card_backend($id){
         $type = $item->type;
         $created_at = $item->created_at;
         ?>
-            <a href="?page=edit&id=<?php echo $id; ?>" style="padding:4px; max-width:320px; border-radius:12px; border:1px solid gray; display:flex; flex-direction:column; gap:8px; flex-wrap:wrap; text-decoration:none;">
+            <a href="?page=edit-gallery-5cript&id=<?php echo $id; ?>" style="padding:4px; max-width:320px; border-radius:12px; border:1px solid gray; display:flex; flex-direction:column; gap:8px; flex-wrap:wrap; text-decoration:none;">
                 <h1><?php echo $title ?></h1>
                 <h1><?php echo $id ?></h1>
                 <h2><?php echo $type ?></h2>
@@ -85,7 +85,7 @@ function get_gallery_title($gallery_id){
 function image_card_admin($media_id, $id, $order, $url){
     ?>
     <div 
-        class="relative cursor-move drag-drop-element"
+        class="g5-relative g5-cursor-move g5-drag-drop-element"
         draggable="true" 
         data-media-id="<?php echo $media_id; ?>" 
         data-order="<?php echo $order; ?>" 
@@ -94,12 +94,12 @@ function image_card_admin($media_id, $id, $order, $url){
         <img 
         
         loading="lazy" 
-        class="object-cover object-center aspect-square z-0 h-[120px] w-[120px]" 
+        class="g5-object-cover g5-object-center g5-aspect-square g5-z-0 g5-h-[120px] g5-w-[120px]" 
         src="<?php echo $url; ?>" 
         alt="image" 
         />
-        <div class="trash absolute z-10 cursor-pointer top-0 right-0 w-8 h-8 flex justify-center items-center bg-white">
-            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" ver sion="1.1" viewBox="0 0 110 110">
+        <div class="g5-trash g5-absolute g5-z-10 g5-cursor-pointer g5-top-0 g5-right-0 g5-w-8 g5-h-8 g5-flex g5-justify-center g5-items-center g5-bg-white">
+            <svg class="g5-w-8 g5-h-8" xmlns="http://www.w3.org/2000/svg" ver sion="1.1" viewBox="0 0 110 110">
                 <path d="m40.02 14.312c-1.3047 0-2.3594 1.0547-2.3594 2.3594s1.0586 2.3594 2.3594 2.3594l19.957 0.003906c1.3047 0 2.3594-1.0586 2.3594-2.3633s-1.0547-2.3594-2.3594-2.3594zm39.711 13.051v6.3281h-59.465v-6.3281zm-42.457 18.531c-1.3047 0-2.3633 1.0586-2.3633 2.3633v22.469c0 1.3047 1.0586 2.3633 2.3633 2.3633 1.3047 0 2.3594-1.0586 2.3594-2.3633v-22.469c0-1.3047-1.0547-2.3633-2.3594-2.3633zm12.727 0c-1.3047 0-2.3633 1.0586-2.3633 2.3633v22.469c0 1.3047 1.0586 2.3633 2.3633 2.3633 1.3008 0 2.3594-1.0586 2.3594-2.3633v-22.469c0-1.3047-1.0586-2.3633-2.3594-2.3633zm12.723 0c-1.3047 0-2.3594 1.0586-2.3594 2.3633v22.469c0 1.3047 1.0547 2.3633 2.3594 2.3633 1.3047 0 2.3633-1.0586 2.3633-2.3633v-22.469c0-1.3047-1.0586-2.3633-2.3633-2.3633zm11.445-7.4805 0.003906 37.707v0.007812c0 2.6602-2.1523 4.8164-4.8086 4.832h-38.754c-2.6484-0.015626-4.793-2.1719-4.793-4.832v-0.007812l0.007813-37.703zm-56.262-15.777v0.003906h-0.007812c-0.625 0-1.2227 0.24609-1.6641 0.69141-0.44141 0.44141-0.69141 1.043-0.69141 1.668v11.055c0 0.625 0.25 1.2266 0.69141 1.668 0.44531 0.44531 1.043 0.69141 1.6719 0.69141l3.1992 0.003907v37.773c0.035156 5.2422 4.2852 9.4844 9.5273 9.4883h38.707c5.2539 0 9.5195-4.2461 9.5508-9.4883v-37.777h3.2031c1.3008 0 2.3594-1.0586 2.3594-2.3633v-11.051c0-1.3008-1.0586-2.3594-2.3594-2.3594z"/>
             </svg>  
         </div>
@@ -122,9 +122,9 @@ function get_all_attachments(){
 function image_card_modal($image_id){
         $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
     ?>
-        <label class="cursor-pointer shadow-lg relative gallery-image border-2" >
-            <input class="absolute top-2 right-2" type="checkbox" name="id" value="<?php echo $image_id["ID"]; ?>" />
-            <img loading="lazy" class="object-cover object-center max-h-[120px]" src="<?php echo $image_url; ?>" alt="image">
+        <label class="g5 g5-cursor-pointer g5-shadow-lg g5-relative g5-gallery-image g5-border-2" >
+            <input class="g5 g5-absolute g5-top-2 g5-right-2" type="checkbox" name="id" value="<?php echo $image_id["ID"]; ?>" />
+            <img loading="lazy" class="g5-object-cover g5-object-center g5-max-h-[120px]" src="<?php echo $image_url; ?>" alt="image">
         </label>
 
 
@@ -135,27 +135,27 @@ function image_card_modal($image_id){
 function image_modal_admin(){
     $image_ids = get_all_attachments();
     ?>
-        <section class="p-8">
-            <class class="flex flex-row" style="gap:20px;">
-                <div class="max-w-md">
-                    <button id="open-media-dialog" class="text-xl border p-4 shadow-lg border border-2">Insert Media</button>
+        <section class="g5-p-8">
+            <class class="g5-flex g5-flex-row g5-gap-8">
+                <div class="g5-max-w-md">
+                    <button id="g5-open-media-dialog" class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2">Insert Media</button>
                     <p>Already uploaded in<br> media gallery</p>
                 </div>
-                <div class="flex flex-col">
-                    <a class="text-xl border p-4 shadow-lg border border-2" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
+                <div class="g5-flex g5-flex-col">
+                    <a class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
                     <p>Not yet in the media gallery</p>
                 </div>
             </class>
 
             
 
-            <dialog id="media-dialog" class="p-8 relative">
+            <dialog id="g5-media-dialog" class="g5 g5-p-8 g5-relative">
 
-                <div class="flex justify-end">
-                    <button id="close-dialog" class="p-2 px-4 border-2 text-2xl scale-75">X</button>
+                <div class="g5-flex g5-justify-end">
+                    <button id="g5-close-dialog" class="g5-p-2 g5-px-4 g5-border-2 g5-text-2xl g5-scale-75">X</button>
                 </div>
 
-                <div class="flex justify-start flex-row flex-wrap gap-4 py-8">
+                <div class="g5-flex g5-justify-start g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">
                     <?php 
                         foreach($image_ids as $id){
                             image_card_modal($id);
@@ -164,10 +164,10 @@ function image_modal_admin(){
                 </div>
 
 
-                <form id="form-media" method="POST" action="<?php echo admin_url( 'admin-post.php' ); ?>">
+                <form id="g5-form-media" method="POST" action="<?php echo admin_url( 'admin-post.php' ); ?>">
                     <input type="hidden" name="action" value="gallery5cript_insert_media" />
                     <input type="hidden" name="gallery_id" value="<?php echo $_GET['id']; ?>" />
-                    <input type="submit" value="ADD" id="add-media" class="px-4 py-2 bg-green text-gray-700 text-xl border shadow-lg fixed bottom-12 right-8 cursor-pointer">
+                    <input type="submit" value="ADD" id="g5-add-media" class="g5-px-4 g5-py-2 g5-bg-green g5-text-gray-700 g5-text-xl g5-border g5-shadow-lg g5-fixed g5-bottom-12 g5-right-8 g5-cursor-pointer">
                 </form>
             </dialog>
         </section>

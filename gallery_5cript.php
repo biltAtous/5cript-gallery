@@ -17,13 +17,13 @@
 
 
 
- if (!defined('GALLERY_5CRIPT')) {
+if (!defined('GALLERY_5CRIPT')) {
     define('GALLERY_5CRIPT', plugin_dir_path(__FILE__));
 }
 
- /**
+/**
  * Create tables
- */
+*/
 
 function gallery_5cript_setup_db() {
     global $wpdb;
@@ -68,7 +68,7 @@ add_action( 'init', 'gallery_5cript_setup_db' );
  * Admin CSS
  * 
  * 
- */
+*/
 
 function gallery_5cript_pluginStyles() {
     wp_register_style('output_css',  plugin_dir_url(__FILE__) . 'output.css', [], '1.2.2' );
@@ -82,7 +82,7 @@ add_action( 'init', 'gallery_5cript_pluginStyles' );
  * Admin JS
  * 
  * 
- */
+*/
 
  function gallery_5cript_plugin_javascript_admin() {
 	wp_enqueue_script( 'edit-js', plugin_dir_url(__FILE__) . 'admin/js/edit.js', array('jquery'), null, true );
@@ -97,17 +97,19 @@ add_action( 'init', 'gallery_5cript_pluginStyles' );
 add_action( 'init', 'gallery_5cript_plugin_javascript_admin' );
 
 
+//todo enqueue front js and style
+// add_action( 'wp_enqueue_scripts', 'register_wprs' );
 
 /**
  * 
  *  Admin Menus and Submenus
- */
+*/
 function gallery_5cript_menu(){
     add_menu_page( 
         'Gallery5script', 
         'Manage Galleries' , 
         'administrator' ,
-        plugin_dir_path(__FILE__) . 'manage.php',
+        GALLERY_5CRIPT . 'manage.php',
         null,
         plugin_dir_url(__FILE__) . 'five.png',
     4 );    
@@ -115,7 +117,7 @@ function gallery_5cript_menu(){
 
 
     add_submenu_page(
-        plugin_dir_path(__FILE__) . 'manage.php',
+        GALLERY_5CRIPT . 'manage.php',
         'new gallery',
         'new',
         'administrator',
@@ -124,11 +126,11 @@ function gallery_5cript_menu(){
     );
 
     add_submenu_page(
-        plugin_dir_path(__FILE__) . 'manage.php',
+        GALLERY_5CRIPT . 'manage.php',
         'edit gallery',
         'edit',
         'administrator',
-        'edit',
+        'edit-gallery-5cript',
         'edit_gallery'
     );
 }
@@ -136,15 +138,15 @@ add_action('admin_menu', 'gallery_5cript_menu');
 
 /**
  * callback function for submenu
- */
+*/
 function new_gallery(){
-    require_once( plugin_dir_path(__FILE__) . 'new.php' );
+    require_once( GALLERY_5CRIPT . 'new.php' );
 }
 /**
  * callback function for submenu
- */
+*/
 function edit_gallery(){
-    require_once( plugin_dir_path(__FILE__) . 'edit.php' );
+    require_once( GALLERY_5CRIPT . 'edit.php' );
 }
 
 function new_gallery_record_admin_action(){
@@ -175,7 +177,7 @@ function gallery5cript_insert_media_action(){
     $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
     $gallery_table = $wpdb->prefix . "gallery_5cript_media";
 
-    require_once( plugin_dir_path(__FILE__) . 'helper.php' );
+    require_once( GALLERY_5CRIPT . 'helper.php' );
 
     $order = find_max_order_in_gallery($gallery_id);
 
@@ -205,7 +207,7 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 	$atts = array_change_key_case( (array) $atts, CASE_LOWER );
 
 
-    require_once( plugin_dir_path(__FILE__) . 'front/templates/lightbox.php' );
+    require_once( GALLERY_5CRIPT . 'front/templates/lightbox.php' );
     
 
 	// override default attributes with user attributes
@@ -224,7 +226,7 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 
 /**
  * Central location to create all shortcodes.
- */
+*/
 function gallery_5cript_shortcodes_init() {
     if(!shortcode_exists('gallery_shortcode')){
         add_shortcode('gallery_shortcode', 'gallery_shortcode_callback');
@@ -253,15 +255,15 @@ function save_images(){
     	wp_send_json_error( "You are not allowed for this!", 403 );
   	}
 
+    require_once( GALLERY_5CRIPT . 'helper.php' );
 
 	if(isset($_POST['update'])){
-        require_once( plugin_dir_path(__FILE__) . 'helper.php' );
+
 		$data = $_POST['update'];	
         $query = update_image_order($data);
     }
 
     if(isset($_POST['delete'])){
-        require_once( plugin_dir_path(__FILE__) . 'helper.php' );
 		$data = $_POST['delete'];	
         $query = remove_images_from_gallery($data);
     }

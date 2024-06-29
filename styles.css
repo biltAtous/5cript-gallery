@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-dialog[open]::backdrop{
+.g5 dialog[open]::backdrop{
     background-color: rgba(97, 97, 97, 0.6);
 }
 
 
 
 
-label:has(input[type=checkbox]:checked) {
+.g5 label:has(input[type=checkbox]:checked) {
     box-sizing: border-box;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -25,7 +25,7 @@ label:has(input[type=checkbox]:checked) {
     to { transform: translateY(40px); opacity: 0;}
   }
   
-  .hide {
+  .g5-hide {
     animation: slideaway 600ms;
     display: none;
   }

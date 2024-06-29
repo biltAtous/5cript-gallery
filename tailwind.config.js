@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  prefix: 'g5-',
   content: [
     "./*.php", 
     "./**/*.php",    

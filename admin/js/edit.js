@@ -1,11 +1,11 @@
 //modal
 
-const openBtn = document.getElementById("open-media-dialog");
-const dialog = document.querySelector('dialog#media-dialog');
-const add = document.getElementById('add-media');
+const openBtn = document.getElementById("g5-open-media-dialog");
+const dialog = document.querySelector('dialog#g5-media-dialog');
+const add = document.getElementById('g5-add-media');
 let imagesToAdd = [];
-const closeDialog = document.getElementById("close-dialog");
-const form = document.getElementById("form-media");
+const closeDialog = document.getElementById("g5-close-dialog");
+const form = document.getElementById("g5-form-media");
 
 const createHiddenInput = (value)=>{
     let inp = document.createElement('input');
@@ -30,7 +30,7 @@ const removeFromForm = (form, id)=>{
 
 openBtn.addEventListener('click', ()=>{
     dialog.showModal();
-    const labels = dialog.querySelectorAll('label input');
+    const labels = dialog.querySelectorAll('.g5 label input');
     imagesToAdd = [];
     labels.forEach(lab=>{ 
         lab.addEventListener('click', (e)=>{
@@ -70,12 +70,12 @@ closeDialog.addEventListener('click', ()=>{
 
 
 const draggables = document.querySelectorAll('[draggable="true"]');
-const container = document.querySelector('.dragdrop-container');
+const container = document.querySelector('.g5-dragdrop-container');
 
-const saveBtn = document.getElementById('save');
-const reloadBtn = document.getElementById('reload-btn');
+const saveBtn = document.getElementById('g5-save');
+const reloadBtn = document.getElementById('g5-reload-btn');
 
-const trashBtns = document.querySelectorAll('.trash');
+const trashBtns = document.querySelectorAll('.g5-trash');
 const bin = []; //holds trashed items
 
 var clientX = undefined;
@@ -125,12 +125,12 @@ const overElement = (container, x, y) =>{
 }
 
 const informSave = ()=>{
-    saveBtn.classList.add('bg-red-400');
+    saveBtn.classList.add('g5-bg-red-400');
 };
 
 const resetSave = ()=>{
-    if(saveBtn.classList.contains('bg-red-400')){
-        saveBtn.classList.remove('bg-red-400');
+    if(saveBtn.classList.contains('g5-bg-red-400')){
+        saveBtn.classList.remove('g5-bg-red-400');
     }
 }
 
@@ -146,7 +146,7 @@ const findMaxOrder = (container)=>{
 
 
 const reOrder = (container) => {
-    const elems = container.querySelectorAll('.drag-drop-element');
+    const elems = container.querySelectorAll('.g5-drag-drop-element');
     let counter = 1;
     elems.forEach( (elem) => {
         elem.setAttribute('data-order', String(counter));
@@ -157,7 +157,7 @@ const reOrder = (container) => {
 
 const gatherData = (container) =>{
     const data = [];
-    const elems = container.querySelectorAll('.drag-drop-element');
+    const elems = container.querySelectorAll('.g5-drag-drop-element');
     elems.forEach(elem=>{
         const id = elem.getAttribute('data-id');
         const mediaId = elem.getAttribute('data-media-id');
@@ -192,7 +192,7 @@ const addToBin = (item)=>{
 
 
 const makeItemDisappear = (item) =>{
-    item.classList.add('hide');
+    item.classList.add('g5-hide');
 };
 
 
