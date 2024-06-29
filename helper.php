@@ -136,7 +136,7 @@ function image_modal_admin(){
     $image_ids = get_all_attachments();
     ?>
         <section class="g5-p-8">
-            <class class="g5-flex g5-flex-row g5-gap-8">
+            <div class="g5-flex g5-flex-row g5-gap-8">
                 <div class="g5-max-w-md">
                     <button id="g5-open-media-dialog" class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2">Insert Media</button>
                     <p>Already uploaded in<br> media gallery</p>
@@ -145,7 +145,7 @@ function image_modal_admin(){
                     <a class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
                     <p>Not yet in the media gallery</p>
                 </div>
-            </class>
+            </div>
 
             
 

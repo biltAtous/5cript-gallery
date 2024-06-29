@@ -1,5 +1,5 @@
 <?php 
-require_once( GALLERY_5CRIPT . 'helper.php' );
+require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
 if(isset($_GET['id'])){
 
     echo '<h2>Edit Gallery</h2>';
@@ -9,8 +9,8 @@ if(isset($_GET['id'])){
     
     $image_objects = get_gallery_images_objects($gallery_id);
         ?>
-        <section class="g5-p-4">
-
+        <section class="g5-p-8">
+        
             <div class="g5-py-8 g5-flex g5-flex-row g5-gap-4">
                 <button id="g5-save" class="g5-border g5-py-2 g5-px-4 g5-bg-gray-400 g5-font-medium">Save</button>
                 <button id="g5-reload-btn" class="g5-border g5-py-2 g5-px-4 g5-bg-blue-400 g5-font-medium">Reload</button>
@@ -39,26 +39,28 @@ if(isset($_GET['id'])){
     
 }else{
 
-    echo '<h2>Edit Galleries</h2>';
-    //case no id so you have to choose what to edit
+
     
     global $wpdb;
     $gallery_table = $wpdb->prefix . "gallery_5cript";
     $query = $wpdb->get_results(" SELECT `id` FROM `$gallery_table` ", OBJECT);
     $ids = [];
     if(empty($query)){
-
+        
         echo '<h4>No gallery yet ...</h4>';
-
+        
     }
     ?>
-    <section class="g5-p-8 g5-flex g5-flex-row g5-flex-wrap g5-gap-4">
-    <?php
-    foreach($query as $id){
-        array_push($ids, $id->id);
-        create_gallery_card_backend($id->id);
-    }
-    ?>
+    <section class="g5-p-8">
+       <h2 class="g5-text-2xl">Edit Galleries</h2>
+       <div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">
+            <?php
+            foreach($query as $id){
+                array_push($ids, $id->id);
+                create_gallery_card_backend($id->id);
+            }
+            ?>
+       </div>
     </section>
     <?php
 }

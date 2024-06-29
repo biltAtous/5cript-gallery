@@ -17,9 +17,21 @@
 
 
 
-if (!defined('GALLERY_5CRIPT')) {
-    define('GALLERY_5CRIPT', plugin_dir_path(__FILE__));
+if (!defined('GALLERY_5CRIPT_PATH')) {
+    define('GALLERY_5CRIPT_PATH', plugin_dir_path(__FILE__));
 }
+if (!defined('GALLERY_5CRIPT_URL')) {
+    define('GALLERY_5CRIPT_URL', plugin_dir_url(__FILE__));
+}
+
+if (!defined('GALLERY_5CRIPT_EDIT')) {
+    define('GALLERY_5CRIPT_EDIT', 'edit-gallery-5cript');
+}
+if (!defined('GALLERY_5CRIPT_NEW')) {
+    define('GALLERY_5CRIPT_NEW', 'new-gallery-5cript');
+}
+
+
 
 /**
  * Create tables
@@ -71,6 +83,7 @@ add_action( 'init', 'gallery_5cript_setup_db' );
 */
 
 function gallery_5cript_pluginStyles() {
+    //use the same style for front and back
     wp_register_style('output_css',  plugin_dir_url(__FILE__) . 'output.css', [], '1.2.2' );
     wp_enqueue_style('output_css');
 }
@@ -85,6 +98,7 @@ add_action( 'init', 'gallery_5cript_pluginStyles' );
 */
 
  function gallery_5cript_plugin_javascript_admin() {
+    //this script has to load exclusively on admin area!
 	wp_enqueue_script( 'edit-js', plugin_dir_url(__FILE__) . 'admin/js/edit.js', array('jquery'), null, true );
 	wp_localize_script( 'edit-js', 'edit_js_object',
 		array( 
@@ -94,11 +108,16 @@ add_action( 'init', 'gallery_5cript_pluginStyles' );
 	);
 
 }
-add_action( 'init', 'gallery_5cript_plugin_javascript_admin' );
+add_action( 'admin_footer', 'gallery_5cript_plugin_javascript_admin' );
 
 
 //todo enqueue front js and style
 // add_action( 'wp_enqueue_scripts', 'register_wprs' );
+
+add_action( 'wp_enqueue_scripts', 'gallery_5cript_frontend_scripts' );
+function gallery_5cript_frontend_scripts(){
+    wp_enqueue_script( 'front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js' , array(), '1.0.0');
+}
 
 /**
  * 
@@ -109,28 +128,26 @@ function gallery_5cript_menu(){
         'Gallery5script', 
         'Manage Galleries' , 
         'administrator' ,
-        GALLERY_5CRIPT . 'manage.php',
+        GALLERY_5CRIPT_PATH . 'manage.php',
         null,
-        plugin_dir_url(__FILE__) . 'five.png',
+        GALLERY_5CRIPT_URL . 'five.png',
     4 );    
 
-
-
     add_submenu_page(
-        GALLERY_5CRIPT . 'manage.php',
+        GALLERY_5CRIPT_PATH . 'manage.php',
         'new gallery',
         'new',
         'administrator',
-        'new',
+        GALLERY_5CRIPT_NEW,
         'new_gallery'
     );
 
     add_submenu_page(
-        GALLERY_5CRIPT . 'manage.php',
+        GALLERY_5CRIPT_PATH . 'manage.php',
         'edit gallery',
         'edit',
         'administrator',
-        'edit-gallery-5cript',
+        GALLERY_5CRIPT_EDIT,
         'edit_gallery'
     );
 }
@@ -140,13 +157,13 @@ add_action('admin_menu', 'gallery_5cript_menu');
  * callback function for submenu
 */
 function new_gallery(){
-    require_once( GALLERY_5CRIPT . 'new.php' );
+    require_once( GALLERY_5CRIPT_PATH . 'new.php' );
 }
 /**
  * callback function for submenu
 */
 function edit_gallery(){
-    require_once( GALLERY_5CRIPT . 'edit.php' );
+    require_once( GALLERY_5CRIPT_PATH . 'edit.php' );
 }
 
 function new_gallery_record_admin_action(){
@@ -177,7 +194,7 @@ function gallery5cript_insert_media_action(){
     $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
     $gallery_table = $wpdb->prefix . "gallery_5cript_media";
 
-    require_once( GALLERY_5CRIPT . 'helper.php' );
+    require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
 
     $order = find_max_order_in_gallery($gallery_id);
 
@@ -207,7 +224,7 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 	$atts = array_change_key_case( (array) $atts, CASE_LOWER );
 
 
-    require_once( GALLERY_5CRIPT . 'front/templates/lightbox.php' );
+    require_once( GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php' );
     
 
 	// override default attributes with user attributes
@@ -236,13 +253,13 @@ add_action( 'init', 'gallery_5cript_shortcodes_init' );
 
 
 
-add_action( 'admin_enqueue_scripts', 'add_media_script' );
+// add_action( 'admin_enqueue_scripts', 'add_media_script' );
 
-function add_media_script( $hook_suffix ) {
+// function add_media_script( $hook_suffix ) {
 
-  wp_enqueue_media();
+//   wp_enqueue_media();
 
-}
+// }
 
 
 add_action( 'wp_ajax_save_images', 'save_images' );
@@ -255,7 +272,7 @@ function save_images(){
     	wp_send_json_error( "You are not allowed for this!", 403 );
   	}
 
-    require_once( GALLERY_5CRIPT . 'helper.php' );
+    require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
 
 	if(isset($_POST['update'])){
 
