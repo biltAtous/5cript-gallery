@@ -1,22 +1,22 @@
 //const dialog = document.getElementById('lightbox-modal');
-const dialog:HTMLDialogElement|null = document.querySelector("dialog");
-const pictures:NodeListOf<HTMLPictureElement>|null = document.querySelectorAll('picture');
+const dialog:HTMLDialogElement|null = document.querySelector(".g5-lightbox dialog");
+const pictures:NodeListOf<HTMLPictureElement>|null = document.querySelectorAll('.g5-lightbox picture');
 
 
 interface GalleryImage{
     order : number,
-    source : string
+    source : string,
+    alt: string
 }
 
 const pictureArray:GalleryImage[] = [];
-const closeButton = document.getElementById('close-dialog') as HTMLElement;
+const closeButton = document.getElementById('g5-close-dialog') as HTMLElement;
 let isModal:boolean = false;
 var globalOrder:number = 0; //updates upon first click to gallery image
-const modalImage = document.getElementById('modal-image') as HTMLImageElement;
+const modalImage = document.getElementById('g5-modal-image') as HTMLImageElement;
 const loadingSrc:string|undefined = modalImage.src;
 
 
-document.getElementById('modal-image')
 if(dialog){
 
 
@@ -47,7 +47,7 @@ if(dialog){
         isModal = true;
     });
     
-    const populateDialog = (source:string|null = null, order:number|null = null):void => {
+    const populateDialog = (source:string|null = null, order:number|null = null, alt:string|null=null):void => {
         const image = modalImage;
         if(source){
             image.src = source;
@@ -98,10 +98,12 @@ if(dialog){
     
     
     pictures.forEach( (pic:any):void => {
+        console.log(pic.getAttribute('data-gallery-order'))
         //create objects
         const imageItem:GalleryImage = {
             order: Number(pic.getAttribute('data-gallery-order')),
             source: pic?.querySelector('img').src,
+            alt: pic.getAttribute('data-alt'),
             //alt name essentially aria
         };
         pictureArray.push(
@@ -116,6 +118,7 @@ if(dialog){
             openDialog();
         });
     });
+    console.log(pictureArray);
     
     document.addEventListener('keydown', (e):void => {
         if (isModal) {

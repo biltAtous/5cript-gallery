@@ -1,14 +1,13 @@
 "use strict";
 //const dialog = document.getElementById('lightbox-modal');
-const dialog = document.querySelector("dialog");
-const pictures = document.querySelectorAll('picture');
+const dialog = document.querySelector(".g5-lightbox dialog");
+const pictures = document.querySelectorAll('.g5-lightbox picture');
 const pictureArray = [];
-const closeButton = document.getElementById('close-dialog');
+const closeButton = document.getElementById('g5-close-dialog');
 let isModal = false;
 var globalOrder = 0; //updates upon first click to gallery image
-const modalImage = document.getElementById('modal-image');
+const modalImage = document.getElementById('g5-modal-image');
 const loadingSrc = modalImage.src;
-document.getElementById('modal-image');
 if (dialog) {
     //todo touch events
     const openDialog = () => {
@@ -31,7 +30,7 @@ if (dialog) {
         //finish of animation when it OPENS
         isModal = true;
     });
-    const populateDialog = (source = null, order = null) => {
+    const populateDialog = (source = null, order = null, alt = null) => {
         const image = modalImage;
         if (source) {
             image.src = source;
@@ -73,10 +72,12 @@ if (dialog) {
         closeDialog();
     });
     pictures.forEach((pic) => {
+        console.log(pic.getAttribute('data-gallery-order'));
         //create objects
         const imageItem = {
             order: Number(pic.getAttribute('data-gallery-order')),
             source: pic === null || pic === void 0 ? void 0 : pic.querySelector('img').src,
+            alt: pic.getAttribute('data-alt'),
             //alt name essentially aria
         };
         pictureArray.push(imageItem);
@@ -89,6 +90,7 @@ if (dialog) {
             openDialog();
         });
     });
+    console.log(pictureArray);
     document.addEventListener('keydown', (e) => {
         if (isModal) {
             const key = e.key;
