@@ -131,7 +131,8 @@ function gallery_5cript_menu(){
         'administrator' ,
         GALLERY_5CRIPT_PATH . 'manage.php',
         null,
-        GALLERY_5CRIPT_URL . 'five.png',
+        //GALLERY_5CRIPT_URL . 'five.svg',
+        'dashicons-format-image',
     4 );    
 
     add_submenu_page(
@@ -224,7 +225,7 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
     // normalize attribute keys, lowercase
 	$atts = array_change_key_case( (array) $atts, CASE_LOWER );
 
-
+    ob_start();
     require_once( GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php' );
     
 
@@ -235,8 +236,9 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 		), $atts, $tag
 	);
 
-    return esc_html( lightbox(2) );
+    esc_html( lightbox($gallery_atts['id']) );
     
+    return ob_get_clean();
 
     return esc_html( 'id is : ' . $gallery_atts['id'] );
 }

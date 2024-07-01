@@ -20,13 +20,13 @@ function lightbox_card($image_id, $order){
     }
 
 
-    //construct the image tag below
     
     $main_source = wp_get_attachment_image_url($image_id);
-
+    
     // $sizes = wp_getimagesize($url);
     // var_dump($sizes);
-
+    
+    //construct the image tag below
 ?>
 
     <picture class="g5-cursor-pointer g5-shadow-lg" data-gallery-order="<?php echo $order; ?>" data-dialog-image="<?php echo $main_source; ?>" data-alt="<?php echo $image_alt;  ?>">
