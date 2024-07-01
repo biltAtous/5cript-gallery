@@ -10,7 +10,7 @@
                 <select name="type" id="g5-type">
                     <option value="lightbox">lightbox</option>
                 </select>
-                <input class="g5-max-w-[120px] g5-cursor-pointer g5-border-2 g5-border-gray-600 g5-py-2 g5-px-4 g5-font-medium" type="submit" value="Submit" />
+                <input id="new-title-submit" class="g5-max-w-[120px] g5-cursor-pointer g5-border-2 g5-border-gray-600 g5-py-2 g5-px-4 g5-font-medium" type="submit" value="Submit" disabled />
             </div>
         </form>
     </section>

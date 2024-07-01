@@ -3,7 +3,7 @@
 /*
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://example.com/plugins/the-basics/
- * Description:       Handle the basics with this plugin.
+ * Description:       Create a front end gallery with a simple shortcode.
  * Version:           1.0.0
  * Requires at least: 6.5.2
  * Requires PHP:      8.0
@@ -99,6 +99,7 @@ add_action( 'init', 'gallery_5cript_pluginStyles' );
 
  function gallery_5cript_plugin_javascript_admin() {
     //this script has to load exclusively on admin area!
+    //todo // 5cript_gallery GET['page']
 	wp_enqueue_script( 'edit-js', plugin_dir_url(__FILE__) . 'admin/js/edit.js', array('jquery'), null, true );
 	wp_localize_script( 'edit-js', 'edit_js_object',
 		array( 

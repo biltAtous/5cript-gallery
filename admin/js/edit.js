@@ -1,6 +1,5 @@
 //modal
-
-const openBtn = document.getElementById("g5-open-media-dialog");
+const insertMediaBtn = document.getElementById("g5-open-media-dialog");
 const dialog = document.querySelector('dialog#g5-media-dialog');
 const add = document.getElementById('g5-add-media');
 let imagesToAdd = [];
@@ -28,47 +27,50 @@ const removeFromForm = (form, id)=>{
     })
 }
 
-openBtn.addEventListener('click', ()=>{
-    dialog.showModal();
-    const labels = dialog.querySelectorAll('.g5 label input');
-    imagesToAdd = [];
-    labels.forEach(lab=>{ 
-        lab.addEventListener('click', (e)=>{
-            let checked = e.target.checked;
-            const numberOfNewItems = imagesToAdd.length === 0 ? '' : imagesToAdd.length;
-            const maxOrder = ()=>{
-                if(imagesToAdd.length === 0){
-                    return Number(findMaxOrder(container)) + 1 ;
+if(insertMediaBtn){
+    insertMediaBtn.addEventListener('click', ()=>{
+        dialog.showModal();
+        const labels = dialog.querySelectorAll('.g5 label input');
+        imagesToAdd = [];
+        labels.forEach(lab=>{ 
+            lab.addEventListener('click', (e)=>{
+                let checked = e.target.checked;
+                const numberOfNewItems = imagesToAdd.length === 0 ? '' : imagesToAdd.length;
+                const maxOrder = ()=>{
+                    if(imagesToAdd.length === 0){
+                        return Number(findMaxOrder(container)) + 1 ;
+                    }
+                    return Number(findMaxOrder(container)) + 1 + imagesToAdd.length;
                 }
-                return Number(findMaxOrder(container)) + 1 + imagesToAdd.length;
-            }
-            const imageId = e.target.value + ',' + maxOrder();
-            if(checked){
-                imagesToAdd.push(imageId);
-                let inp = createHiddenInput(imageId);
-                injectToForm(form, inp);
-            }else{
-                imagesToAdd.pop(imageId);
-                removeFromForm(form, imageId);
-            }   
-        });
-     });
-});
+                const imageId = e.target.value + ',' + maxOrder();
+                if(checked){
+                    imagesToAdd.push(imageId);
+                    let inp = createHiddenInput(imageId);
+                    injectToForm(form, inp);
+                }else{
+                    imagesToAdd.pop(imageId);
+                    removeFromForm(form, imageId);
+                }   
+            });
+         });
+    });
+}
 
 
+if(add){
+    add.addEventListener('click', ()=>{
+        dialog.close();
+    });
+}
 
-add.addEventListener('click', ()=>{
-    dialog.close();
-});
-
-closeDialog.addEventListener('click', ()=>{
-    dialog.close();
-});
+if(closeDialog){
+    closeDialog.addEventListener('click', ()=>{
+        dialog.close();
+    });
+}
 
 
 //the rest
-
-
 const draggables = document.querySelectorAll('[draggable="true"]');
 const container = document.querySelector('.g5-dragdrop-container');
 
@@ -78,11 +80,11 @@ const reloadBtn = document.getElementById('g5-reload-btn');
 const trashBtns = document.querySelectorAll('.g5-trash');
 const bin = []; //holds trashed items
 
-var clientX = undefined;
-var clientY = undefined;
+let clientX = undefined;
+let clientY = undefined;
 
-const correctOnX = container.getBoundingClientRect().x;
-const correctOnY = container.getBoundingClientRect().y;
+let correctOnX = 0;  
+let correctOnY = 0; 
 
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
@@ -248,6 +250,10 @@ draggables.forEach(draggable=>{
 
 
 if(container){
+
+    correctOnX = container.getBoundingClientRect().x;
+    correctOnY = container.getBoundingClientRect().y;
+
     container.addEventListener('dragover', (e)=>{
         e.preventDefault();
         clientX = e.clientX - correctOnX;
@@ -272,13 +278,30 @@ if(container){
         
     });
 }
+if(saveBtn){
+    saveBtn.addEventListener('click', (e)=>{
+        sendImageData();
+        resetSave();
+    });
+}
 
-saveBtn.addEventListener('click', (e)=>{
-    sendImageData();
-    resetSave();
-});
+if(reloadBtn){
+    reloadBtn.addEventListener('click', ()=>{
+        window.location.reload();
+    });
+}
 
-reloadBtn.addEventListener('click', ()=>{
-    window.location.reload();
-});
+//new gallery PAGE field validation
+
+const newGalleryTitle = document.getElementById('g5-title');
+const newTitleSubmit = document.getElementById('new-title-submit');
+if(newGalleryTitle){
+    newGalleryTitle.addEventListener('input', (e)=>{
+        if( newGalleryTitle.value.length > 0  ){
+            newTitleSubmit.disabled = false;
+        }
+    });
+
+}
+
 
