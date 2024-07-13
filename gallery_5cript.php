@@ -235,7 +235,10 @@ function gallery_shortcode_callback( $atts = [], $content = null, $tag = '') {
 			'id' => 99,
 		), $atts, $tag
 	);
-
+    // return lightbox($gallery_atts['id']);
+    
+    // return;
+    
     esc_html( lightbox($gallery_atts['id']) );
     
     return ob_get_clean();
