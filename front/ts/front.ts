@@ -18,10 +18,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const pictureArray:GalleryImage[] = [];
     const closeButton = document.getElementById('g5-close-dialog') as HTMLElement;
     const modal:any = document.getElementById('g5-modal');
+    const injectionSpot:any = document.querySelector('.g5-image-injection');
     let isModal:boolean = false;
     var globalOrder:number = 0; //updates upon first click to gallery image
     let startVector:Vector = {x:null, y:null };
     let endVector:Vector = {x:null, y:null };
+    const previousImageBtn = document.getElementById('g5-left-arrow');
+    const nextImageBtn = document.getElementById('g5-right-arrow');
+
 
     if(dialog){  
         const openDialog = ():void => {
@@ -53,6 +57,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
         const createImage = ():HTMLImageElement => {
             const image = document.createElement('img');
+            image.classList.add('g5-max-h-[90vh]');
             return image;
         };
 
@@ -64,16 +69,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 })
             }
         }
-        
-        // const populateDialog = (galleryItem:GalleryImage):void => {
-        //     clearModal();
-        //     const image = createImage();
-        //     image.src = galleryItem.source;
-        //     image.alt = galleryItem.alt;
-        //     modal.appendChild(image);
-        //     modal.addEventListener('load', (e:any)=>{console.log(e)})
-        // };
-
         
         const loadImage = async (galleryItem:GalleryImage, modal:HTMLElement):Promise<any>=>{
             return new Promise((resolve, reject)=>{
@@ -89,7 +84,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         };
         
         const populateDialog = async (galleryItem:GalleryImage):Promise<void> => {
-            await loadImage(galleryItem, modal);
+            await loadImage(galleryItem, injectionSpot);
             const loader = modal.querySelector('.g5-loader');
             if(!loader.classList.contains('g5-hidden')){
                 loader.classList.add('g5-hidden');        
@@ -170,8 +165,19 @@ document.addEventListener('DOMContentLoaded', ()=>{
             }
         });
 
-        //touch events
+        previousImageBtn?.addEventListener('click', (e:any):void=>{
+            //left                
+            globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
+            move(globalOrder);
+        });
 
+        nextImageBtn?.addEventListener('click', (e:any):void=>{
+            //right
+            globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
+            move(globalOrder);
+        });
+
+        //touch events
         const direction = (startVector:Vector, endVector:Vector):number=>{
             //Status codes
             // -1 : left

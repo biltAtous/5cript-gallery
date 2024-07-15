@@ -14,10 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const pictureArray = [];
     const closeButton = document.getElementById('g5-close-dialog');
     const modal = document.getElementById('g5-modal');
+    const injectionSpot = document.querySelector('.g5-image-injection');
     let isModal = false;
     var globalOrder = 0;
     let startVector = { x: null, y: null };
     let endVector = { x: null, y: null };
+    const previousImageBtn = document.getElementById('g5-left-arrow');
+    const nextImageBtn = document.getElementById('g5-right-arrow');
     if (dialog) {
         const openDialog = () => {
             if (dialog.classList.contains('hide')) {
@@ -44,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const createImage = () => {
             const image = document.createElement('img');
+            image.classList.add('g5-max-h-[90vh]');
             return image;
         };
         const clearModal = () => {
@@ -67,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
-            yield loadImage(galleryItem, modal);
+            yield loadImage(galleryItem, injectionSpot);
             const loader = modal.querySelector('.g5-loader');
             if (!loader.classList.contains('g5-hidden')) {
                 loader.classList.add('g5-hidden');
@@ -130,6 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     closeDialog();
                 }
             }
+        });
+        previousImageBtn === null || previousImageBtn === void 0 ? void 0 : previousImageBtn.addEventListener('click', (e) => {
+            globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
+            move(globalOrder);
+        });
+        nextImageBtn === null || nextImageBtn === void 0 ? void 0 : nextImageBtn.addEventListener('click', (e) => {
+            globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
+            move(globalOrder);
         });
         const direction = (startVector, endVector) => {
             const minimum = 50;

@@ -64,16 +64,31 @@ function lightbox($gallery_id){
     </section>
 
     <section class="g5-lightbox">
-        <dialog id="g5-lightbox-modal" >
-            <div class="g5-w-18 g5-h-18 g5-bg-white g5-fixed g5-rounded-full g5-top-10 g5-right-10 g5-cursor-pointer g5-flex g5-justify-center g5-items-center">
+        <dialog id="g5-lightbox-modal g5-relative" >
+            <div class="g5-w-18 g5-h-18 g5-bg-white g5-fixed g5-rounded-full g5-top-10 g5-right-10 g5-cursor-pointer g5-flex g5-justify-center g5-items-center">               
                 <div id="g5-close-dialog" class="g5-w-12 g5-h-12 g5-border-4 g5-border-black g5-rounded-full g5-relative g5-flex g5-justify-center g5-items-center">                  
                     <div class="g5-w-[95%] g5-h-2 g5-rounded-full g5-bg-black g5-rotate-45 g5-absolute"></div>
                     <div class="g5-w-[95%] g5-h-2 g5-rounded-full g5-bg-black -g5-rotate-45 g5-absolute"></div>
                 </div>
             </div>
-            <div class="g5-p-8 g5-min-w-[60px] g5-min-h-[60px]" id="g5-modal">
+            
+            <div class="g5-flex g5-flex-row g5-flex-nowrap g5-items-center g5-gap-2 g5-min-w-[60px] g5-min-h-[60px]" id="g5-modal">
+                
+                <div id="g5-left-arrow" class="g5-hidden md:g5-flex g5-cursor-pointer g5-w-12 g5-h-12 g5-rounded-full g5-justify-center g5-items-center">                  
+                    <svg class="g5-rotate-180" width="16px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 21 38" version="1.1" x="0px" y="0px"><title>Previous Image</title><g stroke="black" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-709.000000, -295.000000)" fill="#000000"><g transform="translate(709.000000, 295.000000)"><path d="M3.08,1.28 C2.48898049,0.729282279 1.56798056,0.745532248 0.996756402,1.3167564 C0.425532248,1.88798056 0.409282279,2.80898049 0.96,3.4 L16.96,19.4 L0.96,34.84 C0.409282279,35.4310195 0.425532248,36.3520194 0.996756402,36.9232436 C1.56798056,37.4944678 2.48898049,37.5107177 3.08,36.96 L20.92,19.4 L3.08,1.28 Z"/></g></g></g></svg>
+                </div>
+                
+                <div class="g5-image-injection g5-py-6 g5-px-6 md:g5-py-6 md:g5-px-0"></div>
+
+                
+                <div id="g5-right-arrow" class="g5-hidden md:g5-flex g5-cursor-pointer g5-w-12 g5-h-12 g5-rounded-full g5-justify-center g5-items-center">                  
+                    <svg width="16px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 21 38" version="1.1" x="0px" y="0px"><title>Next Image</title><g stroke="black" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-709.000000, -295.000000)" fill="#000000"><g transform="translate(709.000000, 295.000000)"><path d="M3.08,1.28 C2.48898049,0.729282279 1.56798056,0.745532248 0.996756402,1.3167564 C0.425532248,1.88798056 0.409282279,2.80898049 0.96,3.4 L16.96,19.4 L0.96,34.84 C0.409282279,35.4310195 0.425532248,36.3520194 0.996756402,36.9232436 C1.56798056,37.4944678 2.48898049,37.5107177 3.08,36.96 L20.92,19.4 L3.08,1.28 Z"/></g></g></g></svg>
+                </div>
+
                 <div class="g5-loader"></div>
             </div>
+
+
         </dialog>
     </section>
 
