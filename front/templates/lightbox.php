@@ -29,9 +29,9 @@ function lightbox_card($image_id, $order){
     //construct the image tag below
 ?>
 
-    <picture class="g5-cursor-pointer g5-shadow-lg" data-gallery-order="<?php echo $order; ?>" data-dialog-image="<?php echo $main_source; ?>" data-alt="<?php echo $image_alt;  ?>">
+    <picture class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" data-gallery-order="<?php echo $order; ?>" data-dialog-image="<?php echo $main_source; ?>" data-alt="<?php echo $image_alt;  ?>">
         
-        <img class="g5-object-cover g5-object-center g5-aspect-square" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
+        <img class="g5-w-full g5-h-full g5-object-center g5-object-cover" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
     </picture>
 
 <?php
@@ -71,8 +71,8 @@ function lightbox($gallery_id){
                     <div class="g5-w-[95%] g5-h-2 g5-rounded-full g5-bg-black -g5-rotate-45 g5-absolute"></div>
                 </div>
             </div>
-            <div class="g5-p-8">
-                <img loading="lazy" id="g5-modal-image" src="../img/loading.gif" alt="loading">
+            <div class="g5-p-8 g5-min-w-[60px] g5-min-h-[60px]" id="g5-modal">
+                <div class="g5-loader"></div>
             </div>
         </dialog>
     </section>

@@ -1,14 +1,21 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 document.addEventListener('DOMContentLoaded', () => {
-    //const dialog = document.getElementById('lightbox-modal');
     const dialog = document.querySelector(".g5-lightbox dialog");
     const pictures = document.querySelectorAll('.g5-lightbox picture');
     const pictureArray = [];
     const closeButton = document.getElementById('g5-close-dialog');
+    const modal = document.getElementById('g5-modal');
     let isModal = false;
-    var globalOrder = 0; //updates upon first click to gallery image
-    const modalImage = document.getElementById('g5-modal-image');
-    const loadingSrc = modalImage.src;
+    var globalOrder = 0;
     let startVector = { x: null, y: null };
     let endVector = { x: null, y: null };
     if (dialog) {
@@ -23,40 +30,61 @@ document.addEventListener('DOMContentLoaded', () => {
                 isModal = false;
                 dialog.classList.add('hide');
                 setTimeout(() => {
-                    populateDialog(loadingSrc);
+                    const loader = modal.querySelector('.g5-loader');
+                    if (loader.classList.contains('g5-hidden')) {
+                        loader.classList.remove('g5-hidden');
+                    }
+                    clearModal();
                     dialog.close();
                 }, 900);
             }
         };
         dialog.addEventListener('animationend', () => {
-            //finish of animation when it OPENS
             isModal = true;
         });
-        const populateDialog = (source = null, order = null, alt = null) => {
-            const image = modalImage;
-            if (source) {
-                image.src = source;
-            }
-            image.alt = 'flower';
-            image.width = 250;
+        const createImage = () => {
+            const image = document.createElement('img');
+            return image;
         };
+        const clearModal = () => {
+            if (modal.hasChildNodes()) {
+                const imgs = modal.querySelectorAll('img');
+                imgs.forEach((img) => {
+                    img.remove();
+                });
+            }
+        };
+        const loadImage = (galleryItem, modal) => __awaiter(void 0, void 0, void 0, function* () {
+            return new Promise((resolve, reject) => {
+                clearModal();
+                const image = createImage();
+                modal.appendChild(image);
+                image.src = galleryItem.source;
+                image.alt = galleryItem.alt;
+                image.onload = () => {
+                    resolve('loaded');
+                };
+            });
+        });
+        const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
+            yield loadImage(galleryItem, modal);
+            const loader = modal.querySelector('.g5-loader');
+            if (!loader.classList.contains('g5-hidden')) {
+                loader.classList.add('g5-hidden');
+            }
+        });
         const findByOrder = (globalOrder, pictureArray) => {
             for (let index = 0; index < pictureArray.length; index++) {
                 if (pictureArray[index].order === globalOrder) {
-                    return pictureArray[index].order;
+                    return pictureArray[index];
                 }
             }
-            return undefined;
+            return pictureArray[pictureArray.length - 1];
         };
         const move = (globalOrder) => {
             if (globalOrder !== null && pictureArray) {
-                const order = findByOrder(globalOrder, pictureArray);
-                if (order !== undefined) {
-                    const foundElement = pictureArray[order];
-                    if (foundElement) {
-                        populateDialog(foundElement.source);
-                    }
-                }
+                const foundElement = findByOrder(globalOrder, pictureArray);
+                populateDialog(foundElement);
             }
         };
         dialog.addEventListener('click', (e) => {
@@ -67,32 +95,25 @@ document.addEventListener('DOMContentLoaded', () => {
             ;
         });
         dialog.addEventListener('close', () => {
-            //for good measure
             closeDialog();
         });
         closeButton === null || closeButton === void 0 ? void 0 : closeButton.addEventListener('click', () => {
             closeDialog();
         });
         pictures.forEach((pic) => {
-            // console.log(pic.getAttribute('data-gallery-order'))
-            //create objects
             const imageItem = {
                 order: Number(pic.getAttribute('data-gallery-order')),
-                source: pic === null || pic === void 0 ? void 0 : pic.querySelector('img').src,
+                source: pic.getAttribute('data-dialog-image'),
                 alt: pic.getAttribute('data-alt'),
-                //alt name essentially aria
             };
             pictureArray.push(imageItem);
-            //add eventlistener on click
             pic.addEventListener('click', (e) => {
-                //openDialog();
-                const source = e.target.src;
                 globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
-                populateDialog(source);
+                const galleryElement = findByOrder(globalOrder, pictureArray);
                 openDialog();
+                populateDialog(galleryElement);
             });
         });
-        // console.log(pictureArray);
         document.addEventListener('keydown', (e) => {
             if (isModal) {
                 const key = e.key;
@@ -110,14 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
-        //touch events
         const direction = (startVector, endVector) => {
-            //Status codes
-            // -1 : left
-            // 0 : nothing
-            // 1: right 
-            //focus on x points as we try to detect the horizontal movement
-            //set a minimum so it's not super sensitive aka 50 px
             const minimum = 50;
             if (startVector.x !== null && endVector.x !== null) {
                 if (endVector.x - startVector.x > minimum) {
@@ -141,12 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 endVector.y = e.changedTouches[0].clientY;
                 const dir = direction(startVector, endVector);
                 if (dir == -1) {
-                    //left                
                     globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
                     move(globalOrder);
                 }
                 else if (dir == 1) {
-                    //right
                     globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
                     move(globalOrder);
                 }
