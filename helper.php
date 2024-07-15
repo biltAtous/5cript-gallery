@@ -69,6 +69,15 @@ function get_gallery_images_ids($gallery_id){
 
 }
 
+function gallery_id_exists($gallery_id){
+
+    global $wpdb;
+    $gallery_table = $wpdb->prefix . "gallery_5cript";
+
+    $query = $wpdb->get_results(" SELECT * FROM `$gallery_table` WHERE `id` LIKE $gallery_id ", ARRAY_A);
+
+    return count($query) > 0;
+}
 
 function get_gallery_title($gallery_id){
 

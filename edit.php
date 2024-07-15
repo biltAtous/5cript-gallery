@@ -1,12 +1,12 @@
 <?php 
 require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
-if(isset($_GET['id'])){
+if( isset($_GET['id']) && gallery_id_exists($_GET['id']) ){
 
     echo '<h2>Edit Gallery</h2>';
   
     //case that has parameter so you get to edit the specific gallery
     $gallery_id = $_GET['id'];
-    
+
     $image_objects = get_gallery_images_objects($gallery_id);
         ?>
         <section class="g5-p-8">
@@ -53,22 +53,24 @@ if(isset($_GET['id'])){
     $gallery_table = $wpdb->prefix . "gallery_5cript";
     $query = $wpdb->get_results(" SELECT `id` FROM `$gallery_table` ", OBJECT);
     $ids = [];
-    if(empty($query)){
-        
-        echo '<h4>No gallery yet ...</h4>';
-        
-    }
     ?>
     <section class="g5-p-8">
-       <h2 class="g5-text-2xl">Edit Galleries</h2>
-       <div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">
-            <?php
-            foreach($query as $id){
-                array_push($ids, $id->id);
-                create_gallery_card_backend($id->id);
+        <h2 class="g5-text-2xl">Edit Galleries</h2>
+        <?php
+            if(!empty($query)){
+                echo '<div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">';
+                foreach($query as $id){
+                    array_push($ids, $id->id);
+                    create_gallery_card_backend($id->id);
+                }
+                echo '</section>';
             }
             ?>
-       </div>
-    </section>
-    <?php
+        <?php
+        if(empty($query)){
+            echo '<section class="g5-py-8">';
+                echo '<h4>No gallery yet ...</h4>';
+            echo '</section>';
+        }
+            
 }
