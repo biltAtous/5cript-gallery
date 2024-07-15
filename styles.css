@@ -23,14 +23,8 @@
 @keyframes slideaway {
     from { display: block; }
     to { transform: translateY(40px); opacity: 0;}
-  }
+}
   
-  .g5-hide {
-    animation: slideaway 600ms;
-    display: none;
-  }
-
-
 
 
 .g5-lightbox dialog{
@@ -53,6 +47,11 @@
 
 
 .g5-lightbox dialog.hide{
+    animation: vanish 1s forwards;
+    -webkit-animation: vanish 1s forwards;
+}
+
+.g5-hide{
     animation: vanish 1s forwards;
     -webkit-animation: vanish 1s forwards;
 }

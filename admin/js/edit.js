@@ -80,6 +80,9 @@ const reloadBtn = document.getElementById('g5-reload-btn');
 const trashBtns = document.querySelectorAll('.g5-trash');
 const bin = []; //holds trashed items
 
+const copyShortcode = document.getElementById('g5-copy-shortcode');
+const shortcodeMessage = document.getElementById('g5-shortcode-message');
+
 let clientX = undefined;
 let clientY = undefined;
 
@@ -95,6 +98,20 @@ const distanceBetween = (x1, y1, x2, y2)=>{
     return {distance: gamma, placement: -1}; //means it's left
 }
 
+
+copyShortcode.addEventListener('click', (e)=>{
+    const shortCode = e.target.getAttribute('data-shortcode');
+    navigator.clipboard.writeText(shortCode);
+    if(shortcodeMessage.classList.contains('g5-hidden')){
+        shortcodeMessage.classList.remove('g5-hidden');
+    }else if(shortcodeMessage.classList.contains('g5-hide')){
+        shortcodeMessage.classList.remove('g5-hide');
+    }
+    setTimeout(()=>{
+        shortcodeMessage.classList.add('g5-hide');
+    }, 2000);
+
+});
 
 const overElement = (container, x, y) =>{
     const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')]
