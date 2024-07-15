@@ -1,6 +1,4 @@
-
 document.addEventListener('DOMContentLoaded', ()=>{
-
 
 
     //const dialog = document.getElementById('lightbox-modal');
@@ -13,18 +11,25 @@ document.addEventListener('DOMContentLoaded', ()=>{
         alt: string
     }
     
+    interface Vector{
+        x: number|null,
+        y: number|null
+    }
+
+
+
     const pictureArray:GalleryImage[] = [];
     const closeButton = document.getElementById('g5-close-dialog') as HTMLElement;
     let isModal:boolean = false;
     var globalOrder:number = 0; //updates upon first click to gallery image
     const modalImage = document.getElementById('g5-modal-image') as HTMLImageElement;
     const loadingSrc:string|undefined = modalImage.src;
-    
-    
+    let startVector:Vector = {x:null, y:null };
+    let endVector:Vector = {x:null, y:null };
+
     if(dialog){
     
     
-        //todo touch events
         
         const openDialog = ():void => {
             if (dialog.classList.contains('hide')) {
@@ -102,7 +107,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         
         
         pictures.forEach( (pic:any):void => {
-            console.log(pic.getAttribute('data-gallery-order'))
+            // console.log(pic.getAttribute('data-gallery-order'))
             //create objects
             const imageItem:GalleryImage = {
                 order: Number(pic.getAttribute('data-gallery-order')),
@@ -122,7 +127,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 openDialog();
             });
         });
-        console.log(pictureArray);
+        // console.log(pictureArray);
         
         document.addEventListener('keydown', (e):void => {
             if (isModal) {
@@ -142,7 +147,55 @@ document.addEventListener('DOMContentLoaded', ()=>{
         
             }
         });
+
+        //touch events
+
+        const direction = (startVector:Vector, endVector:Vector):number=>{
+            //Status codes
+            // -1 : left
+            // 0 : nothing
+            // 1: right 
+            //focus on x points as we try to detect the horizontal movement
+            //set a minimum so it's not super sensitive aka 50 px
+            const minimum = 50;
+            if(startVector.x !== null && endVector.x !== null){
+                if(endVector.x - startVector.x > minimum){
+                    return 1;
+                }else if(endVector.x - startVector.x < -minimum){
+                    return -1;
+                }
+            }
+        
+            return 0;
+        };
+
+        document.addEventListener('touchstart', (e:any):void=>{
+            if(isModal){
+                startVector.x = e.changedTouches[0].clientX;
+                startVector.y = e.changedTouches[0].clientY;
+            }
+        });
+        document.addEventListener('touchend', (e:any):void=>{
+            if(isModal){
+                endVector.x = e.changedTouches[0].clientX;
+                endVector.y = e.changedTouches[0].clientY;
+                const dir = direction(startVector, endVector);
+                if(dir == -1){
+                    //left                
+                    globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
+                    move(globalOrder);
+                }else if(dir == 1){
+                    //right
+                    globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
+                    move(globalOrder);
+                }
+            }
+        });
+
+    
+    
     
     }
+
 
 });
