@@ -81,6 +81,7 @@ class Gallery_5cript_Plugin {
             `media_id` INT(200) NOT NULL, 
             `order` INT(200) UNSIGNED NULL,
             `gallery_id` INT(200) NOT NULL,
+            `caption` VARCHAR(2000) NULL,
             PRIMARY KEY (`id`)
         ) $charset_collate;";
         dbDelta($sql_gallery_media);
@@ -164,8 +165,10 @@ class Gallery_5cript_Plugin {
 
         $gallery_table = $wpdb->prefix . "gallery_5cript";
         $wpdb->insert($gallery_table, ['name' => $text, 'type' => $type]);
-
-        wp_redirect($_SERVER['HTTP_REFERER']);
+        $new_id = $wpdb->insert_id;
+        $new_link = '/admin.php?page=edit-gallery-5cript&id='.$new_id;
+        
+        wp_redirect(get_admin_url().$new_link);
         exit();
     }
     /**

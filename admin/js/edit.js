@@ -317,6 +317,8 @@ if(newGalleryTitle){
     newGalleryTitle.addEventListener('input', (e)=>{
         if( newGalleryTitle.value.length > 0  ){
             newTitleSubmit.disabled = false;
+        }else if( newGalleryTitle.value.length == 0 ){
+            newTitleSubmit.disabled = true;
         }
     });
 

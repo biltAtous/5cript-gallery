@@ -12,12 +12,13 @@ function create_gallery_card_backend($id){
         $title = $item->name;
         $type = $item->type;
         $created_at = $item->created_at;
+        $created_at = substr($created_at, 0, 10);
         ?>
-            <a href="?page=edit-gallery-5cript&id=<?php echo $id; ?>" style="padding:4px; max-width:320px; border-radius:12px; border:1px solid gray; display:flex; flex-direction:column; gap:8px; flex-wrap:wrap; text-decoration:none;">
-                <h1><?php echo $title ?></h1>
-                <h1><?php echo $id ?></h1>
-                <h2><?php echo $type ?></h2>
-                <p><?php echo $created_at ?></p>
+            <a href="?page=edit-gallery-5cript&id=<?php echo $id; ?>" class="g5-grid  g5-gap-2 g5-p-8 g5-max-w-lg g5-rounded-md g5-border g5-shadow-md g5-bg-white">
+                <h1 class="g5-text-2xl g5-pb-4"><?php echo $title ?></h1>
+                <h3 class="g5-text-lg">ID: <?php echo $id ?></h3>
+                <p class="g5-text-sm"><?php echo $type ?></p>
+                <p class="g5-text-sm"><?php echo $created_at ?></p>
             </a>
 
         <?php
