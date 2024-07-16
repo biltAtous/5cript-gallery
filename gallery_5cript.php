@@ -15,8 +15,11 @@
  * Text Domain:       gallery-5cript
  */
 
-
-
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+//Constants
 if (!defined('GALLERY_5CRIPT_PATH')) {
     define('GALLERY_5CRIPT_PATH', plugin_dir_path(__FILE__));
 }

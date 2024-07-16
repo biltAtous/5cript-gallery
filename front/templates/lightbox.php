@@ -47,7 +47,6 @@ function lightbox($gallery_id){
 
     <section class="g5-lightbox g5-max-w-[1280px] g5-mx-auto">
         <div class="g5-gallery g5-p-8">
-            <h1 class="g5-text-2xl g5-text-center g5-p-4"><?php echo get_gallery_title($gallery_id); ?></h1>
             <div class="g5-grid g5-grid-cols-1 md:g5-grid-cols-2 lg:g5-grid-cols-3 g5-gap-4">
                 
                 <?php 
