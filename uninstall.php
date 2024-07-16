@@ -5,13 +5,38 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     die;
 }
 
-$option_name = 'wporg_option';
+class Gallery_5cript_Uninstaller {
 
-delete_option( $option_name );
+    /**
+     * Uninstall the plugin.
+     */
+    public static function uninstall() {
+        // Check if the user has requested to delete the plugin data
+        $delete_data = get_option('gallery_5cript_delete_data_on_uninstall');
 
-// for site options in Multisite
-delete_site_option( $option_name );
+        if ($delete_data) {
+            self::delete_plugin_data();
+        }
 
-// drop a custom database table
-global $wpdb;
-//$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}mytable" );
+        // Delete the option to keep the database clean
+        delete_option('gallery_5cript_delete_data_on_uninstall');
+    }
+
+    /**
+     * Delete the plugin data.
+     */
+    private static function delete_plugin_data() {
+        global $wpdb;
+
+        // Define the table names
+        $gallery_table = $wpdb->prefix . "gallery_5cript";
+        $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
+
+        // Drop the tables
+        $wpdb->query("DROP TABLE IF EXISTS $gallery_table");
+        $wpdb->query("DROP TABLE IF EXISTS $gallery_table_media");
+    }
+}
+
+// Execute the uninstallation
+Gallery_5cript_Uninstaller::uninstall();

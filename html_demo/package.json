@@ -1,8 +1,0 @@
-{
-  "scripts": {
-    "tail": "npx tailwindcss -i ./css/styles.css -o ./css-dist/output.css --watch"
-  },
-  "devDependencies": {
-    "tailwindcss": "^3.4.4"
-  }
-}
