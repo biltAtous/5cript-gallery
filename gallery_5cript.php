@@ -16,13 +16,15 @@
  */
 
 // Exit if accessed directly.
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+if (! defined('ABSPATH') ) {
+    exit;
 }
 
-class Gallery_5cript_Plugin {
+class Gallery_5cript_Plugin
+{
 
-    public function __construct(){
+    public function __construct()
+    {
         $this->define_constants();
         $this->includes();
         $this->init_hooks();
@@ -31,7 +33,8 @@ class Gallery_5cript_Plugin {
     /**
      * Define plugin constants.
      */
-    private function define_constants() {
+    private function define_constants()
+    {
         define('GALLERY_5CRIPT_PATH', plugin_dir_path(__FILE__));
         define('GALLERY_5CRIPT_URL', plugin_dir_url(__FILE__));
         define('GALLERY_5CRIPT_EDIT', 'edit-gallery-5cript');
@@ -40,13 +43,15 @@ class Gallery_5cript_Plugin {
     /**
      * Include necessary files.
      */
-    private function includes() {
-        require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+    private function includes()
+    {
+        include_once ABSPATH . 'wp-admin/includes/upgrade.php';
     }
     /**
      * Initialize WordPress hooks.
      */
-    private function init_hooks() {
+    private function init_hooks()
+    {
         add_action('init', [$this, 'setup_db']);
         add_action('init', [$this, 'enqueue_frontend_styles']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_scripts']);
@@ -60,7 +65,8 @@ class Gallery_5cript_Plugin {
     /**
      * Setup database tables.
      */
-    public function setup_db() {
+    public function setup_db()
+    {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
 
@@ -89,31 +95,37 @@ class Gallery_5cript_Plugin {
     /**
      * Enqueue styles for front-end.
      */
-    public function enqueue_frontend_styles() {
+    public function enqueue_frontend_styles()
+    {
         wp_register_style('output_css', GALLERY_5CRIPT_URL . 'output.css', [], '1.2.2');
         wp_enqueue_style('output_css');
     }
     /**
      * Enqueue scripts for front-end.
      */
-    public function enqueue_frontend_scripts() {
+    public function enqueue_frontend_scripts()
+    {
         wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], '1.0.0');
     }
     /**
      * Enqueue scripts for admin area.
      */
-    public function enqueue_admin_scripts() {
+    public function enqueue_admin_scripts()
+    {
         wp_enqueue_script('edit-js', GALLERY_5CRIPT_URL . 'admin/js/edit.js', ['jquery'], null, true);
-        wp_localize_script('edit-js', 'edit_js_object', [
+        wp_localize_script(
+            'edit-js', 'edit_js_object', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'saveImagesNonce' => wp_create_nonce('save_images_nonce')
-        ]);
+            ]
+        );
     }
 
     /**
      * Add admin menus and submenus.
      */
-    public function add_admin_menus() {
+    public function add_admin_menus()
+    {
         add_menu_page(
             'Gallery5script',
             'Manage Galleries',
@@ -145,20 +157,23 @@ class Gallery_5cript_Plugin {
     /**
      * Callback function for new gallery submenu.
      */
-    public function new_gallery() {
-        require_once(GALLERY_5CRIPT_PATH . 'new.php');
+    public function new_gallery()
+    {
+        include_once GALLERY_5CRIPT_PATH . 'new.php';
     }
     /**
      * Callback function for edit gallery submenu.
      */
-    public function edit_gallery() {
-        require_once(GALLERY_5CRIPT_PATH . 'edit.php');
+    public function edit_gallery()
+    {
+        include_once GALLERY_5CRIPT_PATH . 'edit.php';
     }
 
     /**
      * Handle the creation of a new gallery record.
      */
-    public function new_gallery_record() {
+    public function new_gallery_record()
+    {
         global $wpdb;
         $text = isset($_POST['title']) ? $_POST['title'] : '';
         $type = isset($_POST['type']) ? $_POST['type'] : '';
@@ -174,13 +189,14 @@ class Gallery_5cript_Plugin {
     /**
      * Handle the insertion of media into a gallery.
      */
-    public function insert_media() {
+    public function insert_media()
+    {
         global $wpdb;
         $ids = isset($_POST['ids']) ? $_POST['ids'] : [];
         $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
 
-        require_once(GALLERY_5CRIPT_PATH . 'helper.php');
+        include_once GALLERY_5CRIPT_PATH . 'helper.php';
         $helper = new Gallery_5cript_Helper();
         $order = $helper->find_max_order_in_gallery($gallery_id);
 
@@ -190,11 +206,13 @@ class Gallery_5cript_Plugin {
             $order = $details[1];
             if ($gallery_id) {
                 $order += 1;
-                $wpdb->insert($gallery_table, [
+                $wpdb->insert(
+                    $gallery_table, [
                     'media_id' => $id,
                     'order' => $order,
                     'gallery_id' => $gallery_id
-                ]);
+                    ]
+                );
             }
         }
 
@@ -204,7 +222,8 @@ class Gallery_5cript_Plugin {
     /**
      * Initialize shortcodes.
      */
-    public function init_shortcodes() {
+    public function init_shortcodes()
+    {
         if (!shortcode_exists('gallery_shortcode')) {
             add_shortcode('gallery_shortcode', [$this, 'gallery_shortcode_callback']);
         }
@@ -212,15 +231,18 @@ class Gallery_5cript_Plugin {
     /**
      * Callback function for the gallery shortcode.
      */
-    public function gallery_shortcode_callback($atts = [], $content = null, $tag = '') {
+    public function gallery_shortcode_callback($atts = [], $content = null, $tag = '')
+    {
         $atts = array_change_key_case((array)$atts, CASE_LOWER);
 
         ob_start();
-        require_once(GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php');
+        include_once GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php';
 
-        $gallery_atts = shortcode_atts([
+        $gallery_atts = shortcode_atts(
+            [
             'id' => 99,
-        ], $atts, $tag);
+            ], $atts, $tag
+        );
 
         esc_html(lightbox($gallery_atts['id']));
 
@@ -230,12 +252,13 @@ class Gallery_5cript_Plugin {
     /**
      * Handle AJAX request to save images.
      */
-    public function save_images() {
+    public function save_images()
+    {
         if (!isset($_REQUEST['nonce']) || !wp_verify_nonce($_REQUEST['nonce'], 'save_images_nonce')) {
             wp_send_json_error("You are not allowed for this!", 403);
         }
 
-        require_once(GALLERY_5CRIPT_PATH . 'helper.php');
+        include_once GALLERY_5CRIPT_PATH . 'helper.php';
         $helper = new Gallery_5cript_Helper();
         $query = [];
         if (isset($_POST['update'])) {
@@ -258,9 +281,11 @@ class Gallery_5cript_Plugin {
 
 }
 
-class Gallery_5cript_Settings {
+class Gallery_5cript_Settings
+{
 
-    public function __construct() {
+    public function __construct()
+    {
         add_action('admin_menu', [$this, 'add_settings_page']);
         add_action('admin_init', [$this, 'register_settings']);
 
@@ -268,7 +293,8 @@ class Gallery_5cript_Settings {
     /**
      * Add settings page to the admin menu.
      */
-    public function add_settings_page() {
+    public function add_settings_page()
+    {
         add_options_page(
             'Gallery 5cript Settings',
             'Gallery 5cript',
@@ -280,7 +306,8 @@ class Gallery_5cript_Settings {
     /**
      * Create the settings page content.
      */
-    public function create_settings_page() {
+    public function create_settings_page()
+    {
         ?>
         <div class="wrap">
             <h1>Gallery 5cript Settings</h1>
@@ -297,7 +324,8 @@ class Gallery_5cript_Settings {
     /**
      * Register settings, section, and fields.
      */
-    public function register_settings() {
+    public function register_settings()
+    {
         register_setting('gallery_5cript_settings_group', 'gallery_5cript_delete_data_on_uninstall');
 
         add_settings_section(
@@ -318,7 +346,8 @@ class Gallery_5cript_Settings {
     /**
      * Callback for the delete data on uninstall field.
      */
-    public function delete_data_on_uninstall_callback() {
+    public function delete_data_on_uninstall_callback()
+    {
         $value = get_option('gallery_5cript_delete_data_on_uninstall', 0);
         echo '<input type="checkbox" id="gallery_5cript_delete_data_on_uninstall" name="gallery_5cript_delete_data_on_uninstall" value="1"' . checked(1, $value, false) . ' />';
         echo '<label for="gallery_5cript_delete_data_on_uninstall"> Check this box if you want to delete all plugin data upon uninstall.</label>';

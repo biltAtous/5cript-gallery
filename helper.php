@@ -1,6 +1,10 @@
 <?php
-
-class Gallery_5cript_Helper {
+/**
+ * @file
+ * A helper function to assist with the db operation and some rendering.
+ */
+class Gallery_5cript_Helper
+{
 
     public string $db_prefix;
     public string $table_gallery;
@@ -16,14 +20,11 @@ class Gallery_5cript_Helper {
         $wpdb->flush();
     }
 
-    public function get_table_gallery_name(){
-        return $this->table_gallery;
-    }
-
     /**
-    * Return all the gallery ids.
-    */
-    public function get_gallery_ids(){
+     * Return all the gallery ids.
+     */
+    public function get_gallery_ids()
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT `id` FROM `$this->table_gallery` ", ARRAY_A);
         $wpdb->flush();
@@ -33,7 +34,8 @@ class Gallery_5cript_Helper {
     /**
      * Get gallery images.
      */
-    public function get_gallery_images($id) {
+    public function get_gallery_images($id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $id ", OBJECT);
         $wpdb->flush();
@@ -42,7 +44,8 @@ class Gallery_5cript_Helper {
     /**
      * Get gallery images objects.
      */
-    public function get_gallery_images_objects($id) {
+    public function get_gallery_images_objects($id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $id ORDER BY `order` ASC ", ARRAY_A);
 
@@ -57,7 +60,8 @@ class Gallery_5cript_Helper {
     /**
      * Get gallery images ids.
      */
-    public function get_gallery_images_ids($gallery_id) {
+    public function get_gallery_images_ids($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT `media_id` FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $gallery_id ORDER BY `order` ASC ", ARRAY_A);
         $wpdb->flush();
@@ -66,7 +70,8 @@ class Gallery_5cript_Helper {
     /**
      * Check if gallery id exists.
      */
-    public function gallery_id_exists($gallery_id) {
+    public function gallery_id_exists($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $wpdb->flush();
@@ -75,7 +80,8 @@ class Gallery_5cript_Helper {
     /**
      * Get gallery title.
      */
-    public function get_gallery_title($gallery_id) {
+    public function get_gallery_title($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT `name` FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $wpdb->flush();
@@ -85,17 +91,18 @@ class Gallery_5cript_Helper {
     /**
      * Get gallery object.
      */
-    public function get_gallery_object($gallery_id) {
+    public function get_gallery_object($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $wpdb->flush();
         return $query;
     }
-
     /**
      * Get all attachments.
      */
-    public function get_all_attachments() {
+    public function get_all_attachments()
+    {
         global $wpdb;
         $wp_posts = $this->db_prefix . "posts";
         $query = $wpdb->get_results(" SELECT `ID` FROM `$wp_posts` WHERE `post_type` LIKE 'attachment' AND `post_status` LIKE 'inherit'; ", ARRAY_A);
@@ -107,11 +114,12 @@ class Gallery_5cript_Helper {
     /**
      * Find max order in gallery.
      */
-    public function find_max_order_in_gallery($gallery_id) {
+    public function find_max_order_in_gallery($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
         $order = $query[0]["order"]; 
-        if ($order !== NULL) {
+        if ($order !== null) {
             return intval($order);
         }
         $wpdb->flush();
@@ -120,7 +128,8 @@ class Gallery_5cript_Helper {
     /**
      * Update image order.
      */
-    public function update_image_order($data) {
+    public function update_image_order($data)
+    {
         global $wpdb;
         foreach ($data as $item) {
             $media_id = $item['media_id'];
@@ -133,7 +142,8 @@ class Gallery_5cript_Helper {
     /**
      * Remove images from gallery.
      */
-    public function remove_images_from_gallery($data) {
+    public function remove_images_from_gallery($data)
+    {
         global $wpdb;
         foreach ($data as $item) {
             $id = $item;
@@ -145,11 +155,13 @@ class Gallery_5cript_Helper {
 
 }
 
-class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper{
+class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
+{
     /**
      * Render image modal for admin.
      */
-    public function image_modal_admin() {
+    public function image_modal_admin()
+    {
         $image_ids = $this->get_all_attachments();
         ?>
         <section class="g5-p-8">
@@ -190,7 +202,8 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper{
     /**
      * Render image card modal.
      */
-    public static function image_card_modal($image_id) {
+    public static function image_card_modal($image_id)
+    {
         $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
         ?>
         <label class="g5 g5-cursor-pointer g5-shadow-lg g5-relative g5-gallery-image g5-border-2" >
@@ -202,7 +215,8 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper{
     /**
      * Render image card for admin.
      */
-    public static function image_card_admin($media_id, $id, $order, $url) {
+    public static function image_card_admin($media_id, $id, $order, $url)
+    {
         ?>
         <div 
             class="g5-relative g5-cursor-move g5-drag-drop-element"
@@ -226,9 +240,10 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper{
         <?php
     }
     /**
-    * Create gallery card for backend.
-    */
-    public function create_gallery_card_backend($gallery_id) {
+     * Create gallery card for backend.
+     */
+    public function create_gallery_card_backend($gallery_id)
+    {
         $gallery_object = $this->get_gallery_object($gallery_id)[0];
    
         $title = $gallery_object['name'];

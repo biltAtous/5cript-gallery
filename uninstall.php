@@ -1,16 +1,18 @@
 <?php
 
 // if uninstall.php is not called by WordPress, die
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+if (! defined('WP_UNINSTALL_PLUGIN') ) {
     die;
 }
 
-class Gallery_5cript_Uninstaller {
+class Gallery_5cript_Uninstaller
+{
 
     /**
      * Uninstall the plugin.
      */
-    public static function uninstall() {
+    public static function uninstall()
+    {
         // Check if the user has requested to delete the plugin data
         $delete_data = get_option('gallery_5cript_delete_data_on_uninstall');
 
@@ -25,7 +27,8 @@ class Gallery_5cript_Uninstaller {
     /**
      * Delete the plugin data.
      */
-    private static function delete_plugin_data() {
+    private static function delete_plugin_data()
+    {
         global $wpdb;
 
         // Define the table names

@@ -1,8 +1,8 @@
 <?php 
-require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
+require_once GALLERY_5CRIPT_PATH . 'helper.php';
 $helper = new Gallery_5cript_Helper();
 $helper_render = new Gallery_5cript_Helper_Render();
-if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
+if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
 
     echo '<h2>Edit Gallery</h2>';
   
@@ -11,7 +11,7 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
 
     $image_objects = $helper->get_gallery_images_objects($gallery_id);
 
-        ?>
+    ?>
         <section class="g5-p-8">
 
         <p id="g5-shortcode-message" class="g5-text-xl g5-gray-700 g5-text-center g5-hidden">
@@ -31,21 +31,21 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
 
             <div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-dragdrop-container">
         <?php
-            foreach($image_objects as $item){
-                $media_id = $item['media_id'];
-                $id = $item['id'];
-                $order = $item['order'];
-                $url = $item['url'];
-                $helper_render->image_card_admin($media_id, $id, $order, $url);
-            }
-                ?>
+        foreach($image_objects as $item){
+            $media_id = $item['media_id'];
+            $id = $item['id'];
+            $order = $item['order'];
+            $url = $item['url'];
+            $helper_render->image_card_admin($media_id, $id, $order, $url);
+        }
+        ?>
             </div>
 
             <p class="g5-pt-8 g5-text-sm g5-text-center">[gallery_shortcode id="<?php echo $gallery_id; ?>"][/gallery_shortcode]</p>
 
     </section>
         <?php
-    $helper_render->image_modal_admin();
+        $helper_render->image_modal_admin();
 
     
 }else{
@@ -59,17 +59,17 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
     <section class="g5-p-8">
         <h2 class="g5-text-2xl">Edit Galleries</h2>
         <?php
-            if(!empty($ids)){
-                echo '<div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">';
-                foreach($ids as $id){
+        if(!empty($ids)) {
+            echo '<div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">';
+            foreach($ids as $id){
 
-                    $helper_render->create_gallery_card_backend($id['id']);
-                }
-                echo '</section>';
+                $helper_render->create_gallery_card_backend($id['id']);
             }
-            ?>
+            echo '</section>';
+        }
+        ?>
         <?php
-        if(empty($ids)){
+        if(empty($ids)) {
             echo '<section class="g5-py-8">';
                 echo '<h4>No gallery yet ...</h4>';
             echo '</section>';
