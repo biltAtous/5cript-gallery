@@ -263,9 +263,8 @@ class Gallery_5cript_Settings {
     public function __construct() {
         add_action('admin_menu', [$this, 'add_settings_page']);
         add_action('admin_init', [$this, 'register_settings']);
-        // var_dump('asdfasdfasdfasdfas');
-    }
 
+    }
     /**
      * Add settings page to the admin menu.
      */
@@ -278,7 +277,6 @@ class Gallery_5cript_Settings {
             [$this, 'create_settings_page']
         );
     }
-
     /**
      * Create the settings page content.
      */
@@ -296,7 +294,6 @@ class Gallery_5cript_Settings {
         </div>
         <?php
     }
-
     /**
      * Register settings, section, and fields.
      */
@@ -318,7 +315,6 @@ class Gallery_5cript_Settings {
             'gallery_5cript_settings_section'
         );
     }
-
     /**
      * Callback for the delete data on uninstall field.
      */

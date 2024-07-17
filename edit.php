@@ -1,7 +1,7 @@
 <?php 
 require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
 $helper = new Gallery_5cript_Helper();
-
+$helper_render = new Gallery_5cript_Helper_Render();
 if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
 
     echo '<h2>Edit Gallery</h2>';
@@ -36,7 +36,7 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
                 $id = $item['id'];
                 $order = $item['order'];
                 $url = $item['url'];
-                $helper->image_card_admin($media_id, $id, $order, $url);
+                $helper_render->image_card_admin($media_id, $id, $order, $url);
             }
                 ?>
             </div>
@@ -45,7 +45,7 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
 
     </section>
         <?php
-    $helper->image_modal_admin();
+    $helper_render->image_modal_admin();
 
     
 }else{
@@ -63,7 +63,7 @@ if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
                 echo '<div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">';
                 foreach($ids as $id){
 
-                    $helper->create_gallery_card_backend($id['id']);
+                    $helper_render->create_gallery_card_backend($id['id']);
                 }
                 echo '</section>';
             }
