@@ -1,9 +1,10 @@
 <?php 
 
-require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
+require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 
-function lightbox_card($image_id, $order){
+function lightbox_card($image_id, $order)
+{
 
 
     //get global sizes -> it will have to move somewhere higher on lifecycle
@@ -12,9 +13,9 @@ function lightbox_card($image_id, $order){
     //get all urls for all sizes
     
     //alternative text
-    $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', TRUE);
+    $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
     //case no alt, take the title instead
-    if( empty($image_alt) || $image_alt == '' ){
+    if(empty($image_alt) || $image_alt == '' ) {
         $image_title = get_the_title($image_id);
         $image_alt = $image_title;
     }
@@ -27,23 +28,24 @@ function lightbox_card($image_id, $order){
     // var_dump($sizes);
     
     //construct the image tag below
-?>
+    ?>
 
     <picture class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" data-gallery-order="<?php echo $order; ?>" data-dialog-image="<?php echo $main_source; ?>" data-alt="<?php echo $image_alt;  ?>">
         
         <img class="g5-w-full g5-h-full g5-object-center g5-object-cover" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
     </picture>
 
-<?php
+    <?php
 }
 
 
-function lightbox($gallery_id){
+function lightbox($gallery_id)
+{
     
+    $helper = new Gallery_5cript_Helper();
+    $ids = $helper->get_gallery_images_ids($gallery_id); 
 
-    $ids = get_gallery_images_ids($gallery_id); 
-
-?>
+    ?>
 
     <section class="g5-lightbox g5-max-w-[1280px] g5-mx-auto">
         <div class="g5-gallery g5-p-8">
@@ -51,10 +53,10 @@ function lightbox($gallery_id){
                 
                 <?php 
                     $order = 0;
-                    foreach($ids as $id){
-                        lightbox_card($id['media_id'], $order);
-                        $order+=1; 
-                    } 
+                foreach($ids as $id){
+                    lightbox_card($id['media_id'], $order);
+                    $order+=1; 
+                } 
                 
                 ?>
             
@@ -94,7 +96,7 @@ function lightbox($gallery_id){
 
     
 
-<?php
+    <?php
 }
 
 
