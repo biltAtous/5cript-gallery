@@ -1,13 +1,16 @@
 <?php 
 require_once( GALLERY_5CRIPT_PATH . 'helper.php' );
-if( isset($_GET['id']) && gallery_id_exists($_GET['id']) ){
+$helper = new Gallery_5cript_Helper();
+
+if( isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ){
 
     echo '<h2>Edit Gallery</h2>';
   
     //case that has parameter so you get to edit the specific gallery
     $gallery_id = $_GET['id'];
 
-    $image_objects = get_gallery_images_objects($gallery_id);
+    $image_objects = $helper->get_gallery_images_objects($gallery_id);
+
         ?>
         <section class="g5-p-8">
 
@@ -33,7 +36,7 @@ if( isset($_GET['id']) && gallery_id_exists($_GET['id']) ){
                 $id = $item['id'];
                 $order = $item['order'];
                 $url = $item['url'];
-                image_card_admin($media_id, $id, $order, $url);
+                $helper->image_card_admin($media_id, $id, $order, $url);
             }
                 ?>
             </div>
@@ -42,32 +45,31 @@ if( isset($_GET['id']) && gallery_id_exists($_GET['id']) ){
 
     </section>
         <?php
-    image_modal_admin();
+    $helper->image_modal_admin();
 
     
 }else{
 
 
     
-    global $wpdb;
-    $gallery_table = $wpdb->prefix . "gallery_5cript";
-    $query = $wpdb->get_results(" SELECT `id` FROM `$gallery_table` ", OBJECT);
-    $ids = [];
+
+    $ids = $helper->get_gallery_ids();
+
     ?>
     <section class="g5-p-8">
         <h2 class="g5-text-2xl">Edit Galleries</h2>
         <?php
-            if(!empty($query)){
+            if(!empty($ids)){
                 echo '<div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-py-8">';
-                foreach($query as $id){
-                    array_push($ids, $id->id);
-                    create_gallery_card_backend($id->id);
+                foreach($ids as $id){
+
+                    $helper->create_gallery_card_backend($id['id']);
                 }
                 echo '</section>';
             }
             ?>
         <?php
-        if(empty($query)){
+        if(empty($ids)){
             echo '<section class="g5-py-8">';
                 echo '<h4>No gallery yet ...</h4>';
             echo '</section>';

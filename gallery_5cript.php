@@ -181,7 +181,8 @@ class Gallery_5cript_Plugin {
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
 
         require_once(GALLERY_5CRIPT_PATH . 'helper.php');
-        $order = find_max_order_in_gallery($gallery_id);
+        $helper = new Gallery_5cript_Helper();
+        $order = $helper->find_max_order_in_gallery($gallery_id);
 
         foreach ($ids as $details) {
             $details = explode(',', $details);
@@ -235,16 +236,16 @@ class Gallery_5cript_Plugin {
         }
 
         require_once(GALLERY_5CRIPT_PATH . 'helper.php');
-
+        $helper = new Gallery_5cript_Helper();
         $query = [];
         if (isset($_POST['update'])) {
             $data = $_POST['update'];
-            $query = update_image_order($data);
+            $query = $helper->update_image_order($data);
         }
 
         if (isset($_POST['delete'])) {
             $data = $_POST['delete'];
-            $query = remove_images_from_gallery($data);
+            $query = $helper->remove_images_from_gallery($data);
         }
 
         if (empty($query) || $query == []) {
