@@ -23,11 +23,14 @@ if (! defined('ABSPATH') ) {
 class Gallery_5cript_Plugin
 {
 
+    public $plugin_data;
+
     public function __construct()
     {
         $this->define_constants();
         $this->includes();
         $this->init_hooks();
+        $this->plugin_data = get_plugin_data( __FILE__ );
     }
     
     /**
@@ -53,7 +56,7 @@ class Gallery_5cript_Plugin
     private function init_hooks()
     {
         add_action('init', [$this, 'setup_db']);
-        add_action('init', [$this, 'enqueue_frontend_styles']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_styles']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_scripts']);
         add_action('admin_footer', [$this, 'enqueue_admin_scripts']);
         add_action('admin_menu', [$this, 'add_admin_menus']);
@@ -71,25 +74,25 @@ class Gallery_5cript_Plugin
         $charset_collate = $wpdb->get_charset_collate();
 
         $gallery_table = $wpdb->prefix . "gallery_5cript";
-        $sql_gallery_table = "CREATE TABLE IF NOT EXISTS $gallery_table (
+        $sql_gallery_table = " CREATE TABLE IF NOT EXISTS $gallery_table (
             `id` INT(200) UNSIGNED NOT NULL AUTO_INCREMENT,
             `name` VARCHAR(200) NOT NULL, 
             `type` VARCHAR(200) DEFAULT NULL,
             `settings` JSON DEFAULT NULL,
             `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`)
-        ) $charset_collate;";
+        ) $charset_collate; ";
         dbDelta($sql_gallery_table);
 
         $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
-        $sql_gallery_media = "CREATE TABLE IF NOT EXISTS $gallery_table_media (
+        $sql_gallery_media = " CREATE TABLE IF NOT EXISTS $gallery_table_media (
             `id` INT(200) UNSIGNED NOT NULL AUTO_INCREMENT,
             `media_id` INT(200) NOT NULL, 
             `order` INT(200) UNSIGNED NULL,
             `gallery_id` INT(200) NOT NULL,
             `caption` VARCHAR(2000) NULL,
             PRIMARY KEY (`id`)
-        ) $charset_collate;";
+        ) $charset_collate; ";
         dbDelta($sql_gallery_media);
     }
     /**
@@ -97,7 +100,7 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_styles()
     {
-        wp_register_style('output_css', GALLERY_5CRIPT_URL . 'output.css', [], '1.2.2');
+        wp_register_style('output_css', GALLERY_5CRIPT_URL . 'output.css', [], $this->plugin_data["Version"]);
         wp_enqueue_style('output_css');
     }
     /**
@@ -105,7 +108,7 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_scripts()
     {
-        wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], '1.0.0');
+        wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], $this->plugin_data["Version"]);
     }
     /**
      * Enqueue scripts for admin area.
