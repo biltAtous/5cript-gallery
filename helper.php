@@ -167,11 +167,11 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
         <section class="g5-p-8">
             <div class="g5-flex g5-flex-row g5-gap-8">
                 <div class="g5-max-w-md">
-                    <button id="g5-open-media-dialog" class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2">Insert Media</button>
+                    <button id="g5-open-media-dialog" class="g5-button">Insert Media</button>
                     <p>Already uploaded in<br> media gallery</p>
                 </div>
                 <div class="g5-flex g5-flex-col">
-                    <a class="g5-text-xl g5-border g5-p-4 g5-shadow-lg g5-border g5-border-2" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
+                    <a class="g5-button" href="<?php echo admin_url(); ?>media-new.php" target="_blank">Upload Media</a><br>
                     <p>Not yet in the media gallery</p>
                 </div>
             </div>
@@ -251,8 +251,8 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
         $created_at = $gallery_object['created_at'];
         $created_at = substr($created_at, 0, 10);
         ?>
-        <a href="?page=edit-gallery-5cript&id=<?php echo $gallery_id; ?>" class="g5-grid g5-gap-2 g5-p-8 g5-max-w-lg g5-rounded-md g5-border g5-shadow-md g5-bg-white">
-            <h1 class="g5-text-2xl g5-pb-4"><?php echo $title ?></h1>
+        <a href="?page=edit-gallery-5cript&id=<?php echo $gallery_id; ?>" class="g5-card-backend">
+            <h1 class="g5-text-2xl"><?php echo $title ?></h1>
             <h3 class="g5-text-lg">ID: <?php echo $gallery_id ?></h3>
             <p class="g5-text-sm"><?php echo $type ?></p>
             <p class="g5-text-sm"><?php echo $created_at ?></p>

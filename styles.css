@@ -1,13 +1,10 @@
-@tailwind base;
+/* @tailwind base; */
 @tailwind components;
-@tailwind utilities;
+@tailwind utilities; 
 
 .g5 dialog[open]::backdrop{
     background-color: rgba(97, 97, 97, 0.6);
 }
-
-
-
 
 .g5 label:has(input[type=checkbox]:checked) {
     box-sizing: border-box;
@@ -131,4 +128,61 @@
     49.99%{transform:scaleY(1)  rotate(135deg)}
     50%   {transform:scaleY(-1) rotate(0deg)}
     100%  {transform:scaleY(-1) rotate(-135deg)}
+}
+
+.g5-rotate-45{
+    transform: rotate(45deg);
+}
+.g5-rotate-135{
+    transform: rotate(135deg);
+}
+.g5-rotate-180{
+    transform: rotate(180deg);
+}
+
+#g5-close-dialog{
+    border: 2px solid black;
+}
+
+.g5-button{
+
+    text-decoration: none;
+    border: 1px solid black;
+    padding: 12px 8px;
+    font-size:18px;
+    background: rgb(246, 255, 230);
+    color: black;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    text-align: center;
+    font-weight: 500;
+}
+
+.g5-button:hover{
+    color: black !important;
+}
+.g5-card-backend{
+    text-decoration: none;
+    color: black;
+    max-width: 280px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid darkgray;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    word-break: break-all;
+}
+
+.g5-card-backend:hover{
+    background: white;
+    color: black;
+}
+
+.g5-card-backend div {
+    text-decoration: none;
+    width: auto;
+    word-break: break-all;
 }

@@ -48,6 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const createImage = () => {
             const image = document.createElement('img');
             image.classList.add('g5-max-h-[90vh]');
+            image.classList.add('g5-max-w-[80vw]');
+            image.autofocus = true;
             return image;
         };
         const clearModal = () => {

@@ -48,15 +48,16 @@ class Gallery_5cript_Plugin
      */
     private function includes()
     {
-        include_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     }
     /**
      * Initialize WordPress hooks.
      */
     private function init_hooks()
     {
-        add_action('init', [$this, 'setup_db']);
+        register_activation_hook( __FILE__, [$this, 'setup_db'] );
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_styles']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_frontend_styles']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_scripts']);
         add_action('admin_footer', [$this, 'enqueue_admin_scripts']);
         add_action('admin_menu', [$this, 'add_admin_menus']);
