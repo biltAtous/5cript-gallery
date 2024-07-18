@@ -91,6 +91,7 @@ class Gallery_5cript_Plugin
             `media_id` INT(200) NOT NULL, 
             `order` INT(200) UNSIGNED NULL,
             `gallery_id` INT(200) NOT NULL,
+            `video_url` VARCHAR(2000) NULL,
             `caption` VARCHAR(2000) NULL,
             PRIMARY KEY (`id`)
         ) $charset_collate; ";
@@ -208,8 +209,10 @@ class Gallery_5cript_Plugin
             $details = explode(',', $details);
             $id = $details[0];
             $order = $details[1];
+
+            // $order -= 1;
             if ($gallery_id) {
-                $order += 1;
+                // $order += 1;
                 $wpdb->insert(
                     $gallery_table, [
                     'media_id' => $id,
@@ -267,13 +270,15 @@ class Gallery_5cript_Plugin
         $query = [];
         if (isset($_POST['update'])) {
             $data = $_POST['update'];
-            $query = $helper->update_image_order($data);
+            $query = $helper->update_image($data);
         }
 
         if (isset($_POST['delete'])) {
             $data = $_POST['delete'];
             $query = $helper->remove_images_from_gallery($data);
         }
+
+
 
         if (empty($query) || $query == []) {
             wp_send_json(['success' => true]);

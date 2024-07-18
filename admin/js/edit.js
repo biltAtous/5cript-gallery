@@ -89,6 +89,10 @@ let clientY = undefined;
 let correctOnX = 0;  
 let correctOnY = 0; 
 
+const captionBtns = document.querySelectorAll('.g5-caption');
+
+
+
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
     const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
@@ -182,7 +186,8 @@ const gatherData = (container) =>{
         const id = elem.getAttribute('data-id');
         const mediaId = elem.getAttribute('data-media-id');
         const order = elem.getAttribute('data-order');
-        data.push({id: id, media_id: mediaId, order: order})
+        const caption = elem.getAttribute('data-caption');
+        data.push({id: id, media_id: mediaId, order: order, caption: caption})
     });
     // console.log(data);
     return data;
@@ -199,6 +204,46 @@ trashBtns.forEach(trash=>{
         
     });
 });
+
+const captionDialog = (caption, grandpapa)=>{
+    const dialog = document.createElement('dialog');
+    const input = document.createElement('input');
+    if(caption.length > 0){
+        input.value = caption;
+    }else{
+        input.placeholder = 'Caption...';
+    }
+    input.autofocus = true;
+    dialog.appendChild(input);
+
+    input.addEventListener('input', (e)=>{
+        let newCaption = e.target.value;
+        grandpapa.setAttribute('data-caption', newCaption);
+        informSave();
+    });
+
+    return dialog;
+}
+
+captionBtns.forEach(caption=>{
+    caption.addEventListener('click', (e)=>{
+        let grandpapa = e.target.parentElement.parentElement;
+        let caption = '';
+        if(grandpapa.getAttribute('data-caption')){
+            caption = grandpapa.getAttribute('data-caption');            
+        }
+        const d = captionDialog(caption, grandpapa);
+        const body = document.getElementById('wpcontent');
+        body.appendChild(d);
+        d.showModal();
+        d.addEventListener('click', (e)=>{
+            if(e.target.nodeName !== 'INPUT'){
+                d.close();
+            }
+        })
+
+    });
+})
 
 const addToBin = (item)=>{
     informSave();

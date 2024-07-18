@@ -36,7 +36,8 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
             $id = $item['id'];
             $order = $item['order'];
             $url = $item['url'];
-            $helper_render->image_card_admin($media_id, $id, $order, $url);
+            $caption = $item['caption'];
+            $helper_render->image_card_admin($media_id, $id, $order, $url, $caption);
         }
         ?>
             </div>
