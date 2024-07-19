@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
     interface GalleryImage{
         order : number,
         source : string,
-        alt: string
+        alt: string,
+        caption: string,
+        video: string
     }
     
     interface Vector{
@@ -25,7 +27,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     let endVector:Vector = {x:null, y:null };
     const previousImageBtn = document.getElementById('g5-left-arrow');
     const nextImageBtn = document.getElementById('g5-right-arrow');
-
+    const caption = document.querySelector('#g5-caption p');
 
     if(dialog){  
         const openDialog = ():void => {
@@ -69,8 +71,33 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 imgs.forEach((img:any)=>{
                     img.remove();
                 })
+                const iframe = modal.querySelector('iframe');
+                if(iframe){
+                    iframe.remove();
+                }
             }
         }
+
+        const youtubeEmbed = (url:string):any=>{
+            url = 'https://www.youtube.com/embed/' + url;
+            const iframe = document.createElement('iframe');
+            // iframe.width = '100%';
+            // iframe.style.minWidth = " 60vw";
+            // iframe.style.aspectRatio = " 16 / 9;";
+            iframe.src = url;
+            iframe.title = "YouTube video player" ;
+            iframe.allow = "accelerometer";
+            iframe.setAttribute('autoplay', 'true');
+            iframe.setAttribute('gyroscope', 'true');
+            iframe.setAttribute('picture-in-picture', 'true');
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.setAttribute('allowfullscreen', 'true');
+
+            return iframe;
+
+            // return `<iframe width="560" height="315" src="${url}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+            
+        };
         
         const loadImage = async (galleryItem:GalleryImage, modal:HTMLElement):Promise<any>=>{
             return new Promise((resolve, reject)=>{
@@ -85,11 +112,26 @@ document.addEventListener('DOMContentLoaded', ()=>{
             });
         };
         
+        const loadVideo = (galleryItem:GalleryImage, injectionSpot:HTMLElement):void=>{
+            clearModal();
+            const video = youtubeEmbed(galleryItem['video']);
+            injectionSpot.appendChild(video);
+        };  
+
+
+
         const populateDialog = async (galleryItem:GalleryImage):Promise<void> => {
-            await loadImage(galleryItem, injectionSpot);
+            if(galleryItem['video'].length > 0){
+                loadVideo(galleryItem, injectionSpot);
+            }else{
+                await loadImage(galleryItem, injectionSpot);
+            }
             const loader = modal.querySelector('.g5-loader');
             if(!loader.classList.contains('g5-hidden')){
                 loader.classList.add('g5-hidden');        
+            }
+            if(caption){
+                caption.innerHTML = galleryItem.caption;
             }
         };
         
@@ -133,6 +175,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 order: Number(pic.getAttribute('data-gallery-order')),
                 source: pic.getAttribute('data-dialog-image'),
                 alt: pic.getAttribute('data-alt'),
+                caption: pic.getAttribute('data-caption'),
+                video: pic.getAttribute('data-video'),
             };
 
             pictureArray.push( imageItem );
