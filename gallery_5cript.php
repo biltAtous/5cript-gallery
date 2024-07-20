@@ -287,6 +287,12 @@ class Gallery_5cript_Plugin
             $query = $helper->remove_images_from_gallery($data);
         }
 
+        if(isset($_POST['type']) && isset($_POST['galleryId'])){
+            $type = $_POST['type'];
+            $gallery_id = $_POST['galleryId'];
+            $query = $helper->change_gallery_type($type, $gallery_id);
+        }
+
         if (empty($query) || $query == []) {
             wp_send_json(['success' => true]);
         }

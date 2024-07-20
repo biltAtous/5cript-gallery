@@ -158,6 +158,16 @@ class Gallery_5cript_Helper
         $wpdb->flush();
     }
     /**
+     * Update gallery type.
+     */
+    public function change_gallery_type($type, $gallery_id)
+    {
+        global $wpdb;
+        $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `type`='$type' WHERE `id`='$gallery_id' ;  ", OBJECT);
+        $wpdb->flush();
+    }
+
+    /**
      * Remove images from gallery.
      */
     public function remove_images_from_gallery($data)

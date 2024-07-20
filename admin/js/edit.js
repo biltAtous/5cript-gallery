@@ -92,8 +92,9 @@ let correctOnY = 0;
 const captionBtns = document.querySelectorAll('.g5-caption');
 const videoBtns = document.querySelectorAll('.g5-video');
 
-
-
+const gallerySelect = document.getElementById('g5-type');
+const galleryWrapper = document.querySelector('.g5-gallery-wrapper');
+const selectedType = document.querySelector('.g5-gallery-wrapper').getAttribute('data-selected-type');
 
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
@@ -170,7 +171,6 @@ const findMaxOrder = (container)=>{
 
 }
 
-
 const reOrder = (container) => {
     const elems = container.querySelectorAll('.g5-drag-drop-element');
     let counter = 1;
@@ -194,6 +194,10 @@ const gatherData = (container) =>{
     });
     // console.log(data);
     return data;
+}
+
+const getType = ()=>{
+    return gallerySelect.value;
 }
 
 trashBtns.forEach(trash=>{
@@ -303,6 +307,18 @@ const makeItemDisappear = (item) =>{
     item.classList.add('g5-hide');
 };
 
+if(gallerySelect){
+    //set correctly the already selected type
+    for(let index = 0 ; index < gallerySelect.length ; index++){
+        let optionValue = gallerySelect[index].value;
+        if(optionValue === selectedType){
+            gallerySelect[index].selected = true;
+        }
+    }
+    gallerySelect.addEventListener('change', (e)=>{
+        informSave();
+    });
+}
 
 
 const sendImageData = () => {
@@ -315,6 +331,8 @@ const sendImageData = () => {
         action : 'save_images',
         nonce : edit_js_object.saveImagesNonce,
         update: toUpdate,
+        type: getType(),
+        galleryId: galleryWrapper.getAttribute('data-gallery-id'),
         delete: bin
     }
     //console.log(passObj)

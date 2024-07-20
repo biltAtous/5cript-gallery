@@ -12,11 +12,18 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
     $image_objects = $helper->get_gallery_images_objects($gallery_id);
 
     ?>
-        <section class="g5-p-8">
+        <section class="g5-p-8 g5-gallery-wrapper" 
+        data-gallery-id="<?php echo $_GET['id'] ;  ?>"
+        data-selected-type="<?php echo $helper->get_gallery_type($_GET['id']) ;  ?>"     >
 
-        <p id="g5-shortcode-message" class="g5-text-xl g5-gray-700 g5-text-center g5-hidden">
-            Shortcode copied!
-        </p>
+            <p id="g5-shortcode-message" class="g5-text-xl g5-gray-700 g5-text-center g5-hidden">
+                Shortcode copied!
+            </p>
+
+            <select name="type" id="g5-type">
+                <option value="lightbox">lightbox</option>
+                <option value="dark">dark</option>
+            </select>
         
             <div class="g5-py-8 g5-flex g5-flex-row g5-gap-4">
                 <button id="g5-save" class="g5-border g5-py-2 g5-px-4 g5-bg-gray-400 g5-font-medium">Save</button>
