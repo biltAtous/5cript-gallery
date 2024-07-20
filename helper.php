@@ -53,7 +53,8 @@ class Gallery_5cript_Helper
         foreach ($query as $item) {
 
             $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
-            array_push($objects, ['id' => $item["id"], 
+            array_push($objects, [
+            'id' => $item["id"], 
             'order' => $item["order"], 'url' => $url, 
             'media_id' => $item['media_id'],
             'caption' => $item['caption'],
@@ -180,6 +181,45 @@ class Gallery_5cript_Helper
         $wpdb->flush();
     }
 
+    public function get_picture_sources($image_id)
+    {
+        $global_images_sizes = get_intermediate_image_sizes();
+        $image_size_objects = [];
+        $sources = '';
+        $sources_array = []; //to compare
+        $counter = -1;
+        if(count($global_images_sizes) == 1){
+            //then are no sizes images there should be no sources
+            unset($image_id);
+            return '';
+        }
+        foreach($global_images_sizes as $s){
+            $image_url = wp_get_attachment_image_url($image_id, $s);
+            $dimensions = wp_getimagesize(wp_get_attachment_image_url($image_id, $s))[3]; //hopefully always at index 3
+            $dimension_array = explode('"', $dimensions);
+    
+            if($dimension_array[0]=='width='){
+                $width = $dimension_array[1];
+            }else{
+                $width = null;
+            }
+            // array_push($image_size_objects, ['width' => $width, 'url' => $image_url]);
+            $source_tag = "<source src='$image_url' media='(min-width:".$width."px)' />";
+            if($counter == -1){
+                $sources .= $source_tag;
+            }else if( $sources_array[$counter] !== $source_tag 
+                && $counter > -1
+                && $width !== null    
+            ){
+                $sources .= $source_tag;
+            } 
+            array_push($sources_array, $source_tag);
+            $counter+=1;
+        }
+        unset($media_id);
+        return $sources;
+
+    }
 
 }
 

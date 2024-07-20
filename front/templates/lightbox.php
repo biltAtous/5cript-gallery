@@ -3,15 +3,11 @@
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 
-function lightbox_card($image_id, $order, $caption, $video)
+function lightbox_card($image_id, $order, $caption, $video, $sources)
 {
-
-
-    //get global sizes -> it will have to move somewhere higher on lifecycle
-    $global_images_sizes = get_intermediate_image_sizes();
-
-    //get all urls for all sizes
     
+    $main_source = wp_get_attachment_image_url($image_id);
+    var_dump($main_source);
     //alternative text
     $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
     //case no alt, take the title instead
@@ -20,12 +16,6 @@ function lightbox_card($image_id, $order, $caption, $video)
         $image_alt = $image_title;
     }
 
-    $main_source = wp_get_attachment_image_url($image_id);
-    
-    // $sizes = wp_getimagesize($url);
-    // var_dump($sizes);
-    
-    //construct the image tag below
     ?>
 
     <picture tabindex="0" aria-label="<?php echo $image_alt;  ?>" class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" 
@@ -33,7 +23,7 @@ function lightbox_card($image_id, $order, $caption, $video)
         data-dialog-image="<?php echo $main_source; ?>" 
         data-caption="<?php echo $caption; ?>" 
         data-video="<?php echo $video; ?>">
-        
+        <?php echo $sources; ?>
         <img aria-hidden="true" class="g5-w-full g5-h-full g5-object-center g5-object-cover" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
     </picture>
 
@@ -58,11 +48,12 @@ function lightbox($gallery_id)
                     $order = 0; //because they come sorted from SQL
                 foreach($image_objects as $image_info){
                     $media_id = $image_info['media_id'];
+                    $media2 = $media_id;
                     // $order = $image_info['order'];
                     $caption = $image_info['caption'];
                     $video_url = $image_info['video'];
-
-                    lightbox_card($media_id, $order, $caption, $video_url);
+                    $sources = $helper->get_picture_sources($media_id);
+                    lightbox_card($media2, $order, $caption, $video_url, $sources);
                     $order+=1; 
                 } 
                 
