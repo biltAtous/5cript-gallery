@@ -5,9 +5,11 @@ require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 function lightbox_card($image_id, $order, $caption, $video, $sources)
 {
-    
-    $main_source = wp_get_attachment_image_url($image_id);
-    var_dump($main_source);
+    if(count(get_intermediate_image_sizes())==0){
+        $main_source = wp_get_attachment_image_url($image_id);
+    }else{
+        $main_source = wp_get_attachment_image_url($image_id, count(get_intermediate_image_sizes()));
+    }
     //alternative text
     $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
     //case no alt, take the title instead
@@ -15,7 +17,6 @@ function lightbox_card($image_id, $order, $caption, $video, $sources)
         $image_title = get_the_title($image_id);
         $image_alt = $image_title;
     }
-
     ?>
 
     <picture tabindex="0" aria-label="<?php echo $image_alt;  ?>" class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" 
@@ -48,12 +49,11 @@ function lightbox($gallery_id)
                     $order = 0; //because they come sorted from SQL
                 foreach($image_objects as $image_info){
                     $media_id = $image_info['media_id'];
-                    $media2 = $media_id;
                     // $order = $image_info['order'];
                     $caption = $image_info['caption'];
-                    $video_url = $image_info['video'];
+                    $video_url = $image_info['video'];    
                     $sources = $helper->get_picture_sources($media_id);
-                    lightbox_card($media2, $order, $caption, $video_url, $sources);
+                    lightbox_card($media_id, $order, $caption, $video_url, $sources);
                     $order+=1; 
                 } 
                 
