@@ -90,6 +90,8 @@ let correctOnX = 0;
 let correctOnY = 0; 
 
 const captionBtns = document.querySelectorAll('.g5-caption');
+const videoBtns = document.querySelectorAll('.g5-video');
+
 
 
 
@@ -187,7 +189,8 @@ const gatherData = (container) =>{
         const mediaId = elem.getAttribute('data-media-id');
         const order = elem.getAttribute('data-order');
         const caption = elem.getAttribute('data-caption');
-        data.push({id: id, media_id: mediaId, order: order, caption: caption})
+        const video = elem.getAttribute('data-video');
+        data.push({id: id, media_id: mediaId, order: order, caption: caption, video: video})
     });
     // console.log(data);
     return data;
@@ -239,6 +242,46 @@ captionBtns.forEach(caption=>{
         d.addEventListener('click', (e)=>{
             if(e.target.nodeName !== 'INPUT'){
                 d.close();
+            }
+        })
+
+    });
+})
+
+const videoDialog = (video, grandpapa)=>{
+    const dialog = document.createElement('dialog');
+    const input = document.createElement('input');
+    if(video.length > 0){
+        input.value = video;
+    }else{
+        input.placeholder = 'YouTube Video ID...';
+    }
+    input.autofocus = true;
+    dialog.appendChild(input);
+
+    input.addEventListener('input', (e)=>{
+        let newVideo = e.target.value;
+        grandpapa.setAttribute('data-video', newVideo);
+        informSave();
+    });
+
+    return dialog;
+}
+
+videoBtns.forEach(video=>{
+    video.addEventListener('click', (e)=>{
+        let grandpapa = e.target.parentElement.parentElement;
+        let video = '';
+        if(grandpapa.getAttribute('data-video')){
+            video = grandpapa.getAttribute('data-video');            
+        }
+        const v = videoDialog(video, grandpapa);
+        const body = document.getElementById('wpcontent');
+        body.appendChild(v);
+        v.showModal();
+        v.addEventListener('click', (e)=>{
+            if(e.target.nodeName !== 'INPUT'){
+                v.close();
             }
         })
 

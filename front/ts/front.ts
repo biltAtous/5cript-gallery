@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', ()=>{
 
     //const dialog = document.getElementById('lightbox-modal');
-    const dialog:HTMLDialogElement|null = document.querySelector(".g5-lightbox dialog");
-    const pictures:NodeListOf<HTMLPictureElement>|null = document.querySelectorAll('.g5-lightbox picture');
+    const dialog:HTMLDialogElement|null = document.querySelector(".g5-gallery dialog");
+    const pictures:NodeListOf<HTMLPictureElement>|null = document.querySelectorAll('.g5-gallery picture');
     
+
     interface GalleryImage{
         order : number,
         source : string,

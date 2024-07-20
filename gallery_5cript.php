@@ -91,7 +91,7 @@ class Gallery_5cript_Plugin
             `media_id` INT(200) NOT NULL, 
             `order` INT(200) UNSIGNED NULL,
             `gallery_id` INT(200) NOT NULL,
-            `video_url` VARCHAR(2000) NULL,
+            `video_id` VARCHAR(2000) NULL,
             `caption` VARCHAR(2000) NULL,
             PRIMARY KEY (`id`)
         ) $charset_collate; ";
@@ -241,17 +241,26 @@ class Gallery_5cript_Plugin
     public function gallery_shortcode_callback($atts = [], $content = null, $tag = '')
     {
         $atts = array_change_key_case((array)$atts, CASE_LOWER);
-
         ob_start();
         include_once GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php';
-
+        include_once GALLERY_5CRIPT_PATH . 'front/templates/dark.php';
+    
         $gallery_atts = shortcode_atts(
             [
-            'id' => 99,
+                'id' => 1,
             ], $atts, $tag
         );
+        $gallery_id  = $gallery_atts['id'];
 
-        esc_html(lightbox($gallery_atts['id']));
+        include_once GALLERY_5CRIPT_PATH . 'helper.php';
+        $helper = new Gallery_5cript_Helper();
+        $type = $helper->get_gallery_type($gallery_id);
+        
+        if( 'lightbox' == $type ){
+            esc_html(lightbox($gallery_id));
+        }else if( 'dark' == $type ){
+            esc_html(dark($gallery_id));
+        }
 
         return ob_get_clean();
     }
@@ -277,8 +286,6 @@ class Gallery_5cript_Plugin
             $data = $_POST['delete'];
             $query = $helper->remove_images_from_gallery($data);
         }
-
-
 
         if (empty($query) || $query == []) {
             wp_send_json(['success' => true]);

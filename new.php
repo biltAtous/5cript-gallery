@@ -8,7 +8,8 @@
                 <h3>Title</h1>
                 <input class="g5-max-w-[320px]" type="text" id="g5-title" name="title" placeholder="Title.." />
                 <select name="type" id="g5-type">
-                    <option value="lightbox">lightbox (no captions)</option>
+                    <option value="lightbox">lightbox</option>
+                    <option value="dark">dark</option>
                 </select>
                 <input id="new-title-submit" class="g5-max-w-[120px] g5-cursor-pointer g5-border-2 g5-border-gray-600 g5-py-2 g5-px-4 g5-font-medium" type="submit" value="Submit" disabled />
             </div>

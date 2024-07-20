@@ -9,8 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 document.addEventListener('DOMContentLoaded', () => {
-    const dialog = document.querySelector(".g5-lightbox dialog");
-    const pictures = document.querySelectorAll('.g5-lightbox picture');
+    const dialog = document.querySelector(".g5-gallery dialog");
+    const pictures = document.querySelectorAll('.g5-gallery picture');
     const pictureArray = [];
     const closeButton = document.getElementById('g5-close-dialog');
     const modal = document.getElementById('g5-modal');
@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let endVector = { x: null, y: null };
     const previousImageBtn = document.getElementById('g5-left-arrow');
     const nextImageBtn = document.getElementById('g5-right-arrow');
+    const caption = document.querySelector('#g5-caption p');
     if (dialog) {
         const openDialog = () => {
             if (dialog.classList.contains('hide')) {
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dialog.showModal();
         };
         const closeDialog = () => {
+            console.log(isModal);
             if (isModal) {
                 isModal = false;
                 dialog.classList.add('hide');
@@ -58,7 +60,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 imgs.forEach((img) => {
                     img.remove();
                 });
+                const iframe = modal.querySelector('iframe');
+                if (iframe) {
+                    iframe.remove();
+                }
             }
+        };
+        const youtubeEmbed = (url) => {
+            url = 'https://www.youtube.com/embed/' + url;
+            const iframe = document.createElement('iframe');
+            iframe.src = url;
+            iframe.title = "YouTube video player";
+            iframe.allow = "accelerometer";
+            iframe.setAttribute('autoplay', 'true');
+            iframe.setAttribute('gyroscope', 'true');
+            iframe.setAttribute('picture-in-picture', 'true');
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.setAttribute('allowfullscreen', 'true');
+            return iframe;
         };
         const loadImage = (galleryItem, modal) => __awaiter(void 0, void 0, void 0, function* () {
             return new Promise((resolve, reject) => {
@@ -72,11 +91,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             });
         });
+        const loadVideo = (galleryItem, injectionSpot) => {
+            clearModal();
+            const video = youtubeEmbed(galleryItem['video']);
+            injectionSpot.appendChild(video);
+        };
         const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
-            yield loadImage(galleryItem, injectionSpot);
+            if (galleryItem['video'].length > 0) {
+                loadVideo(galleryItem, injectionSpot);
+            }
+            else {
+                yield loadImage(galleryItem, injectionSpot);
+            }
             const loader = modal.querySelector('.g5-loader');
             if (!loader.classList.contains('g5-hidden')) {
                 loader.classList.add('g5-hidden');
+            }
+            if (caption) {
+                caption.innerHTML = galleryItem.caption;
             }
         });
         const findByOrder = (globalOrder, pictureArray) => {
@@ -111,6 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 order: Number(pic.getAttribute('data-gallery-order')),
                 source: pic.getAttribute('data-dialog-image'),
                 alt: pic.getAttribute('data-alt'),
+                caption: pic.getAttribute('data-caption'),
+                video: pic.getAttribute('data-video'),
             };
             pictureArray.push(imageItem);
             pic.addEventListener('click', (e) => {
