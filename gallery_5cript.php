@@ -244,6 +244,7 @@ class Gallery_5cript_Plugin
         ob_start();
         include_once GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php';
         include_once GALLERY_5CRIPT_PATH . 'front/templates/dark.php';
+        include_once GALLERY_5CRIPT_PATH . 'front/templates/mansory.php';
     
         $gallery_atts = shortcode_atts(
             [
@@ -260,6 +261,8 @@ class Gallery_5cript_Plugin
             esc_html(lightbox($gallery_id));
         }else if( 'dark' == $type ){
             esc_html(dark($gallery_id));
+        }else if( 'mansory' == $type ){
+            esc_html(mansory($gallery_id));
         }
 
         return ob_get_clean();

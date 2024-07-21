@@ -3,15 +3,13 @@
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 
-function dark_card($image_id, $order, $caption, $video)
+function dark_card($image_id, $order, $caption, $video, $sources)
 {
-
-
-    //get global sizes -> it will have to move somewhere higher on lifecycle
-    $global_images_sizes = get_intermediate_image_sizes();
-
-    //get all urls for all sizes
-    
+    if(count(get_intermediate_image_sizes())==0){
+        $main_source = wp_get_attachment_image_url($image_id);
+    }else{
+        $main_source = wp_get_attachment_image_url($image_id, count(get_intermediate_image_sizes()));
+    }
     //alternative text
     $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', true);
     //case no alt, take the title instead
@@ -19,21 +17,14 @@ function dark_card($image_id, $order, $caption, $video)
         $image_title = get_the_title($image_id);
         $image_alt = $image_title;
     }
-
-    $main_source = wp_get_attachment_image_url($image_id);
-    
-    // $sizes = wp_getimagesize($url);
-    // var_dump($sizes);
-    
-    //construct the image tag below
     ?>
 
     <picture tabindex="0" aria-label="<?php echo $image_alt;  ?>" class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" 
-        data-gallery-order="<?php echo $order; ?>"  
+        data-gallery-order="<?php echo $order; ?>" 
         data-dialog-image="<?php echo $main_source; ?>" 
         data-caption="<?php echo $caption; ?>" 
         data-video="<?php echo $video; ?>">
-        
+        <?php echo $sources; ?>
         <img aria-hidden="true" class="g5-w-full g5-h-full g5-object-center g5-object-cover" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
     </picture>
 
@@ -60,9 +51,9 @@ function dark($gallery_id)
                     $media_id = $image_info['media_id'];
                     // $order = $image_info['order'];
                     $caption = $image_info['caption'];
-                    $video_url = $image_info['video'];
-
-                    dark_card($media_id, $order, $caption, $video_url);
+                    $video_url = $image_info['video'];    
+                    $sources = $helper->get_picture_sources($media_id);
+                    dark_card($media_id, $order, $caption, $video_url, $sources);
                     $order+=1; 
                 } 
                 

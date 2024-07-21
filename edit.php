@@ -23,6 +23,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
             <select name="type" id="g5-type">
                 <option value="lightbox">lightbox</option>
                 <option value="dark">dark</option>
+                <option value="mansory">mansory</option>
             </select>
         
             <div class="g5-py-8 g5-flex g5-flex-row g5-gap-4">
