@@ -166,17 +166,16 @@
 }
 .g5-card-backend{
     text-decoration: none;
-    color: black;
+    border: 1px solid darkgray;
+    /* color: black;
     max-width: 280px;
     width: 100%;
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
     justify-content: center;
-    gap: 2px;
     padding: 8px;
-    border: 1px solid darkgray;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); */
     word-break: break-all;
 }
 
@@ -187,7 +186,6 @@
 
 .g5-card-backend div {
     text-decoration: none;
-    width: auto;
     word-break: break-all;
 }
 
@@ -195,4 +193,11 @@
     width: 100%;
     aspect-ratio: 16/9;
     min-width: 80vw;
+}
+
+.inform-user-change{
+    color: white !important;
+    background-color:  rgb(165, 0, 0) !important;
+    font-weight: bolder !important;
+    /* background-cosasaclor: red; */
 }

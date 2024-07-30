@@ -8,8 +8,8 @@ module.exports = {
     "./**/*.js",
     "./*.ts", 
     "./**/*.ts",
-    "./*.html", 
-    "./**/*.html",
+    // "./*.html", 
+    // "./**/*.html",
 
   ],
   theme: {

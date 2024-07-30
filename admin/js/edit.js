@@ -152,12 +152,12 @@ const overElement = (container, x, y) =>{
 }
 
 const informSave = ()=>{
-    saveBtn.classList.add('g5-bg-red-400');
+    saveBtn.classList.add('inform-user-change');
 };
 
 const resetSave = ()=>{
-    if(saveBtn.classList.contains('g5-bg-red-400')){
-        saveBtn.classList.remove('g5-bg-red-400');
+    if(saveBtn.classList.contains('inform-user-change')){
+        saveBtn.classList.remove('inform-user-change');
     }
 }
 
