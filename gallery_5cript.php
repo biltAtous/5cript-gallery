@@ -117,9 +117,11 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_admin_scripts()
     {
-        wp_enqueue_script('edit-js', GALLERY_5CRIPT_URL . 'admin/js/edit.js', ['jquery'], null, true);
+        wp_enqueue_script('g5-edit-js', GALLERY_5CRIPT_URL . 'admin/js/edit.js', ['jquery'], null, true);
+        wp_enqueue_script('g5-new-js', GALLERY_5CRIPT_URL . 'admin/js/new.js', [], null, true);
+
         wp_localize_script(
-            'edit-js', 'edit_js_object', [
+            'g5-edit-js', 'edit_js_object', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'saveImagesNonce' => wp_create_nonce('save_images_nonce')
             ]

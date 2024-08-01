@@ -236,6 +236,23 @@ captionBtns.forEach(caption=>{
     caption.addEventListener('click', (e)=>{
         let grandpapa = e.target.parentElement.parentElement;
         let caption = '';
+        //check if you are the correct element
+        // needs to have this class: g5-drag-drop-element
+        let tryTimes = 0; //times
+        if( grandpapa.tagName === 'svg' || !grandpapa.classList.contains('g5-drag-drop-element')){
+            //not the most elegant code but works, let's refactor soon.
+            while (tryTimes < 2){
+                if(tryTimes == 0){
+                    grandpapa = e.target.parentElement.parentElement.parentElement;
+                }else{
+                    grandpapa = e.target.parentElement.parentElement.parentElement.parentElement;
+                }
+                if(grandpapa.getAttribute('data-caption')){
+                    break;
+                }    
+                tryTimes +=1;
+            }
+        }
         if(grandpapa.getAttribute('data-caption')){
             caption = grandpapa.getAttribute('data-caption');            
         }
@@ -413,21 +430,6 @@ if(reloadBtn){
     reloadBtn.addEventListener('click', ()=>{
         window.location.reload();
     });
-}
-
-//new gallery PAGE field validation
-
-const newGalleryTitle = document.getElementById('g5-title');
-const newTitleSubmit = document.getElementById('new-title-submit');
-if(newGalleryTitle){
-    newGalleryTitle.addEventListener('input', (e)=>{
-        if( newGalleryTitle.value.length > 0  ){
-            newTitleSubmit.disabled = false;
-        }else if( newGalleryTitle.value.length == 0 ){
-            newTitleSubmit.disabled = true;
-        }
-    });
-
 }
 
 
