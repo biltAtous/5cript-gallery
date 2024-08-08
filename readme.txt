@@ -43,9 +43,8 @@ Then you obtain the gallery shortcode and simply paste it in the page you would 
 If you want to disable and keep the data: Simply deactivate and delete the plugin. 
 If you want to delete everything including the data, go to settings and click on delete data. Then proceed to deactivate and delete the plugin. Warning: you won't be able to retrieve any of your galleries after that.
 
-== Screenshots ==
-1. Description of the first screenshot.
-1. Description of the second screenshot. 
+== Demo ==
+You can find a demo here: https://gallery.5cript.com/
  
 == Changelog ==
 = 1.0 =
