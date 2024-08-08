@@ -123,7 +123,7 @@ class Gallery_5cript_Plugin
         wp_localize_script(
             'g5-edit-js', 'edit_js_object', [
             'ajaxurl' => admin_url('admin-ajax.php'),
-            'saveImagesNonce' => wp_create_nonce('save_images_nonce')
+            'saveImagesNonce' => wp_create_nonce('save_images_nonce'),
             ]
         );
     }
@@ -267,6 +267,13 @@ class Gallery_5cript_Plugin
             esc_html(mansory_light($gallery_id));
         }
 
+        $css = $helper->get_gallery_css($gallery_id)[0]['css'];
+        if(strlen($css)>0){
+            echo '<style>';
+            echo $helper->get_gallery_css($gallery_id)[0]['css'] ;
+            echo '</style>';
+        }
+
         return ob_get_clean();
     }
 
@@ -286,6 +293,14 @@ class Gallery_5cript_Plugin
             $data_update = $_POST['update'];
             $query = $helper->update_image($data_update);
         }
+
+        if(isset($_POST['cssArea']) && isset($_POST['galleryId'])){
+            $css = $_POST['cssArea']['css'];
+            if( 0 == strlen($css)){
+                $css = NULL;
+            }
+            $query = $helper->update_css($_POST['galleryId'], $css);
+        }        
 
         if (isset($_POST['delete'])) {
             $data_delete = $_POST['delete'];

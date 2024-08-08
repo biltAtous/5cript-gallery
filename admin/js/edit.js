@@ -97,6 +97,8 @@ const galleryWrapper = document.querySelector('.g5-gallery-wrapper');
 const selectedType = document.querySelector('.g5-gallery-wrapper') !== null ? document.querySelector('.g5-gallery-wrapper').getAttribute('data-selected-type') : null ;
 
 const cssArea = document.getElementById('g5-css');
+let cssValue = '';
+
 
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
@@ -196,6 +198,10 @@ const gatherData = (container) =>{
     });
     // console.log(data);
     return data;
+}
+
+const gatherCss = () =>{
+    return {'css' : cssValue};
 }
 
 const getType = ()=>{
@@ -345,13 +351,14 @@ const sendImageData = () => {
     //jQuery ajax
 
     const toUpdate = gatherData(container);
-    console.log(toUpdate);
+    const css = gatherCss();
 
     let passObj = {
         action : 'save_images',
         nonce : edit_js_object.saveImagesNonce,
         update: toUpdate,
         type: getType(),
+        cssArea: css,
         galleryId: galleryWrapper.getAttribute('data-gallery-id'),
         delete: bin
     }
@@ -436,6 +443,13 @@ if(reloadBtn){
 }
 
 if(cssArea){
-    //do things
+    cssValue = cssArea.value;
+    cssArea.addEventListener('input', e => {
+        cssValue = e.target.value;
+        if(cssValue.length === 0){
+            cssValue = '';
+        }
+        informSave();
+    })
 
 }

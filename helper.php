@@ -154,7 +154,6 @@ class Gallery_5cript_Helper
             $order = $item['order'];
             $caption = $item['caption'];
             $video = $item['video'];
-            var_dump($caption);
             $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order', `caption`='$caption', `video_id`='$video' WHERE `id`='$id' ;  ", OBJECT);
         }
         $wpdb->flush();
@@ -181,7 +180,19 @@ class Gallery_5cript_Helper
         }
         $wpdb->flush();
     }
+    /**
+     * Update the css for gallery by gallery id.
+     */
+    public function update_css($gallery_id, $css){
+        global $wpdb;
+        $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `css`='$css' WHERE `id`='$gallery_id' ;  ", OBJECT);
+        $wpdb->flush();
+        return $query;
+    }
 
+    /**
+     * Finds all the image sizes and prepares the sources to be injected in html picture tag.
+     */
     public function get_picture_sources($image_id)
     {
         $global_images_sizes = get_intermediate_image_sizes();
@@ -220,6 +231,15 @@ class Gallery_5cript_Helper
         unset($media_id);
         return $sources;
 
+    }
+    /***
+     * Retrieve CSS for gallery by gallery id.
+     */
+    public function get_gallery_css($gallery_id){
+        global $wpdb;
+        $query = $wpdb->get_results(" SELECT `css` FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", ARRAY_A);
+        $wpdb->flush();
+        return $query;
     }
 
 }

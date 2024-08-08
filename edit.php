@@ -48,15 +48,20 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
 
             <p class="g5-pt-8 g5-text-sm g5-text-center">[gallery_shortcode id="<?php echo $gallery_id; ?>"]</p>
 
-            <div class="w-full block">
-                <h3>Add your CSS</h3>
-                <textarea rows="4" name="g5-css" id="g5-css" style="width: 100%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ></textarea>
-            </div>
-    </section>
+        </section>
         <?php
-        $helper_render->image_modal_admin();
-
-    
+            $helper_render->image_modal_admin();
+        ?>        
+            <div class="g5-w-full g5-block g5-p-8">
+                <details>
+                    <summary class="g5-cursor-pointer">Add your CSS</summary>
+                    <p>Only if you need some extra customization.</p>
+                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" >
+                       <?php echo $helper->get_gallery_css($gallery_id)[0]['css'] ;  ?>
+                    </textarea>
+                </details>
+            </div>
+        <?php
 }else{
 
     $ids = $helper->get_gallery_ids();
@@ -73,9 +78,8 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
             }
             echo '</section>';
         }
-        ?>
-        <?php
-        if(empty($ids)) {
+        else 
+        {
             echo '<section class="g5-py-8">';
                 echo '<h4>No gallery yet ...</h4>';
             echo '</section>';

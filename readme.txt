@@ -25,6 +25,7 @@ But why dialog you say?
 - All the front end JS is strongly typed with TypeScript.
 - It supports youtube videos.
 - Captions as well.
+- Add your custom CSS.
  
 == Installation ==
  
