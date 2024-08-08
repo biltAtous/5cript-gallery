@@ -185,6 +185,7 @@ class Gallery_5cript_Helper
      */
     public function update_css($gallery_id, $css){
         global $wpdb;
+        $css = trim($css);
         $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `css`='$css' WHERE `id`='$gallery_id' ;  ", OBJECT);
         $wpdb->flush();
         return $query;

@@ -200,10 +200,6 @@ const gatherData = (container) =>{
     return data;
 }
 
-const gatherCss = () =>{
-    return {'css' : cssValue};
-}
-
 const getType = ()=>{
     return gallerySelect.value;
 }
@@ -351,14 +347,13 @@ const sendImageData = () => {
     //jQuery ajax
 
     const toUpdate = gatherData(container);
-    const css = gatherCss();
 
     let passObj = {
         action : 'save_images',
         nonce : edit_js_object.saveImagesNonce,
         update: toUpdate,
         type: getType(),
-        cssArea: css,
+        cssArea: cssValue,
         galleryId: galleryWrapper.getAttribute('data-gallery-id'),
         delete: bin
     }
@@ -446,9 +441,6 @@ if(cssArea){
     cssValue = cssArea.value;
     cssArea.addEventListener('input', e => {
         cssValue = e.target.value;
-        if(cssValue.length === 0){
-            cssValue = '';
-        }
         informSave();
     })
 

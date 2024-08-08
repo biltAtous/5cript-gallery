@@ -295,7 +295,7 @@ class Gallery_5cript_Plugin
         }
 
         if(isset($_POST['cssArea']) && isset($_POST['galleryId'])){
-            $css = $_POST['cssArea']['css'];
+            $css = $_POST['cssArea'];
             if( 0 == strlen($css)){
                 $css = NULL;
             }
