@@ -79,7 +79,7 @@ class Gallery_5cript_Plugin
             `id` INT(200) UNSIGNED NOT NULL AUTO_INCREMENT,
             `name` VARCHAR(200) NOT NULL, 
             `type` VARCHAR(200) DEFAULT NULL,
-            `settings` JSON DEFAULT NULL,
+            `css` LONGTEXT DEFAULT NULL,
             `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`)
         ) $charset_collate; ";
@@ -283,13 +283,13 @@ class Gallery_5cript_Plugin
         $helper = new Gallery_5cript_Helper();
         $query = [];
         if (isset($_POST['update'])) {
-            $data = $_POST['update'];
-            $query = $helper->update_image($data);
+            $data_update = $_POST['update'];
+            $query = $helper->update_image($data_update);
         }
 
         if (isset($_POST['delete'])) {
-            $data = $_POST['delete'];
-            $query = $helper->remove_images_from_gallery($data);
+            $data_delete = $_POST['delete'];
+            $query = $helper->remove_images_from_gallery($data_delete);
         }
 
         if(isset($_POST['type']) && isset($_POST['galleryId'])){

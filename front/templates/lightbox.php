@@ -3,7 +3,7 @@
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 
-function lightbox_card($image_id, $order, $caption, $video, $sources)
+function lightbox_card($image_id, $order, $caption, $video_id, $sources)
 {
     if( 0 == count(get_intermediate_image_sizes()) ){
         $main_source = wp_get_attachment_image_url($image_id);
@@ -23,7 +23,7 @@ function lightbox_card($image_id, $order, $caption, $video, $sources)
         data-gallery-order="<?php echo $order; ?>" 
         data-dialog-image="<?php echo $main_source; ?>" 
         data-caption="<?php echo $caption; ?>" 
-        data-video="<?php echo $video; ?>">
+        data-video="<?php echo $video_id; ?>">
         <?php echo $sources; ?>
         <img aria-hidden="true" class="g5-w-full g5-h-full g5-object-center g5-object-cover" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
     </picture>
@@ -51,9 +51,9 @@ function lightbox($gallery_id)
                     $media_id = $image_info['media_id'];
                     // $order = $image_info['order'];
                     $caption = $image_info['caption'];
-                    $video_url = $image_info['video'];    
+                    $video_id = $image_info['video_id'];    
                     $sources = $helper->get_picture_sources($media_id);
-                    lightbox_card($media_id, $order, $caption, $video_url, $sources);
+                    lightbox_card($media_id, $order, $caption, $video_id, $sources);
                     $order+=1; 
                 } 
                 

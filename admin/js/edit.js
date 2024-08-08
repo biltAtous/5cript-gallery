@@ -96,6 +96,8 @@ const gallerySelect = document.getElementById('g5-type');
 const galleryWrapper = document.querySelector('.g5-gallery-wrapper');
 const selectedType = document.querySelector('.g5-gallery-wrapper') !== null ? document.querySelector('.g5-gallery-wrapper').getAttribute('data-selected-type') : null ;
 
+const cssArea = document.getElementById('g5-css');
+
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
     const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
@@ -343,6 +345,7 @@ const sendImageData = () => {
     //jQuery ajax
 
     const toUpdate = gatherData(container);
+    console.log(toUpdate);
 
     let passObj = {
         action : 'save_images',
@@ -432,4 +435,7 @@ if(reloadBtn){
     });
 }
 
+if(cssArea){
+    //do things
 
+}

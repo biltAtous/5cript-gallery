@@ -58,7 +58,7 @@ class Gallery_5cript_Helper
             'order' => $item["order"], 'url' => $url, 
             'media_id' => $item['media_id'],
             'caption' => $item['caption'],
-            'video' => $item['video_url']
+            'video_id' => $item['video_id']
 
             ]);
         }
@@ -154,7 +154,8 @@ class Gallery_5cript_Helper
             $order = $item['order'];
             $caption = $item['caption'];
             $video = $item['video'];
-            $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order', `caption`='$caption', `video_url`='$video' WHERE `id`='$id' ;  ", OBJECT);
+            var_dump($caption);
+            $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order', `caption`='$caption', `video_id`='$video' WHERE `id`='$id' ;  ", OBJECT);
         }
         $wpdb->flush();
     }

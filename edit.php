@@ -40,7 +40,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
             $order = $item['order'];
             $url = $item['url'];
             $caption = $item['caption'];
-            $video = $item['video'];
+            $video = $item['video_id'];
             $helper_render->image_card_admin($media_id, $id, $order, $url, $caption, $video);
         }
         ?>
@@ -48,6 +48,10 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
 
             <p class="g5-pt-8 g5-text-sm g5-text-center">[gallery_shortcode id="<?php echo $gallery_id; ?>"]</p>
 
+            <div class="w-full block">
+                <h3>Add your CSS</h3>
+                <textarea rows="4" name="g5-css" id="g5-css" style="width: 100%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ></textarea>
+            </div>
     </section>
         <?php
         $helper_render->image_modal_admin();
