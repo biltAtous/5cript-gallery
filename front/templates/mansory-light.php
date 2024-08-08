@@ -3,9 +3,9 @@
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 
-function mansory_card($image_id, $order, $caption, $video, $sources)
+function mansory_light_card($image_id, $order, $caption, $video, $sources)
 {
-    if(count(get_intermediate_image_sizes())==0){
+    if( 0 == count(get_intermediate_image_sizes()) ){
         $main_source = wp_get_attachment_image_url($image_id);
     }else{
         $main_source = wp_get_attachment_image_url($image_id, count(get_intermediate_image_sizes()));
@@ -32,7 +32,7 @@ function mansory_card($image_id, $order, $caption, $video, $sources)
 }
 
 
-function mansory($gallery_id)
+function mansory_light($gallery_id)
 {
     
     $helper = new Gallery_5cript_Helper();
@@ -41,7 +41,7 @@ function mansory($gallery_id)
 
     ?>
 
-    <div class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
+    <div id="g5-gallery-<?php echo $gallery_id ?>" class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
         <div class="g5-gallery g5-p-8" tabindex="-1" aria-label="Image gallery.">
             <div class="g5-gap-4 g5-columns-1 sm:g5-columns-2 md:g5-columns-3 lg:g5-columns-4">
                 
@@ -53,7 +53,7 @@ function mansory($gallery_id)
                     $caption = $image_info['caption'];
                     $video_url = $image_info['video'];    
                     $sources = $helper->get_picture_sources($media_id);
-                    mansory_card($media_id, $order, $caption, $video_url, $sources);
+                    mansory_light_card($media_id, $order, $caption, $video_url, $sources);
                     $order+=1; 
                 } 
                 

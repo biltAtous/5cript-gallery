@@ -136,7 +136,7 @@ class Gallery_5cript_Helper
         global $wpdb;
         $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
         $order = $query[0]["order"]; 
-        if ($order !== null) {
+        if ( $order !== null ) {
             return intval($order);
         }
         $wpdb->flush();
@@ -188,7 +188,7 @@ class Gallery_5cript_Helper
         $sources = '';
         $sources_array = []; //to compare
         $counter = -1;
-        if(count($global_images_sizes) == 1){
+        if( 1 == count($global_images_sizes) ){
             //then are no sizes images there should be no sources
             unset($image_id);
             return '';
@@ -198,14 +198,14 @@ class Gallery_5cript_Helper
             $dimensions = wp_getimagesize(wp_get_attachment_image_url($image_id, $s))[3]; //hopefully always at index 3
             $dimension_array = explode('"', $dimensions);
     
-            if($dimension_array[0]=='width='){
+            if( 'width=' == $dimension_array[0] ){
                 $width = $dimension_array[1];
             }else{
                 $width = null;
             }
             // array_push($image_size_objects, ['width' => $width, 'url' => $image_url]);
             $source_tag = "<source src='$image_url' media='(min-width:".$width."px)' />";
-            if($counter == -1){
+            if( -1 == $counter ){
                 $sources .= $source_tag;
             }else if( $sources_array[$counter] !== $source_tag 
                 && $counter > -1

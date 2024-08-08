@@ -1,4 +1,5 @@
-<?php //add js field validation and then remove disable from submit... ?>
+<?php   
+?>
     <section class="g5-p-8">
         <h1 class="g5-text-2xl">New Gallery</h1>
 
@@ -10,7 +11,7 @@
                 <select name="type" id="g5-type">
                     <option value="lightbox">lightbox</option>
                     <option value="dark">dark</option>
-                    <option value="mansory">mansory</option>
+                    <option value="mansory-light">mansory light</option>
                 </select>
                 <input id="new-title-submit" class="button g5-max-w-[120px]" type="submit" value="Submit" disabled />
             </div>

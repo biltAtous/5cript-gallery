@@ -1,6 +1,6 @@
 === Gallery 5cript ===
  
-Contributors: Your WordPress.org Username
+Contributors: biltatous 
 Tags: image gallery, video gallery, image, video, modal, dialog
 Requires at least: 6.5
 Tested up to: 6.2
@@ -13,7 +13,7 @@ A WordPress plugin that uses the modern and accessible dialog HTML element to di
 == Description ==
  
 Dialog element was introduced in 2014 and it's fully cross browser support since two years (since 2022).
-There are many plugins that offer similar functionality but none (at the time of writing) is using dialog.
+There are many plugins that offer similar functionality but none (at the time of writing) as far as I am aware of, is using dialog.
 That is probably due to backward compatibility issues that might cause to the end users of those plugins.
 But why dialog you say? 
 - It's automatically centered.
@@ -23,7 +23,8 @@ But why dialog you say?
 - Additionally we enriched the dialog with more accssibility aria labels and best practises.
 - We are using the picture element with the different wordpress image sizes to let the browser decide what's best to download.
 - All the front end JS is strongly typed with TypeScript.
-
+- It supports youtube videos.
+- Captions as well.
  
 == Installation ==
  

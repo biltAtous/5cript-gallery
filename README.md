@@ -7,18 +7,11 @@ g5 stands for gallery-5cript and it's used in funcions as well as prefix for all
 
 ### What is this repository for? ###
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+* WordPress Gallery 5cript plugin. It uses dialog html to present images and videos. It supports captions as well. It's made with tailwind and strongly typed with TypeScript. It's currently free in it's full capacity.
 
 ### How do I get set up? ###
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+* Read readme.txt
 
 ### Contribution guidelines ###
 

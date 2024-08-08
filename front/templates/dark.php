@@ -5,7 +5,7 @@ require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 function dark_card($image_id, $order, $caption, $video, $sources)
 {
-    if(count(get_intermediate_image_sizes())==0){
+    if( 0 == count(get_intermediate_image_sizes()) ){
         $main_source = wp_get_attachment_image_url($image_id);
     }else{
         $main_source = wp_get_attachment_image_url($image_id, count(get_intermediate_image_sizes()));
@@ -41,7 +41,7 @@ function dark($gallery_id)
 
     ?>
 
-    <div class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
+    <div id="g5-gallery-<?php echo $gallery_id ?>" class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
         <div class="g5-gallery g5-p-8" tabindex="-1" aria-label="Image gallery.">
             <div class="g5-grid g5-grid-cols-1 md:g5-grid-cols-2 lg:g5-grid-cols-3 g5-gap-4">
                 
