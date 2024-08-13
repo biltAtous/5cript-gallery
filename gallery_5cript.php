@@ -2,7 +2,7 @@
 
 /*
  * Plugin Name:       Gallery 5cript
- * Plugin URI:        https://5cript.com
+ * Plugin URI:        https://wordpress.org/plugins/gallery-5cript
  * Description:       Create a front end gallery with a simple shortcode.
  * Version:           1.0.0
  * Requires at least: 6.5.2
@@ -24,6 +24,7 @@ class Gallery_5cript_Plugin
 {
 
     public $plugin_data;
+    public $helper;
 
     public function __construct()
     {
@@ -31,6 +32,9 @@ class Gallery_5cript_Plugin
         $this->includes();
         $this->init_hooks();
         $this->plugin_data = get_plugin_data( __FILE__ );
+        require_once GALLERY_5CRIPT_PATH . 'helper.php';
+        $this->helper = new Gallery_5cript_Helper();
+
     }
     
     /**
@@ -65,6 +69,11 @@ class Gallery_5cript_Plugin
         add_action('admin_post_gallery5cript_insert_media', [$this, 'insert_media']);
         add_action('init', [$this, 'init_shortcodes']);
         add_action('wp_ajax_save_images', [$this, 'save_images']);
+        add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);
+        // add_action('admin_footer', [$this, 'admin_display']);
+       
+
+        
     }
     /**
      * Setup database tables.
@@ -203,9 +212,7 @@ class Gallery_5cript_Plugin
         $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
 
-        include_once GALLERY_5CRIPT_PATH . 'helper.php';
-        $helper = new Gallery_5cript_Helper();
-        $order = $helper->find_max_order_in_gallery($gallery_id);
+        $order = $this->helper->find_max_order_in_gallery($gallery_id);
 
         foreach ($ids as $details) {
             $details = explode(',', $details);
@@ -255,9 +262,8 @@ class Gallery_5cript_Plugin
         );
         $gallery_id  = $gallery_atts['id'];
 
-        include_once GALLERY_5CRIPT_PATH . 'helper.php';
-        $helper = new Gallery_5cript_Helper();
-        $type = $helper->get_gallery_type($gallery_id);
+
+        $type = $this->helper->get_gallery_type($gallery_id);
         
         if( 'lightbox' == $type ){
             esc_html(lightbox($gallery_id));
@@ -267,10 +273,11 @@ class Gallery_5cript_Plugin
             esc_html(mansory_light($gallery_id));
         }
 
-        $css = $helper->get_gallery_css($gallery_id)[0]['css'];
+        $css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
         if(strlen($css)>0){
+            //add CSS only if it exists
             echo '<style>';
-            echo $helper->get_gallery_css($gallery_id)[0]['css'] ;
+            echo $this->helper->get_gallery_css($gallery_id)[0]['css'] ;
             echo '</style>';
         }
 
@@ -286,12 +293,10 @@ class Gallery_5cript_Plugin
             wp_send_json_error("You are not allowed for this!", 403);
         }
 
-        include_once GALLERY_5CRIPT_PATH . 'helper.php';
-        $helper = new Gallery_5cript_Helper();
         $query = [];
         if (isset($_POST['update'])) {
             $data_update = $_POST['update'];
-            $query = $helper->update_image($data_update);
+            $query = $this->helper->update_image($data_update);
         }
 
         if(isset($_POST['cssArea']) && isset($_POST['galleryId'])){
@@ -299,18 +304,18 @@ class Gallery_5cript_Plugin
             if( 0 == strlen($css)){
                 $css = NULL;
             }
-            $query = $helper->update_css($_POST['galleryId'], $css);
+            $query = $this->helper->update_css($_POST['galleryId'], $css);
         }        
 
         if (isset($_POST['delete'])) {
             $data_delete = $_POST['delete'];
-            $query = $helper->remove_images_from_gallery($data_delete);
+            $query = $this->helper->remove_images_from_gallery($data_delete);
         }
 
         if(isset($_POST['type']) && isset($_POST['galleryId'])){
             $type = $_POST['type'];
             $gallery_id = $_POST['galleryId'];
-            $query = $helper->change_gallery_type($type, $gallery_id);
+            $query = $this->helper->change_gallery_type($type, $gallery_id);
         }
 
         if (empty($query) || $query == []) {
@@ -320,6 +325,50 @@ class Gallery_5cript_Plugin
         wp_send_json(['error' => 'something went wrong']);
     }
 
+
+    public function log_5cript($error_message){
+        $appendVar = fopen(GALLERY_5CRIPT_PATH . 'log.txt','a') or die("can't open file");
+        fwrite($appendVar, $error_message . PHP_EOL);
+        fclose($appendVar);
+    }
+
+    public function update_galleries_after_attachment_deletion($post_id){
+        $gallery_ids = $this->helper->get_gallery_ids();
+        foreach($gallery_ids as $gallery_id){
+            $gallery_id = $gallery_id['id'];
+            $images_object = $this->helper->get_gallery_images_objects($gallery_id);
+            $update_order_bool = false;
+            foreach($images_object as $obj){
+                if( strval($post_id) == $obj['media_id']){
+                    $this->helper->remove_image($obj['id']);
+                    $update_order_bool = true;
+                }
+            }
+            if($update_order_bool){
+                $this->helper->update_image_order($gallery_id);
+            }
+        }
+
+
+        
+    }
+
+    // public function admin_display(){            
+    //     // $images = $this->helper->get_gallery_images_ids(1);
+    //     $images_object = $this->helper->get_gallery_images_objects(1);
+
+    //     $counter = 1;
+    //     foreach($images_object as $obj){
+
+    //         if( strval(30) == $obj['media_id']){
+
+    //             $this->helper->remove_image($obj['id']);
+    //         }
+
+    //     }
+    //     $this->helper->update_image_order(2);
+    //     // print_r( $this->helper->get_gallery_images_ids(1) );
+    // }
 
 }
 

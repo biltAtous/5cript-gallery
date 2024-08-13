@@ -56,7 +56,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
                 <details>
                     <summary class="g5-cursor-pointer">Add your CSS</summary>
                     <p>Only if you need some extra customization.</p>
-                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']) ;  ?></textarea>
+                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== NULL){ echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']) ; } ?></textarea>
                     <p>* Please ensure that your CSS is valid.</p>
                 </details>
             </div>

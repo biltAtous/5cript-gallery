@@ -48,7 +48,7 @@ class Gallery_5cript_Helper
     {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $id ORDER BY `order` ASC ", ARRAY_A);
-
+        
         $objects = [];
         foreach ($query as $item) {
 
@@ -71,7 +71,7 @@ class Gallery_5cript_Helper
     public function get_gallery_images_ids($gallery_id)
     {
         global $wpdb;
-        $query = $wpdb->get_results(" SELECT `media_id` FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $gallery_id ORDER BY `order` ASC ", ARRAY_A);
+        $query = $wpdb->get_results(" SELECT `media_id` FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $gallery_id ORDER BY `order` ASC ", ARRAY_N);
         $wpdb->flush();
         return $query;
     }
@@ -167,18 +167,25 @@ class Gallery_5cript_Helper
         $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `type`='$type' WHERE `id`='$gallery_id' ;  ", OBJECT);
         $wpdb->flush();
     }
-
+    /***
+     * Remove image from Gallery.
+     */
+    public function remove_image($id){
+        global $wpdb;
+        $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
+        $wpdb->flush();
+        return $query;
+    }
     /**
      * Remove images from gallery.
      */
     public function remove_images_from_gallery($data)
     {
-        global $wpdb;
         foreach ($data as $item) {
             $id = $item;
-            $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
+            //$wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
+            $this->remove_image($id);
         }
-        $wpdb->flush();
     }
     /**
      * Update the css for gallery by gallery id.
@@ -241,6 +248,23 @@ class Gallery_5cript_Helper
         $wpdb->flush();
         return $query;
     }
+    /***
+     * Update image order.
+     */
+    public function update_image_order($gallery_id){
+        global $wpdb;
+        $image_objects = $this->get_gallery_images_objects($gallery_id);
+        $order_counter = 1;
+        foreach($image_objects as $obj){
+            $id = $obj['id'];
+            $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order_counter' WHERE `id`='$id' ;  ", OBJECT);
+            $order_counter += 1;
+        }
+        $wpdb->flush();
+        // return $query;
+    }
+
+
 
 }
 

@@ -36,7 +36,7 @@ function mansory_light($gallery_id)
 {
     
     $helper = new Gallery_5cript_Helper();
-    // $ids = $helper->get_gallery_images_ids($gallery_id); 
+
     $image_objects = $helper->get_gallery_images_objects($gallery_id); 
 
     ?>

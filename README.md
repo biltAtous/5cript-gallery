@@ -1,6 +1,5 @@
 # README #
 
-
 ## Assumptions
 
 g5 stands for gallery-5cript and it's used in funcions as well as prefix for all CSS classes. This exists also in tailwinds configuration "g-5". That is important to know as without it tailwind will not compile the classes.
