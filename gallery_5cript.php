@@ -2,8 +2,8 @@
 
 /*
  * Plugin Name:       Gallery 5cript
- * Plugin URI:        https://wordpress.org/plugins/gallery-5cript
- * Description:       Create a front end gallery with a simple shortcode.
+ * Plugin URI:        https://gallery.5cript.com/
+ * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
  * Version:           1.0.0
  * Requires at least: 6.5.2
  * Requires PHP:      8.0
@@ -11,11 +11,13 @@
  * Author URI:        https://www.linkedin.com/in/billybasdras/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Update URI:        https://5cript.com
  * Text Domain:       gallery-5cript
  */
 
-// Exit if accessed directly.
+ 
+/**
+ * Exit if accessed directly.
+ */
 if (! defined('ABSPATH') ) {
     exit;
 }
@@ -65,15 +67,12 @@ class Gallery_5cript_Plugin
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_scripts']);
         add_action('admin_footer', [$this, 'enqueue_admin_scripts']);
         add_action('admin_menu', [$this, 'add_admin_menus']);
-        add_action('admin_post_gallery5criptnewaction', [$this, 'new_gallery_record']);
-        add_action('admin_post_gallery5cript_insert_media', [$this, 'insert_media']);
+        add_action('admin_post_gallery_5cript_new', [$this, 'new_gallery_record_action']);
+        add_action('admin_post_gallery_5cript_insert_media', [$this, 'insert_media_action']);
+        add_action('admin_post_gallery_5cript_delete_gallery', [$this, 'delete_gallery_action']);
         add_action('init', [$this, 'init_shortcodes']);
         add_action('wp_ajax_save_images', [$this, 'save_images']);
-        add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);
-        // add_action('admin_footer', [$this, 'admin_display']);
-       
-
-        
+        add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);        
     }
     /**
      * Setup database tables.
@@ -188,7 +187,7 @@ class Gallery_5cript_Plugin
     /**
      * Handle the creation of a new gallery record.
      */
-    public function new_gallery_record()
+    public function new_gallery_record_action()
     {
         global $wpdb;
         $text = isset($_POST['title']) ? $_POST['title'] : '';
@@ -205,7 +204,7 @@ class Gallery_5cript_Plugin
     /**
      * Handle the insertion of media into a gallery.
      */
-    public function insert_media()
+    public function insert_media_action()
     {
         global $wpdb;
         $ids = isset($_POST['ids']) ? $_POST['ids'] : [];
@@ -233,6 +232,17 @@ class Gallery_5cript_Plugin
         }
 
         wp_redirect($_SERVER['HTTP_REFERER']);
+        exit();
+    }
+    /**
+     * Handle the deletion of a gallery.
+     */
+    public function delete_gallery_action()
+    {
+        global $wpdb;
+        $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
+        $this->helper->delete_gallery($gallery_id);
+        wp_redirect(admin_url());
         exit();
     }
     /**
@@ -274,11 +284,13 @@ class Gallery_5cript_Plugin
         }
 
         $css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
-        if(strlen($css)>0){
-            //add CSS only if it exists
-            echo '<style>';
-            echo $this->helper->get_gallery_css($gallery_id)[0]['css'] ;
-            echo '</style>';
+        if( !is_null($css) ){
+            if( strlen($css) > 0 ){
+                //add CSS only if it exists
+                echo '<style>';
+                echo $this->helper->get_gallery_css($gallery_id)[0]['css'] ;
+                echo '</style>';
+            }
         }
 
         return ob_get_clean();
@@ -349,27 +361,7 @@ class Gallery_5cript_Plugin
             }
         }
 
-
-        
     }
-
-    // public function admin_display(){            
-    //     // $images = $this->helper->get_gallery_images_ids(1);
-    //     $images_object = $this->helper->get_gallery_images_objects(1);
-
-    //     $counter = 1;
-    //     foreach($images_object as $obj){
-
-    //         if( strval(30) == $obj['media_id']){
-
-    //             $this->helper->remove_image($obj['id']);
-    //         }
-
-    //     }
-    //     $this->helper->update_image_order(2);
-    //     // print_r( $this->helper->get_gallery_images_ids(1) );
-    // }
-
 }
 
 class Gallery_5cript_Settings

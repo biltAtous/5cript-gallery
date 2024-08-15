@@ -29,7 +29,6 @@ class Gallery_5cript_Helper
         $query = $wpdb->get_results(" SELECT `id` FROM `$this->table_gallery` ", ARRAY_A);
         $wpdb->flush();
         return $query;
-
     }
     /**
      * Get gallery images.
@@ -126,8 +125,6 @@ class Gallery_5cript_Helper
         $wpdb->flush();
         return array_reverse($query);  //newest first
     }
-
-
     /**
      * Find max order in gallery.
      */
@@ -261,11 +258,17 @@ class Gallery_5cript_Helper
             $order_counter += 1;
         }
         $wpdb->flush();
-        // return $query;
     }
-
-
-
+    /**
+     *  Delete gallery.
+     * 
+     */
+    public function delete_gallery($gallery_id){
+        global $wpdb;
+        $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", OBJECT);
+        $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `gallery_id`='$gallery_id' ;  ", OBJECT);
+        $wpdb->flush();
+    }
 }
 
 class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
@@ -304,9 +307,9 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
                 </div>
 
                 <form id="g5-form-media" method="POST" action="<?php echo admin_url('admin-post.php'); ?>">
-                    <input type="hidden" name="action" value="gallery5cript_insert_media" />
+                    <input type="hidden" name="action" value="gallery_5cript_insert_media" />
                     <input type="hidden" name="gallery_id" value="<?php echo $_GET['id']; ?>" />
-                    <input type="submit" value="ADD" id="g5-add-media" class="g5-px-4 g5-py-2 g5-bg-green g5-text-gray-700 g5-text-xl g5-border g5-shadow-lg g5-fixed g5-bottom-12 g5-right-8 g5-cursor-pointer">
+                    <input type="submit" value="ADD" id="g5-add-media" class="button g5-fixed g5-bottom-12 g5-right-8 g5-cursor-pointer">
                 </form>
             </dialog>
         </section>

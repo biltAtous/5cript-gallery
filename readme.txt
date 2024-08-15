@@ -11,21 +11,25 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 A WordPress plugin that uses the modern and accessible dialog HTML element to display images and videos.
  
 == Description ==
- 
-Dialog element was introduced in 2014 and it's fully cross browser support since two years (since 2022).
-There are many plugins that offer similar functionality but none (at the time of writing) as far as I am aware of, is using dialog.
-That is probably due to backward compatibility issues that might cause to the end users of those plugins.
-But why dialog you say? 
-- It's automatically centered.
-- Gets on top of everything with 'top-layer' not z-index anymore.
-- It's autofocused which provides better accessibility to people with needs.
-- Out of the box Esc keystroke to close the modal.
-- Additionally we enriched the dialog with more accssibility aria labels and best practises.
-- We are using the picture element with the different wordpress image sizes to let the browser decide what's best to download.
-- All the front end JS is strongly typed with TypeScript.
-- It supports youtube videos.
-- Captions as well.
-- Add your custom CSS.
+
+The dialog element was introduced in 2014 and has had full cross-browser support since 2022. While there are many plugins that offer similar functionality, none (to my knowledge at the time of writing) utilize the dialog element. This is likely due to concerns about backward compatibility, which could pose issues for the end users of those plugins.
+
+But why use dialog, you ask?
+
+    - It's automatically centered.
+    - It appears on top of everything else using the 'top-layer', not just z-index.
+    - It auto-focuses, providing better accessibility for users.
+    - It comes with an out-of-the-box Esc key function to close the modal.
+    - We've enhanced the dialog with additional accessibility features, including ARIA labels and best practices.
+
+Additionally:
+
+    - We're using the picture element with various WordPress image sizes, allowing the browser to choose the most appropriate one to download.
+    - All front-end JavaScript is strongly typed with TypeScript.
+    - It supports YouTube videos.
+    - Captions are supported as well.
+    - You can add your own custom CSS.
+    - It has its own database tables, so it doesn't add extra load to the already heavily used post and meta tables. This also ensures that you can delete it without leaving any residue.
  
 == Installation ==
  

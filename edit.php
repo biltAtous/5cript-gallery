@@ -59,9 +59,26 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
                     <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== NULL){ echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']) ; } ?></textarea>
                     <p>* Please ensure that your CSS is valid.</p>
                 </details>
+                <details>
+                    <summary class="g5-cursor-pointer">Delete Gallery</summary>
+                    <form method="POST" action="<?php echo admin_url('admin-post.php'); ?>">
+                        <input type="hidden" name="action" value="gallery_5cript_delete_gallery" />
+                        <input type="hidden" name="gallery_id" value="<?php echo $gallery_id; ?>" />
+                        <h3>* This action can't be undone!</h3>
+                        <div>
+                            <input type="checkbox" id="g5-delete-checkbox" />
+                            <label class="g5-text-xl g5-text-semibold" for="g5-delete-checkbox">I understand</label>
+                        </div>
+                        <div class="g5-mt-4">
+                            <input id="g5-delete-gallery" class="button g5-max-w-[120px] g5-mt-4" type="submit" value="DELETE" disabled />
+                        </div>
+                    </form>
+                </details>
             </div>
         <?php
-}else{
+}
+else
+{
 
     $ids = $helper->get_gallery_ids();
 

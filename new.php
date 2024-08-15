@@ -4,7 +4,7 @@
         <h1 class="g5-text-2xl">New Gallery</h1>
 
         <form class="g5-py-8" method="POST" action="<?php echo admin_url('admin-post.php'); ?>">
-            <input type="hidden" name="action" value="gallery5criptnewaction" />
+            <input type="hidden" name="action" value="gallery_5cript_new" />
             <div class="g5-flex g5-flex-col g5-justify-center g5-gap-4">
                 <h3>Title</h1>
                 <input class="g5-max-w-[320px]" type="text" id="g5-title" name="title" placeholder="Title.." />

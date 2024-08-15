@@ -100,6 +100,10 @@ const cssArea = document.getElementById('g5-css');
 let cssValue = '';
 
 
+const deleteGalleryBtn = document.getElementById('g5-delete-gallery');
+const deleteGalleryCheckbox = document.getElementById('g5-delete-checkbox');
+
+
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
     const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
@@ -115,11 +119,13 @@ if(copyShortcode){
         navigator.clipboard.writeText(shortCode);
         if(shortcodeMessage.classList.contains('g5-hidden')){
             shortcodeMessage.classList.remove('g5-hidden');
-        }else if(shortcodeMessage.classList.contains('g5-hide')){
-            shortcodeMessage.classList.remove('g5-hide');
+            if(shortcodeMessage.classList.contains('g5-hide')){
+                shortcodeMessage.classList.remove('g5-hide');
+            }
         }
         setTimeout(()=>{
             shortcodeMessage.classList.add('g5-hide');
+            shortcodeMessage.classList.add('g5-hidden');
         }, 2000);
     
     });
@@ -444,4 +450,14 @@ if(cssArea){
         informSave();
     })
 
+}
+
+if(deleteGalleryBtn){
+    deleteGalleryCheckbox.addEventListener('change', (e)=>{
+        deleteGalleryBtn.disabled = true;
+        if(e.target.checked){
+            deleteGalleryBtn.disabled = false;
+        }
+    });
+    
 }

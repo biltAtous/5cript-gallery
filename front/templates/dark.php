@@ -63,7 +63,7 @@ function dark($gallery_id)
         </div>
     </div>
 
-    <section class="g5-gallery" id="g5-dark-modal">
+    <section class="g5-gallery" id="g5-lightbox-modal-<?php echo $gallery_id ?>">
         <dialog class="g5-p-0 g5-bg-gray-900">
             <div class="g5-w-18 g5-h-18 g5-bg-white g5-fixed g5-rounded-full g5-top-10 g5-right-10 g5-cursor-pointer g5-flex g5-justify-center g5-items-center">               
                 <div id="g5-close-dialog" class="g5-w-12 g5-h-12 g5-rounded-full g5-relative g5-flex g5-justify-center g5-items-center">                  
