@@ -192,7 +192,7 @@ class Gallery_5cript_Plugin
         global $wpdb;
         $text = isset($_POST['title']) ? $_POST['title'] : '';
         $type = isset($_POST['type']) ? $_POST['type'] : '';
-
+        check_admin_referer( 'new-gallery' );
         $gallery_table = $wpdb->prefix . "gallery_5cript";
         $wpdb->insert($gallery_table, ['name' => $text, 'type' => $type]);
         $new_id = $wpdb->insert_id;
@@ -210,8 +210,8 @@ class Gallery_5cript_Plugin
         $ids = isset($_POST['ids']) ? $_POST['ids'] : [];
         $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
-
         $order = $this->helper->find_max_order_in_gallery($gallery_id);
+        check_admin_referer( 'insert-media' );
 
         foreach ($ids as $details) {
             $details = explode(',', $details);
@@ -241,6 +241,7 @@ class Gallery_5cript_Plugin
     {
         global $wpdb;
         $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
+        check_admin_referer( 'delete-gallery_'.$gallery_id );
         $this->helper->delete_gallery($gallery_id);
         wp_redirect(admin_url());
         exit();
@@ -293,7 +294,7 @@ class Gallery_5cript_Plugin
             if(strlen($css) > 0 ) {
                 //add CSS only if it exists
                 echo '<style>';
-                echo $this->helper->get_gallery_css($gallery_id)[0]['css'] ;
+                echo esc_html( $this->helper->get_gallery_css($gallery_id)[0]['css'] );
                 echo '</style>';
             }
         }
@@ -345,9 +346,18 @@ class Gallery_5cript_Plugin
 
     public function log_5cript($error_message)
     {
-        $appendVar = fopen(GALLERY_5CRIPT_PATH . 'log.txt', 'a') or die("can't open file");
-        fwrite($appendVar, $error_message . PHP_EOL);
-        fclose($appendVar);
+        global $wp_filesystem;
+        if (empty($wp_filesystem)) {
+            require_once (ABSPATH . '/wp-admin/includes/file.php');
+            WP_Filesystem();
+        }
+        $file = GALLERY_5CRIPT_PATH . 'log.txt';
+        $previous_contents = $wp_filesystem->get_contents($file);
+        $wp_filesystem->put_contents(
+            $file,
+            $previous_contents . $error_message . PHP_EOL,
+            FS_CHMOD_FILE
+        );
     }
 
     public function update_galleries_after_attachment_deletion($post_id)

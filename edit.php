@@ -6,7 +6,7 @@
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 $helper = new Gallery_5cript_Helper();
 $helper_render = new Gallery_5cript_Helper_Render();
-if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
+if(isset( $_GET['id'] ) && $helper->gallery_id_exists( esc_html( $_GET['id']) ) ) {
 
     echo '<h2>Edit Gallery</h2>';
   
@@ -17,8 +17,8 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
 
     ?>
         <section class="g5-p-8 g5-gallery-wrapper" 
-        data-gallery-id="<?php echo $_GET['id'] ;  ?>"
-        data-selected-type="<?php echo $helper->get_gallery_type($_GET['id']);  ?>"     >
+        data-gallery-id="<?php echo esc_html( $_GET['id'] );  ?>"
+        data-selected-type="<?php echo esc_html( $helper->get_gallery_type($_GET['id']) );  ?>"     >
 
             <p id="g5-shortcode-message" class="g5-text-xl g5-gray-700 g5-text-center g5-hidden">
                 Shortcode copied!
@@ -33,7 +33,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
             <div class="g5-py-8 g5-flex g5-flex-row g5-gap-4">
                 <button id="g5-save" class="button">Save</button>
                 <button id="g5-reload-btn" class="button">Reload</button>
-                <button data-shortcode='[gallery_shortcode id="<?php echo $gallery_id; ?>"]' id="g5-copy-shortcode" class="button">Copy Shortode</button>
+                <button data-shortcode='[gallery_shortcode id="<?php echo esc_html( $gallery_id ); ?>"]' id="g5-copy-shortcode" class="button">Copy Shortode</button>
             </div>
 
             <div class="g5-flex g5-flex-row g5-flex-wrap g5-gap-4 g5-dragdrop-container">
@@ -50,7 +50,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
         ?>
             </div>
 
-            <p class="g5-pt-8 g5-text-sm g5-text-center">[gallery_shortcode id="<?php echo $gallery_id; ?>"]</p>
+            <p class="g5-pt-8 g5-text-sm g5-text-center">[gallery_shortcode id="<?php echo esc_html( $gallery_id ); ?>"]</p>
 
         </section>
         <?php
@@ -60,14 +60,15 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
                 <details>
                     <summary class="g5-cursor-pointer">Add your CSS</summary>
                     <p>Only if you need some extra customization.</p>
-                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== null) { echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']); } ?></textarea>
+                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'. esc_html( $gallery_id ).'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== null) { echo esc_html( htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']) ); } ?></textarea>
                     <p>* Please ensure that your CSS is valid.</p>
                 </details>
                 <details>
                     <summary class="g5-cursor-pointer">Delete Gallery</summary>
-                    <form method="POST" action="<?php echo admin_url('admin-post.php'); ?>">
+                    <form method="POST" action="<?php echo esc_url( admin_url('admin-post.php') ); ?>">
                         <input type="hidden" name="action" value="gallery_5cript_delete_gallery" />
-                        <input type="hidden" name="gallery_id" value="<?php echo $gallery_id; ?>" />
+                        <input type="hidden" name="gallery_id" value="<?php echo esc_html( $gallery_id ); ?>" />
+                        <?php wp_nonce_field( 'delete-gallery_' . $gallery_id );  ?>
                         <h3>* This action can't be undone!</h3>
                         <div>
                             <input type="checkbox" id="g5-delete-checkbox" />

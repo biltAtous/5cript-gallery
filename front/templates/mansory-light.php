@@ -19,13 +19,13 @@ function mansory_light_card($image_id, $order, $caption, $video_id, $sources)
     }
     ?>
 
-    <picture tabindex="0" aria-label="<?php echo $image_alt;  ?>" class="g5-cursor-pointer" 
-        data-gallery-order="<?php echo $order; ?>" 
-        data-dialog-image="<?php echo $main_source; ?>" 
-        data-caption="<?php echo $caption; ?>" 
-        data-video="<?php echo $video_id; ?>">
-        <?php echo $sources; ?>
-        <img aria-hidden="true" class="g5-w-full g5-rounded-lg" src="<?php echo $main_source; ?>" alt="<?php echo $image_alt;  ?>">
+    <picture tabindex="0" aria-label="<?php echo esc_html( $image_alt ) ;  ?>" class="g5-cursor-pointer" 
+        data-gallery-order="<?php echo esc_html( $order ); ?>" 
+        data-dialog-image="<?php echo esc_html( $main_source ); ?>" 
+        data-caption="<?php echo esc_html( $caption ); ?>" 
+        data-video="<?php echo esc_html( $video_id ); ?>">
+        <?php echo wp_kses( $sources,  [ 'source' => ['src' => [], 'media' => [] ] ]); ?>
+        <img aria-hidden="true" class="g5-w-full g5-rounded-lg" src="<?php echo esc_url( $main_source ); ?>" alt="<?php echo esc_html( $image_alt );  ?>">
     </picture>
 
     <?php
@@ -41,7 +41,7 @@ function mansory_light($gallery_id)
 
     ?>
 
-    <div id="g5-gallery-<?php echo $gallery_id ?>" class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
+    <div id="g5-gallery-<?php echo esc_html( $gallery_id )  ?>" class="g5-gallery g5-max-w-[1280px] g5-mx-auto" aria-label="Image gallery." tabindex="0">
         <div class="g5-gallery g5-p-8" tabindex="-1" aria-label="Image gallery.">
             <div class="g5-gap-4 g5-columns-1 sm:g5-columns-2 md:g5-columns-3 lg:g5-columns-4">
                 
@@ -63,7 +63,7 @@ function mansory_light($gallery_id)
         </div>
     </div>
 
-    <section class="g5-gallery" id="g5-lightbox-modal-<?php echo $gallery_id ?>">
+    <section class="g5-gallery" id="g5-lightbox-modal-<?php echo esc_html( $gallery_id ) ?>">
         <dialog class="g5-p-0">
             <div class="g5-w-18 g5-h-18 g5-bg-white g5-fixed g5-rounded-full g5-top-10 g5-right-10 g5-cursor-pointer g5-flex g5-justify-center g5-items-center">               
                 <div id="g5-close-dialog" class="g5-w-12 g5-h-12 g5-rounded-full g5-relative g5-flex g5-justify-center g5-items-center">                  
