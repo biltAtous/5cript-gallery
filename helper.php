@@ -52,14 +52,16 @@ class Gallery_5cript_Helper
         foreach ($query as $item) {
 
             $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
-            array_push($objects, [
-            'id' => $item["id"], 
-            'order' => $item["order"], 'url' => $url, 
-            'media_id' => $item['media_id'],
-            'caption' => $item['caption'],
-            'video_id' => $item['video_id']
+            array_push(
+                $objects, [
+                'id' => $item["id"], 
+                'order' => $item["order"], 'url' => $url, 
+                'media_id' => $item['media_id'],
+                'caption' => $item['caption'],
+                'video_id' => $item['video_id']
 
-            ]);
+                ]
+            );
         }
         $wpdb->flush();
         return $objects;
@@ -133,7 +135,7 @@ class Gallery_5cript_Helper
         global $wpdb;
         $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
         $order = $query[0]["order"]; 
-        if ( $order !== null ) {
+        if ($order !== null ) {
             return intval($order);
         }
         $wpdb->flush();
@@ -167,7 +169,8 @@ class Gallery_5cript_Helper
     /***
      * Remove image from Gallery.
      */
-    public function remove_image($id){
+    public function remove_image($id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
         $wpdb->flush();
@@ -187,7 +190,8 @@ class Gallery_5cript_Helper
     /**
      * Update the css for gallery by gallery id.
      */
-    public function update_css($gallery_id, $css){
+    public function update_css($gallery_id, $css)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `css`='$css' WHERE `id`='$gallery_id' ;  ", OBJECT);
         $wpdb->flush();
@@ -204,7 +208,7 @@ class Gallery_5cript_Helper
         $sources = '';
         $sources_array = []; //to compare
         $counter = -1;
-        if( 1 == count($global_images_sizes) ){
+        if(1 == count($global_images_sizes) ) {
             //then are no sizes images there should be no sources
             unset($image_id);
             return '';
@@ -214,19 +218,19 @@ class Gallery_5cript_Helper
             $dimensions = wp_getimagesize(wp_get_attachment_image_url($image_id, $s))[3]; //hopefully always at index 3
             $dimension_array = explode('"', $dimensions);
     
-            if( 'width=' == $dimension_array[0] ){
+            if('width=' == $dimension_array[0] ) {
                 $width = $dimension_array[1];
             }else{
                 $width = null;
             }
             // array_push($image_size_objects, ['width' => $width, 'url' => $image_url]);
             $source_tag = "<source src='$image_url' media='(min-width:".$width."px)' />";
-            if( -1 == $counter ){
+            if(-1 == $counter ) {
                 $sources .= $source_tag;
-            }else if( $sources_array[$counter] !== $source_tag 
+            }else if($sources_array[$counter] !== $source_tag 
                 && $counter > -1
                 && $width !== null    
-            ){
+            ) {
                 $sources .= $source_tag;
             } 
             array_push($sources_array, $source_tag);
@@ -239,7 +243,8 @@ class Gallery_5cript_Helper
     /***
      * Retrieve CSS for gallery by gallery id.
      */
-    public function get_gallery_css($gallery_id){
+    public function get_gallery_css($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" SELECT `css` FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", ARRAY_A);
         $wpdb->flush();
@@ -248,7 +253,8 @@ class Gallery_5cript_Helper
     /***
      * Update image order.
      */
-    public function update_image_order($gallery_id){
+    public function update_image_order($gallery_id)
+    {
         global $wpdb;
         $image_objects = $this->get_gallery_images_objects($gallery_id);
         $order_counter = 1;
@@ -261,9 +267,9 @@ class Gallery_5cript_Helper
     }
     /**
      *  Delete gallery.
-     * 
      */
-    public function delete_gallery($gallery_id){
+    public function delete_gallery($gallery_id)
+    {
         global $wpdb;
         $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", OBJECT);
         $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `gallery_id`='$gallery_id' ;  ", OBJECT);

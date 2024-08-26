@@ -1,4 +1,8 @@
 <?php   
+/**
+ * @new.php
+ * Create a new gallery in the backend.
+ */
 ?>
     <section class="g5-p-8">
         <h1 class="g5-text-2xl">New Gallery</h1>

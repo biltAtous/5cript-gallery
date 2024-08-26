@@ -1,4 +1,8 @@
 <?php 
+/**
+ * @edit.php
+ * Edit your galleries in the backend.
+ */
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 $helper = new Gallery_5cript_Helper();
 $helper_render = new Gallery_5cript_Helper_Render();
@@ -14,7 +18,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
     ?>
         <section class="g5-p-8 g5-gallery-wrapper" 
         data-gallery-id="<?php echo $_GET['id'] ;  ?>"
-        data-selected-type="<?php echo $helper->get_gallery_type($_GET['id']) ;  ?>"     >
+        data-selected-type="<?php echo $helper->get_gallery_type($_GET['id']);  ?>"     >
 
             <p id="g5-shortcode-message" class="g5-text-xl g5-gray-700 g5-text-center g5-hidden">
                 Shortcode copied!
@@ -56,7 +60,7 @@ if(isset($_GET['id']) && $helper->gallery_id_exists($_GET['id']) ) {
                 <details>
                     <summary class="g5-cursor-pointer">Add your CSS</summary>
                     <p>Only if you need some extra customization.</p>
-                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== NULL){ echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']) ; } ?></textarea>
+                    <textarea rows="4" name="g5-css" id="g5-css" style="width: 90%;" placeholder="<?php echo '#g5-gallery-'.$gallery_id.'{ &#13;&#10;     background: red;&#13;&#10; }'; ?>" ><?php $gallery_css = $helper->get_gallery_css($gallery_id)[0]['css']; if($gallery_css !== null) { echo htmlspecialchars($helper->get_gallery_css($gallery_id)[0]['css']); } ?></textarea>
                     <p>* Please ensure that your CSS is valid.</p>
                 </details>
                 <details>

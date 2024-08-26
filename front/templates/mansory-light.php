@@ -5,7 +5,7 @@ require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
 function mansory_light_card($image_id, $order, $caption, $video_id, $sources)
 {
-    if( 0 == count(get_intermediate_image_sizes()) ){
+    if(0 == count(get_intermediate_image_sizes()) ) {
         $main_source = wp_get_attachment_image_url($image_id);
     }else{
         $main_source = wp_get_attachment_image_url($image_id, count(get_intermediate_image_sizes()));

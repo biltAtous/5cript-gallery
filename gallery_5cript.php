@@ -33,8 +33,8 @@ class Gallery_5cript_Plugin
         $this->define_constants();
         $this->includes();
         $this->init_hooks();
-        $this->plugin_data = get_plugin_data( __FILE__ );
-        require_once GALLERY_5CRIPT_PATH . 'helper.php';
+        $this->plugin_data = get_plugin_data(__FILE__);
+        include_once GALLERY_5CRIPT_PATH . 'helper.php';
         $this->helper = new Gallery_5cript_Helper();
 
     }
@@ -54,14 +54,14 @@ class Gallery_5cript_Plugin
      */
     private function includes()
     {
-        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        include_once ABSPATH . 'wp-admin/includes/upgrade.php';
     }
     /**
      * Initialize WordPress hooks.
      */
     private function init_hooks()
     {
-        register_activation_hook( __FILE__, [$this, 'setup_db'] );
+        register_activation_hook(__FILE__, [$this, 'setup_db']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_styles']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_frontend_styles']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_scripts']);
@@ -267,7 +267,7 @@ class Gallery_5cript_Plugin
     
         $gallery_atts = shortcode_atts(
             [
-                'id' => NULL,
+                'id' => null,
             ], $atts, $tag
         );
         $gallery_id  = $gallery_atts['id'];
@@ -275,17 +275,17 @@ class Gallery_5cript_Plugin
 
         $type = $this->helper->get_gallery_type($gallery_id);
         
-        if( 'lightbox' == $type ){
+        if('lightbox' == $type ) {
             esc_html(lightbox($gallery_id));
-        }else if( 'dark' == $type ){
+        }else if('dark' == $type ) {
             esc_html(dark($gallery_id));
-        }else if( 'mansory-light' == $type ){
+        }else if('mansory-light' == $type ) {
             esc_html(mansory_light($gallery_id));
         }
 
         $css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
-        if( !is_null($css) ){
-            if( strlen($css) > 0 ){
+        if(!is_null($css) ) {
+            if(strlen($css) > 0 ) {
                 //add CSS only if it exists
                 echo '<style>';
                 echo $this->helper->get_gallery_css($gallery_id)[0]['css'] ;
@@ -311,10 +311,10 @@ class Gallery_5cript_Plugin
             $query = $this->helper->update_image($data_update);
         }
 
-        if(isset($_POST['cssArea']) && isset($_POST['galleryId'])){
+        if(isset($_POST['cssArea']) && isset($_POST['galleryId'])) {
             $css = $_POST['cssArea'];
-            if( 0 == strlen($css)){
-                $css = NULL;
+            if(0 == strlen($css)) {
+                $css = null;
             }
             $query = $this->helper->update_css($_POST['galleryId'], $css);
         }        
@@ -324,7 +324,7 @@ class Gallery_5cript_Plugin
             $query = $this->helper->remove_images_from_gallery($data_delete);
         }
 
-        if(isset($_POST['type']) && isset($_POST['galleryId'])){
+        if(isset($_POST['type']) && isset($_POST['galleryId'])) {
             $type = $_POST['type'];
             $gallery_id = $_POST['galleryId'];
             $query = $this->helper->change_gallery_type($type, $gallery_id);
@@ -338,25 +338,27 @@ class Gallery_5cript_Plugin
     }
 
 
-    public function log_5cript($error_message){
-        $appendVar = fopen(GALLERY_5CRIPT_PATH . 'log.txt','a') or die("can't open file");
+    public function log_5cript($error_message)
+    {
+        $appendVar = fopen(GALLERY_5CRIPT_PATH . 'log.txt', 'a') or die("can't open file");
         fwrite($appendVar, $error_message . PHP_EOL);
         fclose($appendVar);
     }
 
-    public function update_galleries_after_attachment_deletion($post_id){
+    public function update_galleries_after_attachment_deletion($post_id)
+    {
         $gallery_ids = $this->helper->get_gallery_ids();
         foreach($gallery_ids as $gallery_id){
             $gallery_id = $gallery_id['id'];
             $images_object = $this->helper->get_gallery_images_objects($gallery_id);
             $update_order_bool = false;
             foreach($images_object as $obj){
-                if( strval($post_id) == $obj['media_id']){
+                if(strval($post_id) == $obj['media_id']) {
                     $this->helper->remove_image($obj['id']);
                     $update_order_bool = true;
                 }
             }
-            if($update_order_bool){
+            if($update_order_bool) {
                 $this->helper->update_image_order($gallery_id);
             }
         }
