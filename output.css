@@ -109,6 +109,18 @@
   height: 100%;
 }
 
+.g5-h-\[140px\]{
+  height: 140px;
+}
+
+.g5-h-\[200px\]{
+  height: 200px;
+}
+
+.g5-h-10{
+  height: 2.5rem;
+}
+
 .g5-max-h-\[120px\]{
   max-height: 120px;
 }
@@ -139,6 +151,18 @@
 
 .g5-w-full{
   width: 100%;
+}
+
+.g5-w-\[140px\]{
+  width: 140px;
+}
+
+.g5-w-\[200px\]{
+  width: 200px;
+}
+
+.g5-w-10{
+  width: 2.5rem;
 }
 
 .g5-min-w-\[60px\]{
@@ -264,10 +288,6 @@
   border-radius: 0.5rem;
 }
 
-.g5-border{
-  border-width: 1px;
-}
-
 .g5-border-2{
   border-width: 2px;
 }
@@ -323,11 +343,6 @@
   padding-right: 1.5rem;
 }
 
-.g5-py-2{
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
 .g5-py-6{
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
@@ -336,11 +351,6 @@
 .g5-py-8{
   padding-top: 2rem;
   padding-bottom: 2rem;
-}
-
-.g5-py-4{
-  padding-top: 1rem;
-  padding-bottom: 1rem;
 }
 
 .g5-pt-8{
@@ -373,11 +383,6 @@
 
 .g5-italic{
   font-style: italic;
-}
-
-.g5-text-gray-700{
-  --tw-text-opacity: 1;
-  color: rgb(55 65 81 / var(--tw-text-opacity));
 }
 
 .g5-text-white{
@@ -604,6 +609,10 @@
   background-color:  rgb(165, 0, 0) !important;
   font-weight: bolder !important;
   /* background-cosasaclor: red; */
+}
+
+.g5-drag-drop-element:hover div{
+  display: flex;
 }
 
 @media (min-width: 640px){

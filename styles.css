@@ -201,3 +201,6 @@
     font-weight: bolder !important;
     /* background-cosasaclor: red; */
 }
+.g5-drag-drop-element:hover div{
+    display: flex;
+}
