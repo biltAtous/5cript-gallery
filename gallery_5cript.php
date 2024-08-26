@@ -272,6 +272,11 @@ class Gallery_5cript_Plugin
         );
         $gallery_id  = $gallery_atts['id'];
 
+        //in case user adds a gallery id that does not exist (anymore)
+        if( !$this->helper->gallery_id_exists($gallery_id) ){
+            echo '<h2>Gallery ID does not exist</h2>' ;
+            return ob_get_clean();
+        }
 
         $type = $this->helper->get_gallery_type($gallery_id);
         
