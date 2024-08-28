@@ -169,16 +169,22 @@ document.addEventListener('DOMContentLoaded', ()=>{
         });
         
         
-        pictures.forEach( (pic:any):void => {
+        pictures.forEach( (pic:any, index:number):void => {
             // console.log(pic.getAttribute('data-gallery-order'))
             //create objects
             const imageItem:GalleryImage = {
-                order: Number(pic.getAttribute('data-gallery-order')),
+                // order: Number(pic.getAttribute('data-gallery-order')),
+                order: index, // to iterate over
                 source: pic.getAttribute('data-dialog-image'),
                 alt: pic.getAttribute('data-alt'),
                 caption: pic.getAttribute('data-caption'),
                 video: pic.getAttribute('data-video'),
             };
+
+            // globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
+
+            pic.setAttribute('data-gallery-order', index);
+            console.log(pic.getAttribute('data-gallery-order'));
 
             pictureArray.push( imageItem );
             //add eventlistener on click

@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
             dialog.showModal();
         };
         const closeDialog = () => {
-            console.log(isModal);
             if (isModal) {
                 isModal = false;
                 dialog.classList.add('hide');
@@ -138,14 +137,16 @@ document.addEventListener('DOMContentLoaded', () => {
         closeButton === null || closeButton === void 0 ? void 0 : closeButton.addEventListener('click', () => {
             closeDialog();
         });
-        pictures.forEach((pic) => {
+        pictures.forEach((pic, index) => {
             const imageItem = {
-                order: Number(pic.getAttribute('data-gallery-order')),
+                order: index,
                 source: pic.getAttribute('data-dialog-image'),
                 alt: pic.getAttribute('data-alt'),
                 caption: pic.getAttribute('data-caption'),
                 video: pic.getAttribute('data-video'),
             };
+            pic.setAttribute('data-gallery-order', index);
+            console.log(pic.getAttribute('data-gallery-order'));
             pictureArray.push(imageItem);
             pic.addEventListener('click', (e) => {
                 globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
