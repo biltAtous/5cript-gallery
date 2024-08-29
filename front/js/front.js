@@ -10,208 +10,263 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.querySelector(".g5-gallery dialog");
-    const pictures = document.querySelectorAll('.g5-gallery picture');
+    const galleryArray = [];
+    const galleries = document.querySelectorAll('.g5-gallery-wrapper');
     const pictureArray = [];
-    const closeButton = document.getElementById('g5-close-dialog');
-    const modal = document.getElementById('g5-modal');
-    const injectionSpot = document.querySelector('.g5-image-injection');
     let isModal = false;
     var globalOrder = 0;
     let startVector = { x: null, y: null };
     let endVector = { x: null, y: null };
-    const previousImageBtn = document.getElementById('g5-left-arrow');
-    const nextImageBtn = document.getElementById('g5-right-arrow');
-    const caption = document.querySelector('#g5-caption p');
-    if (dialog) {
-        const openDialog = () => {
-            if (dialog.classList.contains('hide')) {
-                dialog.classList.remove('hide');
-            }
-            dialog.showModal();
-        };
-        const closeDialog = () => {
-            if (isModal) {
-                isModal = false;
-                dialog.classList.add('hide');
-                setTimeout(() => {
-                    const loader = modal.querySelector('.g5-loader');
-                    if (loader.classList.contains('g5-hidden')) {
-                        loader.classList.remove('g5-hidden');
-                    }
-                    clearModal();
-                    dialog.close();
-                }, 900);
-            }
-        };
-        dialog.addEventListener('animationend', () => {
-            isModal = true;
-        });
-        const createImage = () => {
-            const image = document.createElement('img');
-            image.classList.add('g5-max-h-[90vh]');
-            image.classList.add('g5-max-w-[80vw]');
-            image.autofocus = true;
-            return image;
-        };
-        const clearModal = () => {
-            if (modal.hasChildNodes()) {
-                const imgs = modal.querySelectorAll('img');
-                imgs.forEach((img) => {
-                    img.remove();
-                });
-                const iframe = modal.querySelector('iframe');
-                if (iframe) {
-                    iframe.remove();
-                }
-            }
-        };
-        const youtubeEmbed = (url) => {
-            url = 'https://www.youtube.com/embed/' + url;
-            const iframe = document.createElement('iframe');
-            iframe.src = url;
-            iframe.title = "YouTube video player";
-            iframe.allow = "accelerometer";
-            iframe.setAttribute('autoplay', 'true');
-            iframe.setAttribute('gyroscope', 'true');
-            iframe.setAttribute('picture-in-picture', 'true');
-            iframe.referrerPolicy = "strict-origin-when-cross-origin";
-            iframe.setAttribute('allowfullscreen', 'true');
-            return iframe;
-        };
-        const loadImage = (galleryItem, modal) => __awaiter(void 0, void 0, void 0, function* () {
-            return new Promise((resolve, reject) => {
-                clearModal();
-                const image = createImage();
-                modal.appendChild(image);
-                image.src = galleryItem.source;
-                image.alt = galleryItem.alt;
-                image.onload = () => {
-                    resolve('loaded');
-                };
-            });
-        });
-        const loadVideo = (galleryItem, injectionSpot) => {
-            clearModal();
-            const video = youtubeEmbed(galleryItem['video']);
-            injectionSpot.appendChild(video);
-        };
-        const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
-            if (galleryItem['video'].length > 0) {
-                loadVideo(galleryItem, injectionSpot);
-            }
-            else {
-                yield loadImage(galleryItem, injectionSpot);
-            }
-            const loader = modal.querySelector('.g5-loader');
-            if (!loader.classList.contains('g5-hidden')) {
-                loader.classList.add('g5-hidden');
-            }
-            if (caption) {
-                caption.innerHTML = galleryItem.caption;
-            }
-        });
-        const findByOrder = (globalOrder, pictureArray) => {
-            for (let index = 0; index < pictureArray.length; index++) {
-                if (pictureArray[index].order === globalOrder) {
-                    return pictureArray[index];
-                }
-            }
-            return pictureArray[pictureArray.length - 1];
-        };
-        const move = (globalOrder) => {
-            if (globalOrder !== null && pictureArray) {
-                const foundElement = findByOrder(globalOrder, pictureArray);
-                populateDialog(foundElement);
-            }
-        };
-        dialog.addEventListener('click', (e) => {
-            const doesTouchOutside = (e.target === dialog) ? false : true;
-            if (!doesTouchOutside) {
-                closeDialog();
-            }
-            ;
-        });
-        dialog.addEventListener('close', () => {
-            closeDialog();
-        });
-        closeButton === null || closeButton === void 0 ? void 0 : closeButton.addEventListener('click', () => {
-            closeDialog();
-        });
+    let followID = 0;
+    let currentGallery = null;
+    const passIds = () => {
+        const pictures = document.querySelectorAll('.g5-gallery picture');
         pictures.forEach((pic, index) => {
-            const imageItem = {
-                order: index,
-                source: pic.getAttribute('data-dialog-image'),
-                alt: pic.getAttribute('data-alt'),
-                caption: pic.getAttribute('data-caption'),
-                video: pic.getAttribute('data-video'),
-            };
-            pic.setAttribute('data-gallery-order', index);
-            console.log(pic.getAttribute('data-gallery-order'));
-            pictureArray.push(imageItem);
-            pic.addEventListener('click', (e) => {
-                globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
-                const galleryElement = findByOrder(globalOrder, pictureArray);
-                openDialog();
-                populateDialog(galleryElement);
-            });
+            pic.setAttribute('data-id', index);
         });
-        document.addEventListener('keydown', (e) => {
-            if (isModal) {
-                const key = e.key;
-                if (key == 'ArrowRight') {
-                    globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
-                    move(globalOrder);
-                }
-                else if (key == 'ArrowLeft') {
-                    globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
-                    move(globalOrder);
-                }
-                else if (key == "Escape") {
-                    e.preventDefault();
-                    closeDialog();
-                }
+    };
+    passIds();
+    if (galleries) {
+        galleries.forEach((gallery) => {
+            const pictures = gallery.querySelectorAll('.g5-gallery picture');
+            const galleryId = Number(gallery.id.split('-')[gallery.id.split.length]);
+            if (pictures) {
+                const tempPics = [];
+                pictures.forEach((pic, index) => {
+                    const imageItem = {
+                        order: Number(pic.getAttribute('data-gallery-order')),
+                        id: Number(pic.getAttribute('data-id')),
+                        source: pic.getAttribute('data-dialog-image'),
+                        alt: pic.getAttribute('data-alt'),
+                        caption: pic.getAttribute('data-caption'),
+                        video: pic.getAttribute('data-video'),
+                        galleryId: Number(pic.getAttribute('data-gallery-id'))
+                    };
+                    pictureArray.push(imageItem);
+                    tempPics.push(imageItem);
+                    pic.addEventListener('click', (e) => {
+                        globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
+                        followID = Number(e.target.parentNode.getAttribute('data-id'));
+                        const galleryElement = findById(followID, pictureArray);
+                        openDialog(dialog);
+                        populateDialog(galleryElement);
+                    });
+                });
+                galleryArray.push({
+                    id: galleryId,
+                    length: gallery.querySelectorAll('picture').length,
+                    inject: gallery.id + ' dialog',
+                    list: tempPics
+                });
             }
-        });
-        previousImageBtn === null || previousImageBtn === void 0 ? void 0 : previousImageBtn.addEventListener('click', (e) => {
-            globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
-            move(globalOrder);
-        });
-        nextImageBtn === null || nextImageBtn === void 0 ? void 0 : nextImageBtn.addEventListener('click', (e) => {
-            globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
-            move(globalOrder);
-        });
-        const direction = (startVector, endVector) => {
-            const minimum = 50;
-            if (startVector.x !== null && endVector.x !== null) {
-                if (endVector.x - startVector.x > minimum) {
-                    return 1;
-                }
-                else if (endVector.x - startVector.x < -minimum) {
-                    return -1;
-                }
-            }
-            return 0;
-        };
-        document.addEventListener('touchstart', (e) => {
-            if (isModal) {
-                startVector.x = e.changedTouches[0].clientX;
-                startVector.y = e.changedTouches[0].clientY;
-            }
-        });
-        document.addEventListener('touchend', (e) => {
-            if (isModal) {
-                endVector.x = e.changedTouches[0].clientX;
-                endVector.y = e.changedTouches[0].clientY;
-                const dir = direction(startVector, endVector);
-                if (dir == -1) {
-                    globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
-                    move(globalOrder);
-                }
-                else if (dir == 1) {
-                    globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
-                    move(globalOrder);
-                }
+            const dialog = gallery.querySelector('#' + gallery.id + ' dialog');
+            if (dialog) {
+                const closeButton = gallery.querySelector('.g5-close-dialog');
+                const previousImageBtn = gallery.querySelector('.g5-left-arrow');
+                const nextImageBtn = gallery.querySelector('.g5-right-arrow');
+                dialog.addEventListener('animationend', () => {
+                    isModal = true;
+                });
+                dialog.addEventListener('click', (e) => {
+                    const doesTouchOutside = (e.target === dialog) ? false : true;
+                    if (!doesTouchOutside) {
+                        closeDialog(dialog);
+                    }
+                    ;
+                });
+                dialog.addEventListener('close', () => {
+                    closeDialog(dialog);
+                });
+                closeButton === null || closeButton === void 0 ? void 0 : closeButton.addEventListener('click', () => {
+                    closeDialog(dialog);
+                });
+                previousImageBtn === null || previousImageBtn === void 0 ? void 0 : previousImageBtn.addEventListener('click', (e) => {
+                    move(globalOrder, galleryId, -1);
+                });
+                nextImageBtn === null || nextImageBtn === void 0 ? void 0 : nextImageBtn.addEventListener('click', (e) => {
+                    move(globalOrder, galleryId, 1);
+                });
             }
         });
     }
+    const openDialog = (dialog) => {
+        if (dialog.classList.contains('hide')) {
+            dialog.classList.remove('hide');
+        }
+        dialog.showModal();
+    };
+    const closeDialog = (dialog) => {
+        if (isModal) {
+            isModal = false;
+            dialog.classList.add('hide');
+            setTimeout(() => {
+                const modal = dialog.querySelector('.g5-modal');
+                const loader = modal.querySelector('.g5-loader');
+                if (loader.classList.contains('g5-hidden')) {
+                    loader.classList.remove('g5-hidden');
+                }
+                clearModal(modal);
+                dialog.close();
+            }, 900);
+        }
+    };
+    const makeGalleryId = (galleryId) => {
+        return '#g5-gallery-' + String(galleryId);
+    };
+    const getModal = (galleryId) => {
+        return document.querySelector(makeGalleryId(galleryId) + ' .g5-modal');
+    };
+    const createImage = () => {
+        const image = document.createElement('img');
+        image.classList.add('g5-max-h-[90vh]');
+        image.classList.add('g5-max-w-[80vw]');
+        image.autofocus = true;
+        return image;
+    };
+    const clearModal = (modal) => {
+        if (modal.hasChildNodes()) {
+            const imgs = modal.querySelectorAll('img');
+            imgs.forEach((img) => {
+                img.remove();
+            });
+            const iframe = modal.querySelector('iframe');
+            if (iframe) {
+                iframe.remove();
+            }
+        }
+    };
+    const youtubeEmbed = (url) => {
+        url = 'https://www.youtube.com/embed/' + url;
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = "YouTube video player";
+        iframe.allow = "accelerometer";
+        iframe.setAttribute('autoplay', 'true');
+        iframe.setAttribute('gyroscope', 'true');
+        iframe.setAttribute('picture-in-picture', 'true');
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.setAttribute('allowfullscreen', 'true');
+        return iframe;
+    };
+    const loadImage = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
+        return new Promise((resolve, reject) => {
+            const modal = getModal(galleryItem.galleryId);
+            clearModal(modal);
+            const injectTo = modal.querySelector('.g5-image-injection');
+            const image = createImage();
+            injectTo.appendChild(image);
+            image.src = galleryItem.source;
+            image.alt = galleryItem.alt;
+            image.onload = () => {
+                resolve('loaded');
+            };
+        });
+    });
+    const loadVideo = (galleryItem) => {
+        const modal = getModal(galleryItem.galleryId);
+        clearModal(modal);
+        const injectTo = modal.querySelector('.g5-image-injection');
+        const video = youtubeEmbed(galleryItem['video']);
+        injectTo.appendChild(video);
+    };
+    const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
+        currentGallery = galleryItem.galleryId;
+        globalOrder = galleryItem.order;
+        if (galleryItem['video'].length > 0) {
+            loadVideo(galleryItem);
+        }
+        else {
+            yield loadImage(galleryItem);
+        }
+        const modal = getModal(galleryItem.galleryId);
+        const loader = modal.querySelector('.g5-loader');
+        if (!loader.classList.contains('g5-hidden')) {
+            loader.classList.add('g5-hidden');
+        }
+        const galleryId = makeGalleryId(galleryItem.galleryId);
+        const captionElem = document.querySelector(galleryId + ' .g5-caption p');
+        if (galleryItem.caption) {
+            captionElem.innerHTML = galleryItem.caption;
+        }
+        else {
+            captionElem.innerHTML = '';
+        }
+    });
+    const findByOrder = (globalOrder, pictureArray) => {
+        for (let index = 0; index < pictureArray.length; index++) {
+            if (pictureArray[index].order === globalOrder) {
+                return pictureArray[index];
+            }
+        }
+        return pictureArray[pictureArray.length - 1];
+    };
+    const findById = (followID, pictureArray) => {
+        for (let index = 0; index < pictureArray.length; index++) {
+            if (pictureArray[index].order === followID) {
+                return pictureArray[index];
+            }
+        }
+        return pictureArray[pictureArray.length - 1];
+    };
+    const move = (globalOrder, galleryId, direction) => {
+        const lookingIn = galleryArray.find(gallery => gallery.id == galleryId);
+        if (lookingIn) {
+            const lookingInList = lookingIn.list;
+            if (direction === -1) {
+                globalOrder = (globalOrder - 1 < 0) ? lookingInList.length - 1 : globalOrder - 1;
+            }
+            else if (direction === 1) {
+                globalOrder = (globalOrder + 1 > lookingInList.length - 1) ? 0 : globalOrder + 1;
+            }
+            console.log(globalOrder);
+            const foundElement = findByOrder(globalOrder, lookingInList);
+            populateDialog(foundElement);
+        }
+    };
+    document.addEventListener('keydown', (e) => {
+        if (isModal && currentGallery) {
+            const key = e.key;
+            if (key == 'ArrowRight') {
+                move(globalOrder, currentGallery, 1);
+            }
+            else if (key == 'ArrowLeft') {
+                move(globalOrder, currentGallery, -1);
+            }
+            else if (key == "Escape") {
+                e.preventDefault();
+                closeDialog(dialog);
+            }
+        }
+    });
+    const direction = (startVector, endVector) => {
+        const minimum = 50;
+        if (startVector.x !== null && endVector.x !== null) {
+            if (endVector.x - startVector.x > minimum) {
+                return 1;
+            }
+            else if (endVector.x - startVector.x < -minimum) {
+                return -1;
+            }
+        }
+        return 0;
+    };
+    document.addEventListener('touchstart', (e) => {
+        if (isModal) {
+            startVector.x = e.changedTouches[0].clientX;
+            startVector.y = e.changedTouches[0].clientY;
+        }
+    });
+    document.addEventListener('touchend', (e) => {
+        if (isModal && currentGallery) {
+            endVector.x = e.changedTouches[0].clientX;
+            endVector.y = e.changedTouches[0].clientY;
+            const dir = direction(startVector, endVector);
+            if (dir == -1) {
+                move(globalOrder, currentGallery, -1);
+            }
+            else if (dir == 1) {
+                move(globalOrder, currentGallery, 1);
+            }
+        }
+    });
 });
