@@ -297,11 +297,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
         if (isModal && currentGallery) {
             const key = e.key;
             if (key == 'ArrowRight') {
-                // globalOrder = (globalOrder + 1 > pictureArray.length - 1) ? 0 : globalOrder + 1;
                 move(globalOrder, currentGallery, 1);
             }
             else if (key == 'ArrowLeft') {
-                // globalOrder = (globalOrder - 1 < 0) ? pictureArray.length - 1 : globalOrder - 1;
                 move(globalOrder, currentGallery, -1);
             }
             else if (key == "Escape") {
