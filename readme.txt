@@ -4,7 +4,7 @@ Contributors: biltatous
 Tags: image gallery, video gallery, image, video, modal, dialog, popup
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -51,5 +51,9 @@ If you want to delete everything including the data, go to settings and click on
 You can find a demo here: https://gallery.5cript.com/
  
 == Changelog ==
-= 1.0 =
+
+= 1.1.0 =
+* Refactored the front end ts to support multible galleries in the same page.
+
+= 1.0.0 =
 * Plugin released.
