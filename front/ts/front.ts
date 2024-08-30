@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
                         //openDialog();
                         globalOrder = Number(e.target.parentNode.getAttribute('data-gallery-order'));
                         followID = Number(e.target.parentNode.getAttribute('data-id'));
+
                         // const source = e.target.src;
                         // const galleryElement:GalleryImage = findByOrder(globalOrder, pictureArray);
                         const galleryElement:GalleryImage = findById(followID, pictureArray);
@@ -188,6 +189,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 iframe.remove();
             }
 
+            const loader = modal.querySelector('.g5-loader');
+            if(loader.classList.contains('g5-hidden')){
+                loader.classList.remove('g5-hidden');        
+            }
+
         }
     }
 
@@ -222,32 +228,42 @@ document.addEventListener('DOMContentLoaded', ()=>{
             image.src = galleryItem.source;
             image.alt = galleryItem.alt;
             image.onload = ()=>{
-                resolve('loaded');
+                const modal = getModal(galleryItem.galleryId);
+                const loader = modal.querySelector('.g5-loader');
+                if(!loader.classList.contains('g5-hidden')){
+                    loader.classList.add('g5-hidden');        
+                }
+                resolve(()=>{
+                });
             }
         });
     };
 
     const loadVideo = (galleryItem:GalleryImage):void => {
         const modal = getModal(galleryItem.galleryId);
+        const loader = modal.querySelector('.g5-loader');
         clearModal(modal);
+        if(!loader.classList.contains('g5-hidden')){
+            loader.classList.add('g5-hidden');        
+        }
         const injectTo = modal.querySelector('.g5-image-injection');
-        const video = youtubeEmbed(galleryItem['video']);
+        const video = youtubeEmbed(galleryItem.video);
         injectTo.appendChild(video);
     };  
 
     const populateDialog = async (galleryItem:GalleryImage):Promise<void> => {
         currentGallery = galleryItem.galleryId
         globalOrder = galleryItem.order
-        if(galleryItem['video'].length > 0){
+        if(galleryItem.video.length > 0){
             loadVideo(galleryItem);
         }else{
             await loadImage(galleryItem);
         }
-        const modal = getModal(galleryItem.galleryId);
-        const loader = modal.querySelector('.g5-loader');
-        if(!loader.classList.contains('g5-hidden')){
-            loader.classList.add('g5-hidden');        
-        }
+        // const modal = getModal(galleryItem.galleryId);
+        // const loader = modal.querySelector('.g5-loader');
+        // if(!loader.classList.contains('g5-hidden')){
+        //     loader.classList.add('g5-hidden');        
+        // }
         const galleryId = makeGalleryId(galleryItem.galleryId);
         const captionElem = document.querySelector(galleryId + ' .g5-caption p');
         if(galleryItem.caption){
@@ -268,7 +284,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
     const findById = (followID:number, pictureArray:GalleryImage[]):GalleryImage => {
         for (let index = 0; index < pictureArray.length; index++) {
-            if (pictureArray[index].order === followID) {
+            if (pictureArray[index].id === followID) {
                 return pictureArray[index];
             }
         }
@@ -278,6 +294,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     
     const move = (globalOrder:number, galleryId:number, direction:number):void => {
         const lookingIn:Gallery|undefined = galleryArray.find(gallery=> gallery.id == galleryId);
+        const modal = getModal(galleryId);
+        clearModal(modal);
         if(lookingIn){
             const lookingInList = lookingIn.list;
             if(direction === -1){
@@ -287,7 +305,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
                 //right
                 globalOrder = (globalOrder + 1 > lookingInList.length - 1) ? 0 : globalOrder + 1;
             }
-            console.log(globalOrder)
             const foundElement:GalleryImage = findByOrder(globalOrder, lookingInList);
             populateDialog(foundElement);
         }

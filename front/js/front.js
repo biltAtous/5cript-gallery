@@ -133,6 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (iframe) {
                 iframe.remove();
             }
+            const loader = modal.querySelector('.g5-loader');
+            if (loader.classList.contains('g5-hidden')) {
+                loader.classList.remove('g5-hidden');
+            }
         }
     };
     const youtubeEmbed = (url) => {
@@ -158,30 +162,35 @@ document.addEventListener('DOMContentLoaded', () => {
             image.src = galleryItem.source;
             image.alt = galleryItem.alt;
             image.onload = () => {
-                resolve('loaded');
+                const modal = getModal(galleryItem.galleryId);
+                const loader = modal.querySelector('.g5-loader');
+                if (!loader.classList.contains('g5-hidden')) {
+                    loader.classList.add('g5-hidden');
+                }
+                resolve(() => {
+                });
             };
         });
     });
     const loadVideo = (galleryItem) => {
         const modal = getModal(galleryItem.galleryId);
+        const loader = modal.querySelector('.g5-loader');
         clearModal(modal);
+        if (!loader.classList.contains('g5-hidden')) {
+            loader.classList.add('g5-hidden');
+        }
         const injectTo = modal.querySelector('.g5-image-injection');
-        const video = youtubeEmbed(galleryItem['video']);
+        const video = youtubeEmbed(galleryItem.video);
         injectTo.appendChild(video);
     };
     const populateDialog = (galleryItem) => __awaiter(void 0, void 0, void 0, function* () {
         currentGallery = galleryItem.galleryId;
         globalOrder = galleryItem.order;
-        if (galleryItem['video'].length > 0) {
+        if (galleryItem.video.length > 0) {
             loadVideo(galleryItem);
         }
         else {
             yield loadImage(galleryItem);
-        }
-        const modal = getModal(galleryItem.galleryId);
-        const loader = modal.querySelector('.g5-loader');
-        if (!loader.classList.contains('g5-hidden')) {
-            loader.classList.add('g5-hidden');
         }
         const galleryId = makeGalleryId(galleryItem.galleryId);
         const captionElem = document.querySelector(galleryId + ' .g5-caption p');
@@ -202,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const findById = (followID, pictureArray) => {
         for (let index = 0; index < pictureArray.length; index++) {
-            if (pictureArray[index].order === followID) {
+            if (pictureArray[index].id === followID) {
                 return pictureArray[index];
             }
         }
@@ -210,6 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const move = (globalOrder, galleryId, direction) => {
         const lookingIn = galleryArray.find(gallery => gallery.id == galleryId);
+        const modal = getModal(galleryId);
+        clearModal(modal);
         if (lookingIn) {
             const lookingInList = lookingIn.list;
             if (direction === -1) {
@@ -218,7 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (direction === 1) {
                 globalOrder = (globalOrder + 1 > lookingInList.length - 1) ? 0 : globalOrder + 1;
             }
-            console.log(globalOrder);
             const foundElement = findByOrder(globalOrder, lookingInList);
             populateDialog(foundElement);
         }
