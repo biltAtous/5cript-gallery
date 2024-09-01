@@ -360,10 +360,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
             const dir = direction(startVector, endVector);
             if(dir == -1){
                 //left                
-                move(globalOrder, currentGallery, -1);
+                move(globalOrder, currentGallery, 1); // works the opposite maybe cause of direction function
             }else if(dir == 1){
                 //right
-                move(globalOrder, currentGallery, 1);
+                move(globalOrder, currentGallery, -1);
             }
         }
     });

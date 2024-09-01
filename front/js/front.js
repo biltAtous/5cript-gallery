@@ -272,10 +272,10 @@ document.addEventListener('DOMContentLoaded', () => {
             endVector.y = e.changedTouches[0].clientY;
             const dir = direction(startVector, endVector);
             if (dir == -1) {
-                move(globalOrder, currentGallery, -1);
+                move(globalOrder, currentGallery, 1);
             }
             else if (dir == 1) {
-                move(globalOrder, currentGallery, 1);
+                move(globalOrder, currentGallery, -1);
             }
         }
     });
