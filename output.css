@@ -89,6 +89,10 @@
   aspect-ratio: 1 / 1;
 }
 
+.g5-h-10{
+  height: 2.5rem;
+}
+
 .g5-h-12{
   height: 3rem;
 }
@@ -101,24 +105,12 @@
   height: 2rem;
 }
 
-.g5-h-\[120px\]{
-  height: 120px;
-}
-
-.g5-h-full{
-  height: 100%;
-}
-
-.g5-h-\[140px\]{
-  height: 140px;
-}
-
 .g5-h-\[200px\]{
   height: 200px;
 }
 
-.g5-h-10{
-  height: 2.5rem;
+.g5-h-full{
+  height: 100%;
 }
 
 .g5-max-h-\[120px\]{
@@ -133,6 +125,10 @@
   min-height: 60px;
 }
 
+.g5-w-10{
+  width: 2.5rem;
+}
+
 .g5-w-12{
   width: 3rem;
 }
@@ -141,8 +137,8 @@
   width: 2rem;
 }
 
-.g5-w-\[120px\]{
-  width: 120px;
+.g5-w-\[200px\]{
+  width: 200px;
 }
 
 .g5-w-\[95\%\]{
@@ -151,18 +147,6 @@
 
 .g5-w-full{
   width: 100%;
-}
-
-.g5-w-\[140px\]{
-  width: 140px;
-}
-
-.g5-w-\[200px\]{
-  width: 200px;
-}
-
-.g5-w-10{
-  width: 2.5rem;
 }
 
 .g5-min-w-\[60px\]{
@@ -276,6 +260,10 @@
   gap: 1rem;
 }
 
+.g5-gap-8{
+  gap: 2rem;
+}
+
 .g5-justify-self-end{
   justify-self: end;
 }
@@ -292,6 +280,10 @@
   border-width: 2px;
 }
 
+.g5-border{
+  border-width: 1px;
+}
+
 .g5-bg-black{
   --tw-bg-opacity: 1;
   background-color: rgb(0 0 0 / var(--tw-bg-opacity));
@@ -305,6 +297,11 @@
 .g5-bg-white{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+}
+
+.g5-bg-gray-100{
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity));
 }
 
 .g5-object-cover{
@@ -620,6 +617,10 @@
     -moz-columns: 2;
          columns: 2;
   }
+
+  .sm\:g5-grid-cols-2{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 768px){
@@ -635,6 +636,10 @@
   .md\:g5-grid-cols-2{
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .md\:g5-grid-cols-3{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px){
@@ -646,11 +651,19 @@
   .lg\:g5-grid-cols-3{
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .lg\:g5-grid-cols-4{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1280px){
   .xl\:g5-grid-cols-4{
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .xl\:g5-grid-cols-5{
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
