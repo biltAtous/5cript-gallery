@@ -129,7 +129,7 @@ class Gallery_5cript_Plugin
             'saveImagesNonce' => wp_create_nonce('save_images_nonce'),
             ]
         );
-        wp_enqueue_script('g5-new-js');
+        wp_enqueue_script('g5-edit-js');
     }
 
     /**
