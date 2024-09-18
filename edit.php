@@ -12,6 +12,8 @@ $helper_render = new Gallery_5cript_Helper_Render();
 if(isset( $_GET['id'] ) && $helper->gallery_id_exists( esc_html( sanitize_text_field( $_GET['id'] ) ) ) ) {
 
     echo '<h2>Edit Gallery</h2>';
+
+    echo '<a '.'href="'.esc_url( admin_url() .'admin.php?page='. GALLERY_5CRIPT_EDIT ).'"><-Back to the galleries</a>';
   
     //case that has parameter so you get to edit the specific gallery
     $gallery_id =  sanitize_text_field( $_GET['id'] );

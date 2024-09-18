@@ -547,11 +547,11 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
         $created_at = $gallery_object['created_at'];
         $created_at = substr($created_at, 0, 10);
         ?>
-        <div style="  background: linear-gradient(145deg, #fe6643, #ff7757);" class="g5-card-backend g5-grid g5-shadow-lg g5-p-4 g5-rounded-lg g5-gap-8">
+        <div class="g5-bg-red-200 g5-card-backend g5-grid g5-shadow-lg g5-p-4 g5-rounded-lg g5-gap-8 hover:g5-shadow-none">
             <div class="g5-grid g5-justify-conter g5-items-center g5-w-full">
                 <div class="g5-grid g5-p-4 g5-rounded-lg g5-bg-gray-100">
                     <h1><?php echo esc_html( $title ) ?></h1>
-                </div>
+                </div> 
             </div>
             <div class="g5-p-4 g5-bg-gray-100 g5-rounded-lg">
                 <h3>ID: <?php echo esc_html( $gallery_id ) ?></h3>

@@ -180,8 +180,7 @@
 }
 
 .g5-card-backend:hover{
-    background: white;
-    color: black;
+    transform:scale(1.08);
 }
 
 .g5-card-backend div {
