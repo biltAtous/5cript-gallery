@@ -3,6 +3,7 @@
  * @manage.php
  * Manage your galleries in the backend.
  */
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 ?>
 <section class="g5-p-8">
     <h1 class="g5-text-2xl">Gallery 5cript</h1>

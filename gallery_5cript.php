@@ -4,7 +4,7 @@
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://gallery.5cript.com/
  * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
- * Version:           1.1.0
+ * Version:           1.0.0
  * Requires at least: 6.5.2
  * Requires PHP:      8.0
  * Author:            Billy Basdras
@@ -15,12 +15,7 @@
  */
 
  
-/**
- * Exit if accessed directly.
- */
-if (! defined('ABSPATH') ) {
-    exit;
-}
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 
 class Gallery_5cript_Plugin
 {
@@ -110,8 +105,8 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_styles()
     {
-        wp_register_style('output_css', GALLERY_5CRIPT_URL . 'output.css', [], $this->plugin_data["Version"]);
-        wp_enqueue_style('output_css');
+        wp_register_style('gallery_5cript_output_css', GALLERY_5CRIPT_URL . 'output.css', [], $this->plugin_data["Version"]);
+        wp_enqueue_style('gallery_5cript_output_css');
     }
     /**
      * Enqueue scripts for front-end.
@@ -190,8 +185,8 @@ class Gallery_5cript_Plugin
     public function new_gallery_record_action()
     {
         global $wpdb;
-        $text = isset($_POST['title']) ? $_POST['title'] : '';
-        $type = isset($_POST['type']) ? $_POST['type'] : '';
+        $text = isset($_POST['title']) ? sanitize_text_field($_POST['title']) : '';
+        $type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
         check_admin_referer( 'new-gallery' );
         $gallery_table = $wpdb->prefix . "gallery_5cript";
         $wpdb->insert($gallery_table, ['name' => $text, 'type' => $type]);
@@ -207,14 +202,14 @@ class Gallery_5cript_Plugin
     public function insert_media_action()
     {
         global $wpdb;
-        $ids = isset($_POST['ids']) ? $_POST['ids'] : [];
-        $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
+        $ids = isset($_POST['ids']) ? $_POST['ids'] : []; //sanitized after
+        $gallery_id = isset($_POST['gallery_id']) ? sanitize_text_field($_POST['gallery_id']) : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
         $order = $this->helper->find_max_order_in_gallery($gallery_id);
         check_admin_referer( 'insert-media' );
 
         foreach ($ids as $details) {
-            $details = explode(',', $details);
+            $details = explode(',', sanitize_text_field($details));
             $id = $details[0];
             $order = $details[1];
 
@@ -240,7 +235,7 @@ class Gallery_5cript_Plugin
     public function delete_gallery_action()
     {
         global $wpdb;
-        $gallery_id = isset($_POST['gallery_id']) ? $_POST['gallery_id'] : '';
+        $gallery_id = isset($_POST['gallery_id']) ? sanitize_text_field($_POST['gallery_id']) : '';
         check_admin_referer( 'delete-gallery_'.$gallery_id );
         $this->helper->delete_gallery($gallery_id);
         wp_redirect(admin_url());
@@ -282,20 +277,21 @@ class Gallery_5cript_Plugin
         $type = $this->helper->get_gallery_type($gallery_id);
         
         if('lightbox' == $type ) {
-            esc_html(lightbox($gallery_id));
+            esc_html(gallery_5cript_lightbox($gallery_id));
         }else if('dark' == $type ) {
-            esc_html(dark($gallery_id));
+            esc_html(gallery_5cript_dark($gallery_id));
         }else if('mansory-light' == $type ) {
-            esc_html(mansory_light($gallery_id));
+            esc_html(gallery_5cript_mansory_light($gallery_id));
         }
 
         $css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
         if(!is_null($css) ) {
             if(strlen($css) > 0 ) {
                 //add CSS only if it exists
-                echo '<style>';
-                echo esc_html( $this->helper->get_gallery_css($gallery_id)[0]['css'] );
-                echo '</style>';
+                // $custom_css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
+                wp_register_style( 'gallery_5cript_output_css_inline', false );
+                wp_enqueue_style( 'gallery_5cript_output_css_inline' );
+                wp_add_inline_style( 'gallery_5cript_output_css_inline', $css );
             }
         }
 
@@ -307,32 +303,46 @@ class Gallery_5cript_Plugin
      */
     public function save_images()
     {
-        if (!isset($_REQUEST['nonce']) || !wp_verify_nonce($_REQUEST['nonce'], 'save_images_nonce')) {
+
+        if ( !isset($_REQUEST['nonce']) || !wp_verify_nonce( sanitize_text_field( wp_unslash ( $_REQUEST['nonce'] )) , 'save_images_nonce')) {
             wp_send_json_error("You are not allowed for this!", 403);
         }
 
+        $gallery_id = isset($_POST['galleryId']) ? sanitize_text_field($_POST['galleryId']) : null ;
+
         $query = [];
         if (isset($_POST['update'])) {
-            $data_update = $_POST['update'];
+            $data_update = [];
+            foreach($_POST['update'] as $item){
+                $temp = [];
+                $temp['id'] = sanitize_text_field( $item['id'] );
+                $temp['media_id'] = sanitize_text_field( $item['media_id'] );
+                $temp['order'] = sanitize_text_field( $item['order'] );
+                $temp['caption'] = sanitize_text_field( $item['caption'] );
+                $temp['video'] = sanitize_text_field( $item['video'] );
+                array_push($data_update, $temp);
+            }
             $query = $this->helper->update_image($data_update);
         }
 
-        if(isset($_POST['cssArea']) && isset($_POST['galleryId'])) {
-            $css = $_POST['cssArea'];
+        if(isset($_POST['cssArea']) && $gallery_id) {
+            $css = sanitize_text_field($_POST['cssArea']);
             if(0 == strlen($css)) {
                 $css = null;
             }
-            $query = $this->helper->update_css($_POST['galleryId'], $css);
+            $query = $this->helper->update_css(sanitize_text_field($_POST['galleryId']), $css);
         }        
 
         if (isset($_POST['delete'])) {
-            $data_delete = $_POST['delete'];
+            $data_delete = [];
+            foreach($_POST['delete'] as $deleted_item){
+                array_push( $data_delete, sanitize_text_field( $deleted_item ) );
+            }
             $query = $this->helper->remove_images_from_gallery($data_delete);
         }
 
-        if(isset($_POST['type']) && isset($_POST['galleryId'])) {
-            $type = $_POST['type'];
-            $gallery_id = $_POST['galleryId'];
+        if(isset($_POST['type']) && $gallery_id) {
+            $type = sanitize_text_field($_POST['type']);
             $query = $this->helper->change_gallery_type($type, $gallery_id);
         }
 
@@ -340,7 +350,7 @@ class Gallery_5cript_Plugin
             wp_send_json(['success' => true]);
         }
 
-        wp_send_json(['error' => 'something went wrong']);
+        wp_send_json(['error' => 'something went wrong', 'query' => $query]);
     }
 
 

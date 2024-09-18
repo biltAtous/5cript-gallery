@@ -1,9 +1,10 @@
 <?php 
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 
-
-function dark_card($image_id, $order, $caption, $video_id, $sources, $gallery_id)
+function gallery_5cript_dark_card($image_id, $order, $caption, $video_id, $sources, $gallery_id)
 {
     if(0 == count(get_intermediate_image_sizes()) ) {
         $main_source = wp_get_attachment_image_url($image_id);
@@ -34,7 +35,7 @@ function dark_card($image_id, $order, $caption, $video_id, $sources, $gallery_id
 }
 
 
-function dark($gallery_id)
+function gallery_5cript_dark($gallery_id)
 {
     
     $helper = new Gallery_5cript_Helper();
@@ -55,7 +56,7 @@ function dark($gallery_id)
                     $caption = $image_info['caption'];
                     $video_id = $image_info['video_id'];    
                     $sources = $helper->get_picture_sources($media_id);
-                    dark_card($media_id, $order, $caption, $video_id, $sources, $gallery_id);
+                    gallery_5cript_dark_card($media_id, $order, $caption, $video_id, $sources, $gallery_id);
                     $order+=1; 
                 } 
                 

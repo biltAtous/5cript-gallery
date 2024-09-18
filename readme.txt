@@ -49,11 +49,14 @@ If you want to delete everything including the data, go to settings and click on
 
 == Demo ==
 You can find a demo here: https://gallery.5cript.com/
- 
-== Changelog ==
 
-= 1.1.0 =
-* Refactored the front end ts to support multible galleries in the same page.
+== 3rd Party Services ==
+This plugin rely on youtube embed functionality to serve videos. That is only is choose to use displaying videos in your galleries.
+A link to that service: https://www.youtube.com/
+Policy about embed videos: https://support.google.com/youtube/search?q=policy+embed+video&oq=policy+embde+video&spell=1#zippy=%2Care-you-allowed-to-embed-youtube-videos
+Generic terms and conditions of Youtube: https://www.youtube.com/static?template=terms
+
+== Changelog ==
 
 = 1.0.0 =
 * Plugin released.
