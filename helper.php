@@ -29,7 +29,6 @@ class Gallery_5cript_Helper
     public function get_gallery_ids()
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT `id` FROM `$this->table_gallery` ", ARRAY_A);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT `id`
@@ -47,7 +46,6 @@ class Gallery_5cript_Helper
     public function get_gallery_images($id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $id ", OBJECT);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT * 
@@ -67,8 +65,6 @@ class Gallery_5cript_Helper
     public function get_gallery_images_objects($id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $id ORDER BY `order` ASC ", ARRAY_A);
-        
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT * 
@@ -83,17 +79,15 @@ class Gallery_5cript_Helper
 
         $objects = [];
         foreach ($query as $item) {
-
             $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
             array_push(
                 $objects, [
-                'id' => $item["id"], 
-                'order' => $item["order"], 'url' => $url, 
-                'media_id' => $item['media_id'],
-                'caption' => $item['caption'],
-                'video_id' => $item['video_id']
-
-                ]
+                    'id' => $item["id"], 
+                    'order' => $item["order"], 'url' => $url, 
+                    'media_id' => $item['media_id'],
+                    'caption' => $item['caption'],
+                    'video_id' => $item['video_id']
+                    ]
             );
         }
         $wpdb->flush();
@@ -105,7 +99,6 @@ class Gallery_5cript_Helper
     public function get_gallery_images_ids($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT `media_id` FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE $gallery_id ORDER BY `order` ASC ", ARRAY_N);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT `media_id`
@@ -117,7 +110,6 @@ class Gallery_5cript_Helper
             ),
             ARRAY_N
         );
-        
         $wpdb->flush();
         return $query;
     }
@@ -127,7 +119,6 @@ class Gallery_5cript_Helper
     public function gallery_id_exists($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $query = $wpdb->get_results($wpdb->prepare(
                 " SELECT * 
                 FROM %i 
@@ -136,8 +127,6 @@ class Gallery_5cript_Helper
                 array($this->table_gallery,  $gallery_id)
             ),ARRAY_A
         );
-        
-        
         $wpdb->flush();
         return count($query) > 0;
     }
@@ -147,7 +136,6 @@ class Gallery_5cript_Helper
     public function get_gallery_title($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT `name` FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $query = $wpdb->get_results(       
             $wpdb->prepare(
                 " SELECT `name` 
@@ -168,7 +156,6 @@ class Gallery_5cript_Helper
     public function get_gallery_type($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT `type` FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " SELECT `type` 
@@ -190,7 +177,6 @@ class Gallery_5cript_Helper
     public function get_gallery_object($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT * FROM `$this->table_gallery` WHERE `id` LIKE $gallery_id ", ARRAY_A);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " SELECT *
@@ -212,7 +198,6 @@ class Gallery_5cript_Helper
     {
         global $wpdb;
         $wp_posts = $this->db_prefix . "posts";
-        // $query = $wpdb->get_results(" SELECT `ID` FROM `$wp_posts` WHERE `post_type` LIKE 'attachment' AND `post_status` LIKE 'inherit'; ", ARRAY_A);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " SELECT `ID`
@@ -234,14 +219,13 @@ class Gallery_5cript_Helper
     public function find_max_order_in_gallery($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT MAX(`order`) AS 'order' FROM `$this->table_gallery_media` WHERE `gallery_id` LIKE '$gallery_id';  ", ARRAY_A);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " SELECT MAX(`order`) AS 'order'
                 FROM %i
                 WHERE `gallery_id` 
                 LIKE %s ;",
-                array($this->table_gallery_media,  $gallery_id)
+                array($this->table_gallery_media, $gallery_id)
             ), 
             ARRAY_A
         );
@@ -265,19 +249,17 @@ class Gallery_5cript_Helper
             $order = $item['order'];
             $caption = $item['caption'];
             $video = $item['video'];
-            // $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order', `caption`='$caption', `video_id`='$video' WHERE `id`='$id' ;  ", OBJECT);
             $query = $wpdb->get_results(
                 $wpdb->prepare(
                     " UPDATE %i
-                     SET `order`='%s',
-                      `caption`='%s',
-                       `video_id`='%s' 
-                       WHERE `id`='%s' ; ",
+                     SET `order`= %s,
+                      `caption`= %s,
+                       `video_id`= %s 
+                       WHERE `id`= %s ; ",
                        array($this->table_gallery_media, $order, $caption, $video, $id)
                     )
                 ,OBJECT
             );
-        
         }
         $wpdb->flush();
     }
@@ -287,17 +269,15 @@ class Gallery_5cript_Helper
     public function change_gallery_type($type, $gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `type`='$type' WHERE `id`='$gallery_id' ;  ", OBJECT);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " UPDATE %i 
-                SET `type`='%s' 
-                WHERE `id`='%s' ;  ",
+                SET `type`= %s 
+                WHERE `id`= %s ;  ",
                 array($this->table_gallery, $type, $gallery_id)
             )
             , OBJECT
         );
-        
         $wpdb->flush();
     }
     /***
@@ -306,7 +286,6 @@ class Gallery_5cript_Helper
     public function remove_image($id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
         $query = $wpdb->get_results(            
             $wpdb->prepare(
             " DELETE FROM %i 
@@ -314,7 +293,6 @@ class Gallery_5cript_Helper
             array($this->table_gallery_media, $id))
             , OBJECT
         );
-
         $wpdb->flush();
         return $query;
     }
@@ -325,7 +303,6 @@ class Gallery_5cript_Helper
     {
         foreach ($data as $item) {
             $id = $item;
-            //$wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `id`='$id' ;  ", OBJECT);
             $this->remove_image($id);
         }
     }
@@ -335,7 +312,7 @@ class Gallery_5cript_Helper
     public function update_css($gallery_id, $css)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" UPDATE `$this->table_gallery` SET `css`='$css' WHERE `id`='$gallery_id' ;  ", OBJECT);
+
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " UPDATE %i 
@@ -374,7 +351,7 @@ class Gallery_5cript_Helper
             }else{
                 $width = null;
             }
-            // array_push($image_size_objects, ['width' => $width, 'url' => $image_url]);
+
             $source_tag = "<source src='$image_url' media='(min-width:".$width."px)' />";
             if(-1 == $counter ) {
                 $sources .= $source_tag;
@@ -397,7 +374,6 @@ class Gallery_5cript_Helper
     public function get_gallery_css($gallery_id)
     {
         global $wpdb;
-        // $query = $wpdb->get_results(" SELECT `css` FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", ARRAY_A);
         $query = $wpdb->get_results(            
             $wpdb->prepare(
                 " SELECT `css`
@@ -407,7 +383,6 @@ class Gallery_5cript_Helper
             ), 
             ARRAY_A
         );
-        
         $wpdb->flush();
         return $query;
     }
@@ -421,7 +396,7 @@ class Gallery_5cript_Helper
         $order_counter = 1;
         foreach($image_objects as $obj){
             $id = $obj['id'];
-            // $query = $wpdb->get_results(" UPDATE `$this->table_gallery_media` SET `order`='$order_counter' WHERE `id`='$id' ;  ", OBJECT);
+
             $query = $wpdb->get_results(            
                 $wpdb->prepare(
                     " UPDATE %i 
@@ -431,7 +406,6 @@ class Gallery_5cript_Helper
                 ), 
                 OBJECT
             );
-            
             $order_counter += 1;
         }
         $wpdb->flush();
@@ -443,7 +417,6 @@ class Gallery_5cript_Helper
     {
         global $wpdb;
         //from table gallery
-        // $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery` WHERE `id`='$gallery_id' ;  ", OBJECT);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " DELETE FROM %i
@@ -453,7 +426,6 @@ class Gallery_5cript_Helper
             OBJECT
         );
         //from table gallery media
-        // $query = $wpdb->get_results(" DELETE FROM `$this->table_gallery_media` WHERE `gallery_id`='$gallery_id' ;  ", OBJECT);
         $query = $wpdb->get_results(
             $wpdb->prepare(
                 " DELETE FROM %i

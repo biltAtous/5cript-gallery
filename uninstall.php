@@ -38,8 +38,16 @@ class Gallery_5cript_Uninstaller
         $gallery_table_media = $wpdb->prefix . "gallery_5cript_media";
 
         // Drop the tables
-        $wpdb->query("DROP TABLE IF EXISTS $gallery_table");
-        $wpdb->query("DROP TABLE IF EXISTS $gallery_table_media");
+        $wpdb->query(            
+            $wpdb->prepare(
+                "DROP TABLE IF EXISTS %i", $gallery_table
+            )
+        );
+        $wpdb->query(            
+            $wpdb->prepare(
+                "DROP TABLE IF EXISTS %i", $gallery_table_media
+            )
+        );
     }
 }
 
