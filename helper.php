@@ -194,24 +194,39 @@ class Gallery_5cript_Helper
     /**
      * Get all attachments.
      */
-    public function get_all_attachments()
-    {
-        global $wpdb;
-        $wp_posts = $this->db_prefix . "posts";
-        $query = $wpdb->get_results(
-            $wpdb->prepare(
-                " SELECT `ID`
-                FROM %i
-                WHERE `post_type` 
-                LIKE 'attachment'
-                AND `post_status` 
-                LIKE 'inherit' ;",
-                $wp_posts
-            ), 
-            ARRAY_A
+    // public function get_all_attachments()
+    // {
+    //     global $wpdb;
+    //     $wp_posts = $this->db_prefix . "posts";
+    //     $query = $wpdb->get_results(
+    //         $wpdb->prepare(
+    //             " SELECT `ID`
+    //             FROM %i
+    //             WHERE `post_type` 
+    //             LIKE 'attachment'
+    //             AND `post_status` 
+    //             LIKE 'inherit' ;",
+    //             $wp_posts
+    //         ), 
+    //         ARRAY_A
+    //     );
+    //     $wpdb->flush();
+    //     return array_reverse($query);  //newest first
+    // }
+    public function get_all_attachments() {
+        // Using WordPress query
+        $args = array(
+            'post_type'      => 'attachment',
+            'post_mime_type' => 'image',
+            'post_status'    => 'inherit',
+            'posts_per_page' => -1, // Get all images
+            'fields'         => 'ids',
+			'no_found_rows'  => true,
         );
-        $wpdb->flush();
-        return array_reverse($query);  //newest first
+
+        $attachments = new WP_Query( $args );
+        
+        return array_reverse($attachments->posts);  //newest first
     }
     /**
      * Find max order in gallery.
@@ -488,10 +503,10 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
      */
     public static function image_card_modal($image_id)
     {
-        $image_url = wp_get_attachment_image_url($image_id['ID'], 'thumbnail');
+        $image_url = wp_get_attachment_image_url($image_id, 'thumbnail');
         ?>
         <label class="g5 g5-cursor-pointer g5-shadow-lg g5-relative g5-gallery-image g5-border-2" >
-            <input class="g5 g5-absolute g5-top-2 g5-right-2" type="checkbox" name="id" value="<?php echo esc_html( $image_id["ID"] ); ?>" />
+            <input class="g5 g5-absolute g5-top-2 g5-right-2" type="checkbox" name="id" value="<?php echo esc_html( $image_id ); ?>" />
             <img loading="lazy" class="g5-object-cover g5-object-center g5-max-h-[120px]" src="<?php echo esc_url( $image_url ); ?>" alt="image">
         </label>
         <?php
