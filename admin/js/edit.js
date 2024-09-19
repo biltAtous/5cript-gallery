@@ -93,8 +93,8 @@ const captionBtns = document.querySelectorAll('.g5-caption');
 const videoBtns = document.querySelectorAll('.g5-video');
 
 const gallerySelect = document.getElementById('g5-type');
-const galleryWrapper = document.querySelector('.g5-gallery-wrapper');
-const selectedType = document.querySelector('.g5-gallery-wrapper') !== null ? document.querySelector('.g5-gallery-wrapper').getAttribute('data-selected-type') : null ;
+const galleryWrapper = document.querySelector('.g5-gallery-wrapper-admin');
+const selectedType = document.querySelector('.g5-gallery-wrapper-admin') !== null ? document.querySelector('.g5-gallery-wrapper-admin').getAttribute('data-selected-type') : null ;
 
 const cssArea = document.getElementById('g5-css');
 let cssValue = '';

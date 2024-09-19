@@ -21,7 +21,7 @@ if(isset( $_GET['id'] ) && $helper->gallery_id_exists( esc_html( sanitize_text_f
     $image_objects = $helper->get_gallery_images_objects($gallery_id);
 
     ?>
-        <section class="g5-p-8 g5-gallery-wrapper" 
+        <section class="g5-p-8 g5-gallery-wrapper-admin" 
         data-gallery-id="<?php echo esc_html( $gallery_id );  ?>"
         data-selected-type="<?php echo esc_html( $helper->get_gallery_type( $gallery_id ) );  ?>"     >
 
