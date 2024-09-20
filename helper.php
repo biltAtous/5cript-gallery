@@ -562,20 +562,22 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
         $created_at = $gallery_object['created_at'];
         $created_at = substr($created_at, 0, 10);
         ?>
-        <div class="g5-bg-emerald-300 g5-card-backend g5-grid g5-shadow-lg g5-p-4 g5-rounded-lg g5-gap-8 hover:g5-shadow-none">
-            <div class="g5-grid g5-justify-conter g5-items-center g5-w-full">
-                <div class="g5-grid g5-p-4 g5-rounded-lg g5-bg-gray-100">
-                    <h1><?php echo esc_html( $title ) ?></h1>
-                </div> 
-            </div>
-            <div class="g5-p-4 g5-bg-gray-100 g5-rounded-lg">
-                <h3>ID: <?php echo esc_html( $gallery_id ) ?></h3>
+        <div class="g5-bg-blue-200 g5-card-backend g5-break-all g5-shadow-lg g5-p-4 g5-rounded-lg g5-grid g5-gap-4 hover:g5-shadow-none">
+
+            <div class="g5-p-2 g5-px-4 g5-rounded-lg g5-bg-gray-100">
+                <h2><?php echo esc_html( $title ) ?></h2>
+            </div> 
+
+            <div class="g5-px-4 g5-bg-gray-100 g5-rounded-lg">
+                <h4>ID: <?php echo esc_html( $gallery_id ) ?></h4>
                 <p class="g5-text-sm"><?php echo '<i>Num of imgs</i>: <b style="font-size:14px;">' . esc_html( $number_of_images ). '</b>' ; ?></p>
                 <p class="g5-text-sm"><?php echo '<i>Type</i>: ' . esc_html( $type ) ?></p>
                 <p class="g5-text-sm"><?php echo '<i>Created at</i>: ' . esc_html( $created_at ) ?></p>
                 <p class="g5-text-sm g5-text-center"><?php echo '[gallery_shortcode id="'.esc_html( $gallery_id ). '"]'; ?></p>
             </div>
-            <a href="?page=edit-gallery-5cript&id=<?php echo esc_html( $gallery_id ); ?>" class="button g5-max-w-[60px] g5-text-center">Edit</a>
+            <div class="g5-flex g5-justify-end g5-items-center">
+                <a href="?page=edit-gallery-5cript&id=<?php echo esc_html( $gallery_id ); ?>" class="button g5-max-w-[60px] g5-text-center">Edit</a>
+            </div>
         </div>
         <?php
    

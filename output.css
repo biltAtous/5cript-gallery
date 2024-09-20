@@ -250,8 +250,8 @@
   gap: 1rem;
 }
 
-.g5-gap-8{
-  gap: 2rem;
+.g5-break-all{
+  word-break: break-all;
 }
 
 .g5-rounded-full{
@@ -271,6 +271,11 @@
   background-color: rgb(0 0 0 / var(--tw-bg-opacity));
 }
 
+.g5-bg-blue-200{
+  --tw-bg-opacity: 1;
+  background-color: rgb(191 219 254 / var(--tw-bg-opacity));
+}
+
 .g5-bg-gray-100{
   --tw-bg-opacity: 1;
   background-color: rgb(243 244 246 / var(--tw-bg-opacity));
@@ -281,34 +286,9 @@
   background-color: rgb(17 24 39 / var(--tw-bg-opacity));
 }
 
-.g5-bg-sky-200{
-  --tw-bg-opacity: 1;
-  background-color: rgb(186 230 253 / var(--tw-bg-opacity));
-}
-
 .g5-bg-white{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
-}
-
-.g5-bg-sky-100{
-  --tw-bg-opacity: 1;
-  background-color: rgb(224 242 254 / var(--tw-bg-opacity));
-}
-
-.g5-bg-green-100{
-  --tw-bg-opacity: 1;
-  background-color: rgb(220 252 231 / var(--tw-bg-opacity));
-}
-
-.g5-bg-emerald-400{
-  --tw-bg-opacity: 1;
-  background-color: rgb(52 211 153 / var(--tw-bg-opacity));
-}
-
-.g5-bg-emerald-300{
-  --tw-bg-opacity: 1;
-  background-color: rgb(110 231 183 / var(--tw-bg-opacity));
 }
 
 .g5-object-cover{
@@ -557,7 +537,7 @@
 }
 
 #g5-close-dialog{
-  border: 2px solid black;
+  border: 2px solid #000000;
 }
 
 .g5-button{
@@ -578,22 +558,12 @@
 }
 
 .g5-card-backend{
-  text-decoration: none;
-  border: 1px solid darkgray;
-  /* color: black;
-    max-width: 280px;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8px;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); */
-  word-break: break-all;
+  border: 2px solid transparent;
 }
 
 .g5-card-backend:hover{
-  transform:scale(1.08);
+  transform:scale(1.02);
+  border: 1px solid rgb(95, 94, 94);
 }
 
 .g5-card-backend div {

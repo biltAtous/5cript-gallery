@@ -97,7 +97,7 @@ else
         <h2 class="g5-text-2xl">Edit Galleries</h2>
         <?php
         if(!empty($ids)) {
-            echo '<div class="g5-grid g5-grid-cols-1 sm:g5-grid-cols-2 md:g5-grid-cols-3 lg:g5-grid-cols-4 xl:g5-grid-cols-5 g5-gap-4">';
+            echo '<div class="g5-grid g5-grid-cols-1 sm:g5-grid-cols-2 md:g5-grid-cols-3 lg:g5-grid-cols-4 xl:g5-grid-cols-5 g5-w-full g5-gap-4">';
             foreach($ids as $id){
 
                 $helper_render->create_gallery_card_backend($id['id']);

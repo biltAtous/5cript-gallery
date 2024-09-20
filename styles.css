@@ -144,7 +144,7 @@
 }
 
 #g5-close-dialog{
-    border: 2px solid black;
+    border: 2px solid #000000;
 }
 
 .g5-button{
@@ -164,23 +164,15 @@
 .g5-button:hover{
     color: black !important;
 }
+
 .g5-card-backend{
-    text-decoration: none;
-    border: 1px solid darkgray;
-    /* color: black;
-    max-width: 280px;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8px;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); */
-    word-break: break-all;
+    border: 2px solid transparent;
 }
 
+
 .g5-card-backend:hover{
-    transform:scale(1.08);
+    transform:scale(1.02);
+    border: 1px solid rgb(95, 94, 94);
 }
 
 .g5-card-backend div {
