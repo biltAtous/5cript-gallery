@@ -321,7 +321,7 @@ class Gallery_5cript_Plugin
         $query = [];
         if (isset($_POST['update'])) {
             $data_update = [];
-            foreach(wp_unslash( $_POST['update'] ) as $item){
+            foreach(wp_unslash( $_POST['update'] ) as $item){  //can't sanitize just yet. 
                 $temp = [];
                 $temp['id'] = sanitize_text_field( wp_unslash( $item['id'] ) );
                 $temp['media_id'] = sanitize_text_field( wp_unslash( $item['media_id'] ) );
@@ -343,7 +343,7 @@ class Gallery_5cript_Plugin
 
         if (isset($_POST['delete'])) {
             $data_delete = [];
-            foreach( wp_unslash( $_POST['delete'] ) as $deleted_item){
+            foreach( wp_unslash( $_POST['delete'] ) as $deleted_item){  //same here sanitizing inside the array
                 array_push( $data_delete, sanitize_text_field( wp_unslash( $deleted_item ) ) );
             }
             $query = $this->helper->remove_images_from_gallery($data_delete);
