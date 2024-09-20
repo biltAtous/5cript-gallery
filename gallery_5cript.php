@@ -113,7 +113,7 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_scripts()
     {
-        wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], $this->plugin_data["Version"]);
+        wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], $this->plugin_data["Version"], true);
     }
     /**
      * Enqueue scripts for admin area.
@@ -227,7 +227,14 @@ class Gallery_5cript_Plugin
             }
         }
 
-        wp_redirect($_SERVER['HTTP_REFERER']);
+        if( isset( $_SERVER['HTTP_REFERER'] ) && !empty( $_SERVER['HTTP_REFERER'] ) )
+        {
+            wp_redirect(wp_unslash( $_SERVER['HTTP_REFERER'] ) );
+        }
+        else
+        {
+            wp_redirect( admin_url() );
+        }
         exit();
     }
     /**
@@ -314,7 +321,7 @@ class Gallery_5cript_Plugin
         $query = [];
         if (isset($_POST['update'])) {
             $data_update = [];
-            foreach($_POST['update'] as $item){
+            foreach(wp_unslash( $_POST['update'] ) as $item){
                 $temp = [];
                 $temp['id'] = sanitize_text_field( wp_unslash( $item['id'] ) );
                 $temp['media_id'] = sanitize_text_field( wp_unslash( $item['media_id'] ) );
@@ -336,7 +343,7 @@ class Gallery_5cript_Plugin
 
         if (isset($_POST['delete'])) {
             $data_delete = [];
-            foreach($_POST['delete'] as $deleted_item){
+            foreach( wp_unslash( $_POST['delete'] ) as $deleted_item){
                 array_push( $data_delete, sanitize_text_field( wp_unslash( $deleted_item ) ) );
             }
             $query = $this->helper->remove_images_from_gallery($data_delete);

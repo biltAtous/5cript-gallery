@@ -488,12 +488,15 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
                     ?>
                 </div>
 
-                <form id="g5-form-media" method="POST" action="<?php echo esc_url( admin_url('admin-post.php') ); ?>">
-                    <input type="hidden" name="action" value="gallery_5cript_insert_media" />
-                    <input type="hidden" name="gallery_id" value="<?php echo esc_html( sanitize_text_field( $_GET['id'] ) ); ?>" />
-                    <?php wp_nonce_field('insert-media');  ?>
-                    <input type="submit" value="ADD" id="g5-add-media" class="button g5-fixed g5-bottom-12 g5-right-8 g5-cursor-pointer">
-                </form>
+                <?php if( isset($_GET['id'] ) && !empty( $_GET['id'] )  ): ?>
+                    <form id="g5-form-media" method="POST" action="<?php echo esc_url( admin_url('admin-post.php') ); ?>">
+                        <input type="hidden" name="action" value="gallery_5cript_insert_media" />
+                        <input type="hidden" name="gallery_id" value="<?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['id'] ) ) ); ?>" />
+                        <?php wp_nonce_field('insert-media');  ?>
+                        <input type="submit" value="ADD" id="g5-add-media" class="button g5-fixed g5-bottom-12 g5-right-8 g5-cursor-pointer">
+                    </form>
+                <?php endif; ?>
+  
             </dialog>
         </section>
         <?php
