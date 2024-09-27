@@ -203,7 +203,8 @@ class Gallery_5cript_Plugin
     public function insert_media_action()
     {
         global $wpdb;
-        $ids = isset($_POST['ids']) ? wp_unslash( $_POST['ids'] ) : []; //sanitized after
+        // $ids = isset($_POST['ids']) ? $_POST['ids'] : []; //sanitized after
+        $ids = isset($_POST['ids']) ? array_map( function($item){ return sanitize_text_field( wp_unslash( $item ) ); } , $_POST['ids']) : [] ;
         $gallery_id = isset($_POST['gallery_id']) ? sanitize_text_field( wp_unslash( $_POST['gallery_id'] ) ) : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
         $order = $this->helper->find_max_order_in_gallery($gallery_id);
@@ -321,7 +322,7 @@ class Gallery_5cript_Plugin
         $query = [];
         if (isset($_POST['update'])) {
             $data_update = [];
-            foreach(wp_unslash( $_POST['update'] ) as $item){  //can't sanitize just yet. 
+            foreach( $_POST['update'] as $item){  //can't sanitize just yet. 
                 $temp = [];
                 $temp['id'] = sanitize_text_field( wp_unslash( $item['id'] ) );
                 $temp['media_id'] = sanitize_text_field( wp_unslash( $item['media_id'] ) );
@@ -342,11 +343,8 @@ class Gallery_5cript_Plugin
         }        
 
         if (isset($_POST['delete'])) {
-            $data_delete = [];
-            foreach( wp_unslash( $_POST['delete'] ) as $deleted_item){  //same here sanitizing inside the array
-                array_push( $data_delete, sanitize_text_field( wp_unslash( $deleted_item ) ) );
-            }
-            $query = $this->helper->remove_images_from_gallery($data_delete);
+            $deletes = array_map( function($item){ return sanitize_text_field( wp_unslash( $item ) ); } , $_POST['delete']) ;
+            $query = $this->helper->remove_images_from_gallery($deletes);
         }
 
         if(isset($_POST['type']) && $gallery_id) {
