@@ -203,10 +203,8 @@ class Gallery_5cript_Plugin
     public function insert_media_action()
     {
         global $wpdb;
-        // $ids = isset($_POST['ids']) ? $_POST['ids'] : []; //sanitized after
 
-        $ids = filter_input(INPUT_POST, 'ids', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY);
-        // $ids = isset($_POST['ids']) ? array_map( function($item){ return sanitize_text_field( wp_unslash( $item ) ); } , $_POST['ids']) : [] ;
+        $ids = isset($_POST['ids']) ? filter_input(INPUT_POST, 'ids', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY) : [] ;
         $gallery_id = isset($_POST['gallery_id']) ? sanitize_text_field( wp_unslash( $_POST['gallery_id'] ) ) : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
         $order = $this->helper->find_max_order_in_gallery($gallery_id);
@@ -299,7 +297,6 @@ class Gallery_5cript_Plugin
         if(!is_null($css) ) {
             if(strlen($css) > 0 ) {
                 //add CSS only if it exists
-                // $custom_css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
                 wp_register_style( 'gallery_5cript_output_css_inline', false );
                 wp_enqueue_style( 'gallery_5cript_output_css_inline' );
                 wp_add_inline_style( 'gallery_5cript_output_css_inline', $css );
