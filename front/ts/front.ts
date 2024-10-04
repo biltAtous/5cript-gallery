@@ -198,15 +198,15 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
 
     const youtubeEmbed = (url:string):any => {
-        url = 'https://www.youtube.com/embed/' + url;
+        url = 'https://www.youtube-nocookie.com/embed/' + url;
         const iframe = document.createElement('iframe');
         // iframe.width = '100%';
         // iframe.style.minWidth = " 60vw";
         // iframe.style.aspectRatio = " 16 / 9;";
         iframe.src = url;
         iframe.title = "YouTube video player" ;
-        iframe.allow = "accelerometer";
-        iframe.setAttribute('autoplay', 'true');
+        // iframe.allow = "accelerometer";
+        // iframe.setAttribute('autoplay', 'true');
         iframe.setAttribute('gyroscope', 'true');
         iframe.setAttribute('picture-in-picture', 'true');
         iframe.referrerPolicy = "strict-origin-when-cross-origin";

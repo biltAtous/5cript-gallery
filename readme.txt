@@ -55,6 +55,8 @@ This plugin rely on youtube embed functionality to serve videos. That is only if
 A link to that service: https://www.youtube.com/
 Policy about embed videos: https://support.google.com/youtube/search?q=policy+embed+video&oq=policy+embde+video&spell=1#zippy=%2Care-you-allowed-to-embed-youtube-videos
 Generic terms and conditions of Youtube: https://www.youtube.com/static?template=terms
+Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode", it is necessary that websites that making use of this plugin to require users to accept cookies that allow for third-party use.
+
 
 == Changelog ==
 

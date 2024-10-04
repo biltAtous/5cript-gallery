@@ -140,12 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     const youtubeEmbed = (url) => {
-        url = 'https://www.youtube.com/embed/' + url;
+        url = 'https://www.youtube-nocookie.com/embed/' + url;
         const iframe = document.createElement('iframe');
         iframe.src = url;
         iframe.title = "YouTube video player";
-        iframe.allow = "accelerometer";
-        iframe.setAttribute('autoplay', 'true');
         iframe.setAttribute('gyroscope', 'true');
         iframe.setAttribute('picture-in-picture', 'true');
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
