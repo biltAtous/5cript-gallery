@@ -204,7 +204,7 @@ class Gallery_5cript_Plugin
     {
         global $wpdb;
 
-        $ids = isset($_POST['ids']) ? filter_input(INPUT_POST, 'ids', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY) : [] ;
+        $ids = isset($_POST['ids']) ? filter_input(INPUT_POST, 'ids', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_REQUIRE_ARRAY) : [] ;
         $gallery_id = isset($_POST['gallery_id']) ? sanitize_text_field( wp_unslash( $_POST['gallery_id'] ) ) : '';
         $gallery_table = $wpdb->prefix . "gallery_5cript_media";
         $order = $this->helper->find_max_order_in_gallery($gallery_id);
@@ -321,7 +321,7 @@ class Gallery_5cript_Plugin
         $query = [];
         if (isset($_POST['update'])) {
 
-            $updates = filter_input(INPUT_POST, 'update', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY);
+            $updates = filter_input(INPUT_POST, 'update', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_REQUIRE_ARRAY);
 
             $data_update = [];
             foreach( $updates as $item){  //can't sanitize just yet. 
@@ -345,7 +345,7 @@ class Gallery_5cript_Plugin
         }        
 
         if (isset($_POST['delete'])) {
-            $deletes = filter_input(INPUT_POST, 'delete', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY);
+            $deletes = filter_input(INPUT_POST, 'delete', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_REQUIRE_ARRAY);
             $query = $this->helper->remove_images_from_gallery($deletes);
         }
 
