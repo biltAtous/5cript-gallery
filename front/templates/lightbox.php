@@ -22,7 +22,7 @@ function gallery_5cript_lightbox_card($image_id, $order, $caption, $video_id, $s
     }
     ?>
 
-    <picture tabindex="0" aria-label="<?php echo esc_html( $image_alt );  ?>" class="g5-cursor-pointer g5-shadow-lg g5-aspect-custom-square" 
+    <picture tabindex="0" aria-label="<?php echo esc_html( $image_alt );  ?>" class="g5-cursor-pointer g5-flex g5-shadow-lg g5-aspect-custom-square" 
         data-gallery-order="<?php echo esc_html( $order ); ?>" 
         data-dialog-image="<?php echo esc_html( $main_source ); ?>" 
         data-caption="<?php echo esc_html( $caption ); ?>" 
