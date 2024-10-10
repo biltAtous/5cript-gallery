@@ -1,7 +1,7 @@
 === Gallery 5cript ===
  
 Contributors: biltatous 
-Tags: image gallery, video gallery, image, video, modal, dialog, popup
+Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.0
 Tested up to: 6.6
 Stable tag: 1.0.1
