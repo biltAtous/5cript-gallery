@@ -60,12 +60,12 @@ document.addEventListener('DOMContentLoaded', ()=>{
                         order: Number(pic.getAttribute('data-gallery-order')),
                         id: Number(pic.getAttribute('data-id')), 
                         source: pic.getAttribute('data-dialog-image'),
-                        alt: pic.getAttribute('data-alt'),
+                        alt: pic.getAttribute('data-alt') === null ? 'image' : pic.getAttribute('data-alt'),
                         caption: pic.getAttribute('data-caption'),
                         video: pic.getAttribute('data-video'),
                         galleryId: Number(pic.getAttribute('data-gallery-id'))
                     };
-            
+                    console.log(pic.getAttribute('data-alt'));
                     pictureArray.push( imageItem );
                     tempPics.push( imageItem );
                     //add eventlistener on click
@@ -172,6 +172,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
     const createImage = ():HTMLImageElement => {
         const image = document.createElement('img');
+        image.classList.add('g5-w-full');
         image.classList.add('g5-max-h-[90vh]');
         image.classList.add('g5-max-w-[80vw]');
         image.autofocus = true;
