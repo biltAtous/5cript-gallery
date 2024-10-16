@@ -171,9 +171,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
     const createImage = ():HTMLImageElement => {
         const image = document.createElement('img');
-        image.classList.add('g5-w-full');
         image.classList.add('g5-max-h-[90vh]');
         image.classList.add('g5-max-w-[80vw]');
+        image.classList.add('g5-w-auto');
+        image.classList.add('g5-object-contain');
         image.autofocus = true;
         return image;
     };

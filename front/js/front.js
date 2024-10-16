@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         video: pic.getAttribute('data-video'),
                         galleryId: Number(pic.getAttribute('data-gallery-id'))
                     };
-                    console.log(pic.getAttribute('data-alt'));
                     pictureArray.push(imageItem);
                     tempPics.push(imageItem);
                     pic.addEventListener('click', (e) => {
@@ -119,9 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const createImage = () => {
         const image = document.createElement('img');
-        image.classList.add('g5-w-full');
         image.classList.add('g5-max-h-[90vh]');
         image.classList.add('g5-max-w-[80vw]');
+        image.classList.add('g5-w-auto');
+        image.classList.add('g5-object-contain');
         image.autofocus = true;
         return image;
     };
