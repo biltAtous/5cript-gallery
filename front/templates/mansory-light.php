@@ -27,6 +27,8 @@ function gallery_5cript_mansory_light_card($image_id, $order, $caption, $video_i
         data-caption="<?php echo esc_html( $caption ); ?>" 
         data-video="<?php echo esc_html( $video_id ); ?>"
         data-gallery-id="<?php echo esc_html( $gallery_id ); ?>"
+        data-alt="<?php echo esc_html( $image_alt ); ?>"
+
         >
         <?php echo wp_kses( $sources,  [ 'source' => ['src' => [], 'media' => [] ] ]); ?>
         <img aria-hidden="true" class="g5-w-full g5-rounded-lg" src="<?php echo esc_url( $main_source ); ?>" alt="<?php echo esc_html( $image_alt );  ?>">

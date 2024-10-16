@@ -4,7 +4,7 @@ Contributors: biltatous
 Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -60,7 +60,7 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 == Changelog ==
 
-= 1.0.2 = 
+= 1.0.3 = 
 * UI bug, horizontal scrollbar in dialog that should not be there. Displays image if there is not an image alt.
 
 = 1.0.1 =
