@@ -65,7 +65,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
                         video: pic.getAttribute('data-video'),
                         galleryId: Number(pic.getAttribute('data-gallery-id'))
                     };
-                    console.log(pic.getAttribute('data-alt'));
                     pictureArray.push( imageItem );
                     tempPics.push( imageItem );
                     //add eventlistener on click
