@@ -4,8 +4,8 @@
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://gallery.5cript.com/
  * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
- * Version:           1.0.5
- * Requires at least: 6.5.2
+ * Version:           1.1.0
+ * Requires at least: 6.6.0
  * Requires PHP:      8.0
  * Author:            Billy Basdras
  * Author URI:        https://www.linkedin.com/in/billybasdras/
@@ -28,7 +28,6 @@ class Gallery_5cript_Plugin
         $this->define_constants();
         $this->includes();
         $this->init_hooks();
-        $this->plugin_data = get_plugin_data(__FILE__);
         include_once GALLERY_5CRIPT_PATH . 'helper.php';
         $this->helper = new Gallery_5cript_Helper();
 
@@ -66,8 +65,19 @@ class Gallery_5cript_Plugin
         add_action('admin_post_gallery_5cript_insert_media', [$this, 'insert_media_action']);
         add_action('admin_post_gallery_5cript_delete_gallery', [$this, 'delete_gallery_action']);
         add_action('init', [$this, 'init_shortcodes']);
+        add_action('init', [$this, 'initialize_plugin_data']);
         add_action('wp_ajax_save_images', [$this, 'save_images']);
-        add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);        
+        add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);    
+
+    }
+    /***
+     *  Moved as of wp 6.7.0 
+     */
+    public function initialize_plugin_data()
+    {
+        $this->plugin_data = get_plugin_data(__FILE__);
+        include_once GALLERY_5CRIPT_PATH . 'helper.php';
+        $this->helper = new Gallery_5cript_Helper();
     }
     /**
      * Setup database tables.
