@@ -72,6 +72,8 @@ But why use dialog, you ask?
     - You can add your own custom CSS.
     - It has its own database tables, so it doesn't add extra load to the already heavily used post and meta tables. This also ensures that you can delete it without leaving any residue.
     - New: API
+
+
     
 == Installation ==
  

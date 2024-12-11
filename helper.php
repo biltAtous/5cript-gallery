@@ -59,6 +59,28 @@ class Gallery_5cript_Helper
         $wpdb->flush();
         return $query;
     }
+        /**
+     * Retrieve an alternative field for an image based on its ID.
+     *
+     * @param int $image_id The ID of the image.
+     * @return string|null The alternative field value, or null if not found.
+     */
+    public static function get_image_alternative_field($image_id) {
+        global $wpdb;
+        $table_postmeta = $wpdb->prefix . 'postmeta';
+
+        // Query to fetch the alternative field for the given image ID.
+        $query = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT meta_value 
+                 FROM $table_postmeta
+                 WHERE post_id = %d AND meta_key = '_wp_attachment_image_alt'",
+                $image_id
+            )
+        );
+
+        return $query ? $query : null;
+    }
     /**
      * Get gallery images objects.
      */
@@ -80,13 +102,16 @@ class Gallery_5cript_Helper
         $objects = [];
         foreach ($query as $item) {
             $url = wp_get_attachment_image_url($item["media_id"], 'thumbnail');
+            $alt_field = self::get_image_alternative_field($item["media_id"]);
             array_push(
                 $objects, [
                     'id' => $item["id"], 
-                    'order' => $item["order"], 'url' => $url, 
+                    'order' => $item["order"], 
+                    'url' => $url, 
                     'media_id' => $item['media_id'],
                     'caption' => $item['caption'],
-                    'video_id' => $item['video_id']
+                    'video_id' => $item['video_id'],
+                    'alt' => $alt_field
                     ]
             );
         }
