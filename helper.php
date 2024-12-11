@@ -588,3 +588,114 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
     }
 
 }
+
+
+class Gallery_5cript_API {
+
+    public function __construct() {
+        add_action('rest_api_init', [$this, 'register_routes']);
+        add_action('init', [$this, 'ensure_permalinks']);
+    }
+
+    /**
+     * Register custom REST API routes.
+     */
+    public function register_routes() {
+        register_rest_route('5cript-gallery/v1', '/galleries', [
+            'methods' => 'GET',
+            'callback' => [$this, 'get_all_galleries'],
+            'permission_callback' => '__return_true',
+        ]);
+
+        register_rest_route('5cript-gallery/v1', '/gallery/(?P<id>\d+)', [
+            'methods' => 'GET',
+            'callback' => [$this, 'get_gallery_by_id'],
+            'permission_callback' => '__return_true',
+            'args' => [
+                'id' => [
+                    'validate_callback' => function($param, $request, $key) {
+                        return is_numeric($param);
+                    }
+                ]
+            ]
+        ]);
+
+        register_rest_route('5cript-gallery/v1', '/gallery/(?P<id>\d+)/images', [
+            'methods' => 'GET',
+            'callback' => [$this, 'get_gallery_images'],
+            'permission_callback' => '__return_true',
+            'args' => [
+                'id' => [
+                    'validate_callback' => function($param, $request, $key) {
+                        return is_numeric($param);
+                    }
+                ]
+            ]
+        ]);
+    }
+
+    /**
+     * Ensure permalinks are enabled for the REST API to work.
+     */
+    public function ensure_permalinks() {
+        global $wp_rewrite;
+        $current_structure = $wp_rewrite->permalink_structure;
+
+        if (!$wp_rewrite->using_permalinks()) {
+            $wp_rewrite->set_permalink_structure($current_structure ? $current_structure : '/%postname%/');
+            flush_rewrite_rules();
+        }
+    }
+
+    /**
+     * Get all galleries.
+     */
+    public function get_all_galleries(WP_REST_Request $request) {
+        $helper = new Gallery_5cript_Helper();
+        $galleries = $helper->get_gallery_ids();
+        
+        if (empty($galleries)) {
+            return new WP_REST_Response(['message' => 'No galleries found'], 404);
+        }
+
+        return new WP_REST_Response($galleries, 200);
+    }
+
+    /**
+     * Get gallery details by ID.
+     */
+    public function get_gallery_by_id(WP_REST_Request $request) {
+        $id = $request->get_param('id');
+        $helper = new Gallery_5cript_Helper();
+
+        if (!$helper->gallery_id_exists($id)) {
+            return new WP_REST_Response(['message' => 'Gallery not found'], 404);
+        }
+
+        $gallery = $helper->get_gallery_object($id);
+        $gallery[0]['css'] = $helper->get_gallery_css($id);
+
+        return new WP_REST_Response($gallery[0], 200);
+    }
+
+    /**
+     * Get all images in a gallery by ID.
+     */
+    public function get_gallery_images(WP_REST_Request $request) {
+        $id = $request->get_param('id');
+        $helper = new Gallery_5cript_Helper();
+
+        if (!$helper->gallery_id_exists($id)) {
+            return new WP_REST_Response(['message' => 'Gallery not found'], 404);
+        }
+
+        $images = $helper->get_gallery_images_objects($id);
+
+        if (empty($images)) {
+            return new WP_REST_Response(['message' => 'No images found in this gallery'], 404);
+        }
+
+        return new WP_REST_Response($images, 200);
+    }
+}
+

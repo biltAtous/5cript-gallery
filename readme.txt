@@ -1,15 +1,3 @@
-=== Gallery 5cript ===
- 
-Contributors: biltatous 
-Tags: image, gallery, modal, dialog, popup
-Requires at least: 6.0
-Tested up to: 6.7.1
-Stable tag: 1.1.0
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
- 
-A WordPress plugin that uses the modern and accessible dialog HTML element to display images and videos.
- 
 == Description ==
 
 Welcome to Gallery 5cript—the WordPress gallery plugin built from scratch in 2024, designed for the websites of today! 🚀
@@ -24,9 +12,36 @@ Welcome to Gallery 5cript—the WordPress gallery plugin built from scratch in 2
 
 🧹 5. Clean Database: Uses custom database tables, keeping your posts and meta tables clutter-free.
 
+🔗 6. API: Manage galleries programmatically with RESTful endpoints.
+
 Gallery 5cript—Built for the modern web! ✨ Download for free!
 
 LIVE DEMO: [Link Text](https://gallery.5cript.com/)
+
+== API Endpoints ==
+
+Gallery 5cript exposes the following API endpoints to manage galleries programmatically:
+
+1. **List all galleries**
+   - **Endpoint**: `/5cript-gallery/v1/galleries`
+   - **Method**: GET
+   - **Description**: Retrieves all gallery IDs.
+
+2. **Get a specific gallery**
+   - **Endpoint**: `/5cript-gallery/v1/gallery/{id}`
+   - **Method**: GET
+   - **Description**: Retrieves details of a gallery by its ID.
+   - **Parameters**:
+     - `id` (integer): The ID of the gallery.
+
+3. **Get all images in a gallery**
+   - **Endpoint**: `/5cript-gallery/v1/gallery/{id}/images`
+   - **Method**: GET
+   - **Description**: Retrieves all images for a specific gallery by ID.
+   - **Parameters**:
+     - `id` (integer): The ID of the gallery.
+
+To enable or disable the API, visit the plugin settings in the WordPress admin area. By default, the API is enabled.
 
 == Why Dialog ==
 
@@ -48,7 +63,7 @@ But why use dialog, you ask?
     - Captions are supported as well.
     - You can add your own custom CSS.
     - It has its own database tables, so it doesn't add extra load to the already heavily used post and meta tables. This also ensures that you can delete it without leaving any residue.
- 
+    - New: API
 == Installation ==
  
 1. Upload the plugin folder to your /wp-content/plugins/ folder.
@@ -77,6 +92,9 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 
 == Changelog ==
+
+= 1.2.0 = 
+* Added API endpoints to facilitate gallery management for decoupled applications. Available through plugin settings.
 
 = 1.1.0 = 
 * Updated hooks to avoid errors in wp version 6.7.1 .

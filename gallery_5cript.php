@@ -4,7 +4,7 @@
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://gallery.5cript.com/
  * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.6.0
  * Requires PHP:      8.0
  * Author:            Billy Basdras
@@ -417,7 +417,12 @@ class Gallery_5cript_Settings
         add_action('admin_menu', [$this, 'add_settings_page']);
         add_action('admin_init', [$this, 'register_settings']);
 
+        // Initialize API based on the setting
+        if (get_option('gallery_5cript_api_enabled', 1)) {
+            new Gallery_5cript_API();
+        }
     }
+
     /**
      * Add settings page to the admin menu.
      */
@@ -431,6 +436,7 @@ class Gallery_5cript_Settings
             [$this, 'create_settings_page']
         );
     }
+
     /**
      * Create the settings page content.
      */
@@ -449,12 +455,14 @@ class Gallery_5cript_Settings
         </div>
         <?php
     }
+
     /**
      * Register settings, section, and fields.
      */
     public function register_settings()
     {
         register_setting('gallery_5cript_settings_group', 'gallery_5cript_delete_data_on_uninstall');
+        register_setting('gallery_5cript_settings_group', 'gallery_5cript_api_enabled');
 
         add_settings_section(
             'gallery_5cript_settings_section',
@@ -470,7 +478,16 @@ class Gallery_5cript_Settings
             'gallery_5cript_settings',
             'gallery_5cript_settings_section'
         );
+
+        add_settings_field(
+            'gallery_5cript_api_enabled',
+            'Enable API',
+            [$this, 'api_enabled_callback'],
+            'gallery_5cript_settings',
+            'gallery_5cript_settings_section'
+        );
     }
+
     /**
      * Callback for the delete data on uninstall field.
      */
@@ -480,7 +497,18 @@ class Gallery_5cript_Settings
         echo '<input type="checkbox" id="gallery_5cript_delete_data_on_uninstall" name="gallery_5cript_delete_data_on_uninstall" value="1"' . checked(1, $value, false) . ' />';
         echo '<label for="gallery_5cript_delete_data_on_uninstall"> Check this box if you want to delete all plugin data upon uninstall.</label>';
     }
-}
 
+    /**
+     * Callback for the API enabled field.
+     */
+    public function api_enabled_callback()
+    {
+        $value = get_option('gallery_5cript_api_enabled', 1);
+        echo '<input type="checkbox" id="gallery_5cript_api_enabled" name="gallery_5cript_api_enabled" value="1"' . checked(1, $value, false) . ' />';
+        echo '<label for="gallery_5cript_api_enabled"> Check this box to enable the Gallery 5cript API.</label>';
+    }
+}
 new Gallery_5cript_Plugin();
 new Gallery_5cript_Settings();
+
+
