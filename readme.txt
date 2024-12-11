@@ -4,7 +4,7 @@ Contributors: biltatous
 Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.0
 Tested up to: 6.7.1
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 
 == Changelog ==
+
+= 1.3.0 = 
+* Added plugin settings to disable front end scripts and styles. By default it's disabled.
+
 
 = 1.2.0 = 
 * Added API endpoints to facilitate gallery management for decoupled applications. Available through plugin settings.
