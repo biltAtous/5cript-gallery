@@ -115,6 +115,11 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_styles()
     {
+        // Check if the front-end script is disabled
+        $disable_script = get_option('gallery_5cript_disable_frontend_script', 0);
+        if ($disable_script) {
+            return;
+        }
         wp_register_style('gallery_5cript_output_css', GALLERY_5CRIPT_URL . 'output.css', [], $this->plugin_data["Version"]);
         wp_enqueue_style('gallery_5cript_output_css');
     }
@@ -123,6 +128,11 @@ class Gallery_5cript_Plugin
      */
     public function enqueue_frontend_scripts()
     {
+        // Check if the front-end script is disabled
+        $disable_script = get_option('gallery_5cript_disable_frontend_script', 0);
+        if ($disable_script) {
+            return;
+        }
         wp_enqueue_script('front_gallery_5cript_js', GALLERY_5CRIPT_URL . 'front/js/front.js', [], $this->plugin_data["Version"], true);
     }
     /**
@@ -463,6 +473,7 @@ class Gallery_5cript_Settings
     {
         register_setting('gallery_5cript_settings_group', 'gallery_5cript_delete_data_on_uninstall');
         register_setting('gallery_5cript_settings_group', 'gallery_5cript_api_enabled');
+        register_setting('gallery_5cript_settings_group', 'gallery_5cript_disable_frontend_script');
 
         add_settings_section(
             'gallery_5cript_settings_section',
@@ -483,6 +494,14 @@ class Gallery_5cript_Settings
             'gallery_5cript_api_enabled',
             'Enable API',
             [$this, 'api_enabled_callback'],
+            'gallery_5cript_settings',
+            'gallery_5cript_settings_section'
+        );
+
+        add_settings_field(
+            'gallery_5cript_disable_frontend_script',
+            'Disable Frontend Script',
+            [$this, 'disable_frontend_script_callback'],
             'gallery_5cript_settings',
             'gallery_5cript_settings_section'
         );
@@ -507,7 +526,19 @@ class Gallery_5cript_Settings
         echo '<input type="checkbox" id="gallery_5cript_api_enabled" name="gallery_5cript_api_enabled" value="1"' . checked(1, $value, false) . ' />';
         echo '<label for="gallery_5cript_api_enabled"> Check this box to enable the Gallery 5cript API.</label>';
     }
+
+    /**
+     * Callback for the disable frontend script field.
+     */
+    public function disable_frontend_script_callback()
+    {
+        $value = get_option('gallery_5cript_disable_frontend_script', 0);
+        echo '<input type="checkbox" id="gallery_5cript_disable_frontend_script" name="gallery_5cript_disable_frontend_script" value="1"' . checked(1, $value, false) . ' />';
+        echo '<label for="gallery_5cript_disable_frontend_script"> Check this box to disable the front-end scripts and styles.</label>';
+    }
 }
+
+
 new Gallery_5cript_Plugin();
 new Gallery_5cript_Settings();
 
