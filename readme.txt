@@ -1,20 +1,28 @@
+=== Gallery 5cript ===
+ 
+Contributors: biltatous 
+Tags: image, gallery, modal, dialog, popup
+Requires at least: 6.0
+Tested up to: 6.7.1
+Stable tag: 1.2.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+A WordPress plugin that uses the modern and accessible dialog HTML element to display images and videos.
+
 == Description ==
 
-Welcome to Gallery 5cript—the WordPress gallery plugin built from scratch in 2024, designed for the websites of today! 🚀
-
-✨ 1. Modern Dialog: Built-in dialog element for seamless interactions, accessibility, and SEO optimization.
-
-📸 2. Optimized Images: Uses the picture element with custom WordPress sizes, delivering the right image for every device.
-
-🎨 3. Cutting-edge Front-End: Developed with TailwindCSS and TypeScript for reliable, modern and responsive interface.
-
-🎥 4. Video & Captions: Supports video galleries and captions, adding more depth to your content.
-
-🧹 5. Clean Database: Uses custom database tables, keeping your posts and meta tables clutter-free.
-
-🔗 6. API: Manage galleries programmatically with RESTful endpoints.
-
-Gallery 5cript—Built for the modern web! ✨ Download for free!
+Welcome to Gallery 5cript—the WordPress gallery plugin built from scratch in 2024, designed for the websites of today! 🚀<br>  
+<br>  
+✨ 1. Modern Dialog: Built-in dialog element for seamless interactions, accessibility, and SEO optimization.<br>  
+📸 2. Optimized Images: Uses the picture element with custom WordPress sizes, delivering the right image for every device.<br>  
+🎨 3. Cutting-edge Front-End: Developed with TailwindCSS and TypeScript for reliable, modern and responsive interface.<br>  
+🎥 4. Video & Captions: Supports video galleries and captions, adding more depth to your content.<br>  
+🧹 5. Clean Database: Uses custom database tables, keeping your posts and meta tables clutter-free.<br>  
+🔗 6. API: Manage galleries programmatically with RESTful endpoints.<br>  
+<br>  
+Gallery 5cript—Built for the modern web! ✨ Download for free!<br>  
+<br>
 
 LIVE DEMO: [Link Text](https://gallery.5cript.com/)
 
@@ -64,6 +72,7 @@ But why use dialog, you ask?
     - You can add your own custom CSS.
     - It has its own database tables, so it doesn't add extra load to the already heavily used post and meta tables. This also ensures that you can delete it without leaving any residue.
     - New: API
+    
 == Installation ==
  
 1. Upload the plugin folder to your /wp-content/plugins/ folder.
