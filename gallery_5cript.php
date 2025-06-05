@@ -4,9 +4,9 @@
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://gallery.5cript.com/
  * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.6.0
- * Requires PHP:      8.0
+ * Requires PHP:      8.1
  * Author:            Billy Basdras
  * Author URI:        https://www.linkedin.com/in/billybasdras/
  * License:           GPL v2 or later

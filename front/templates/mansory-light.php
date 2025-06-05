@@ -78,7 +78,7 @@ function gallery_5cript_mansory_light($gallery_id)
                 </div>
                 
     
-                <div class="g5-grid g5-justify-center g5-h-full">
+                <div class="g5-grid g5-justify-center g5-h-full g5-w-full">
                     <div class="g5-modal g5-flex g5-flex-row g5-flex-nowrap g5-items-center g5-min-w-[60px] g5-min-h-[60px]">
                         
                         <div class="g5-left-arrow g5-hidden md:g5-flex g5-cursor-pointer g5-w-12 g5-h-12 g5-rounded-full g5-justify-center g5-items-center">                  

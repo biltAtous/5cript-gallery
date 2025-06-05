@@ -102,12 +102,11 @@ else
 
                 $helper_render->create_gallery_card_backend($id['id']);
             }
-            echo '</section>';
         }
         else 
         {
             echo '<section class="g5-py-8">';
-                echo '<h4>No gallery yet ...</h4>';
-            echo '</section>';
+            echo '<h4>No gallery yet ...</h4>';
         }
+    echo '</section>';
 }

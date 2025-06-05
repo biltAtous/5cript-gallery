@@ -37,4 +37,6 @@ You need to prefix each class with g-5
 
 # changelog
 
+1.4.0 - UI improvements
+
 1.0.0 - initial commit (lightbox)
