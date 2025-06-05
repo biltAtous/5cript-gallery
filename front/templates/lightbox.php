@@ -69,7 +69,7 @@ function gallery_5cript_lightbox($gallery_id)
         </div>
 
         <section class="g5-gallery" id="g5-lightbox-modal-<?php echo esc_html( $gallery_id ) ?>">
-            <dialog class="g5-p-0 g5-pt-6 g5-h-full">
+            <dialog class="g5-p-0 g5-pt-6 g5-h-full g5-w-full">
                 <div class="g5-w-18 g5-h-18 g5-bg-white g5-fixed g5-rounded-full g5-top-10 g5-right-10 g5-cursor-pointer g5-flex g5-justify-center g5-items-center">               
                     <div class="g5-close-dialog g5-w-12 g5-h-12 g5-rounded-full g5-relative g5-flex g5-justify-center g5-items-center">                  
                         <div class="g5-w-[95%] g5-h-2 g5-rounded-full g5-bg-black g5-rotate-45 g5-absolute"></div>
@@ -77,7 +77,7 @@ function gallery_5cript_lightbox($gallery_id)
                     </div>
                 </div>
     
-                <div class="g5-grid g5-justify-center g5-h-full g5-w-full">
+                <div class="g5-grid g5-justify-center g5-h-full">
                     <div class="g5-modal g5-flex g5-flex-row g5-flex-nowrap g5-items-center g5-min-w-[60px] g5-min-h-[60px]">
                         
                         <div class="g5-left-arrow g5-hidden md:g5-flex g5-cursor-pointer g5-w-12 g5-h-12 g5-rounded-full g5-justify-center g5-items-center">                  
