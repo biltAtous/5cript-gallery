@@ -3,8 +3,8 @@
 Contributors: biltatous 
 Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.0
-Tested up to: 6.8.1
-Stable tag: 1.4.1
+Tested up to: 7.0.3
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 
 == Changelog ==
+
+= 1.4.2 =
+* Tested with WordPress 7.0.3
+* Improved compatibility with PHP 8.1–8.4.
 
 = 1.3.0 = 
 * Added plugin settings to disable front end scripts and styles. By default it's disabled.
