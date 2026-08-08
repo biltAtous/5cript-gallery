@@ -3,8 +3,8 @@
 Contributors: biltatous 
 Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.0
-Tested up to: 7.0.3
-Stable tag: 1.4.2
+Tested up to: 6.8.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,13 +104,20 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 == Changelog ==
 
-= 1.4.2 =
-* Tested with WordPress 7.0.3
-* Improved compatibility with PHP 8.1–8.4.
+= 2.0.1 = 
+* Tested with wp version 7.0.3
+* Tested with PHP 8.4
+
+= 2.0.0 = 
+* Refactored completely the templates to respect DRY principles.
+* Lazy Loading
+* Massively improved CSS in the front end
+* Added optional hoverover for images with captions
+* Duplicate gallery feature to facilitate i18ns
+* Edit title is now necessary
 
 = 1.3.0 = 
 * Added plugin settings to disable front end scripts and styles. By default it's disabled.
-
 
 = 1.2.0 = 
 * Added API endpoints to facilitate gallery management for decoupled applications. Available through plugin settings.

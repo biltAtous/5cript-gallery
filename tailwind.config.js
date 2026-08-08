@@ -16,5 +16,6 @@ module.exports = {
     extend: {},
   },
   plugins: [],
+  safelist: ['g5-text-white',]
 }
 

@@ -9,16 +9,30 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 require_once GALLERY_5CRIPT_PATH . 'helper.php';
 $helper = new Gallery_5cript_Helper();
 $helper_render = new Gallery_5cript_Helper_Render();
+
 if(isset( $_GET['id'] ) && $helper->gallery_id_exists( esc_html( sanitize_text_field( wp_unslash( $_GET['id'] ) ) ) ) ) {
-
-    echo '<h2>Edit Gallery</h2>';
-
-    echo '<a '.'href="'.esc_url( admin_url() .'admin.php?page='. GALLERY_5CRIPT_EDIT ).'"><-Back to the galleries</a>';
-  
     //case that has parameter so you get to edit the specific gallery
     $gallery_id =  sanitize_text_field( wp_unslash( $_GET['id'] ) );
 
+    $gallery_name = esc_html( $helper->get_gallery_title($gallery_id) );    
+    ?>
+    <div class="g5-my-4">
+    <label for="g5-gallery-title" class="g5-block g5-font-semibold g5-mb-2">Gallery Title</label>
+    <input 
+        type="text" 
+        id="g5-gallery-title" 
+        class="g5-w-full g5-max-w-md g5-border g5-rounded g5-p-2"
+        value="<?php echo esc_attr($gallery_name); ?>"
+    >
+</div>
+<?php
+
+
+    echo '<a '.'href="'.esc_url( admin_url() .'admin.php?page='. GALLERY_5CRIPT_EDIT ).'"><-Back to the galleries</a>';
+  
+    
     $image_objects = $helper->get_gallery_images_objects($gallery_id);
+    $show_caption = $helper->gallery_allows_overlay($gallery_id);
 
     ?>
         <section class="g5-p-8 g5-gallery-wrapper-admin" 
@@ -62,6 +76,12 @@ if(isset( $_GET['id'] ) && $helper->gallery_id_exists( esc_html( sanitize_text_f
             $helper_render->image_modal_admin();
         ?>        
             <div class="g5-w-full g5-block g5-p-8">
+                <div class="g5-my-4">
+                    <label class="g5-flex g5-items-center g5-gap-2">
+                        <input type="checkbox" id="g5-caption-toggle" <?php checked($show_caption, 1); ?>>
+                        <span>Enable caption overlay on hover (desktop only)</span>
+                    </label>
+                </div>
                 <details>
                     <summary class="g5-cursor-pointer">Add your CSS</summary>
                     <p>Only if you need some extra customization.</p>

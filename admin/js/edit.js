@@ -104,6 +104,20 @@ const deleteGalleryBtn = document.getElementById('g5-delete-gallery');
 const deleteGalleryCheckbox = document.getElementById('g5-delete-checkbox');
 
 
+const overlayCheckbox = document.getElementById('g5-caption-toggle');
+const galleryTitleInput = document.getElementById('g5-gallery-title');
+
+if (overlayCheckbox) {
+    overlayCheckbox.addEventListener('change', () => {
+        informSave();
+    });
+}
+if (galleryTitleInput) {
+    galleryTitleInput.addEventListener('input', () => {
+        informSave();
+    });
+}
+
 const distanceBetween = (x1, y1, x2, y2)=>{
     //pythagorian
     const gamma = Math.sqrt( ((y2-y1)**2) + ((x2-x1)**2) );
@@ -353,6 +367,8 @@ const sendImageData = () => {
     //jQuery ajax
 
     const toUpdate = gatherData(container);
+    const showCaptionOverlay = document.getElementById('g5-caption-toggle')?.checked ? 1 : 0;
+    const galleryTitle = galleryTitleInput ? galleryTitleInput.value : '';
 
     let passObj = {
         action : 'save_images',
@@ -361,9 +377,11 @@ const sendImageData = () => {
         type: getType(),
         cssArea: cssValue,
         galleryId: galleryWrapper.getAttribute('data-gallery-id'),
-        delete: bin
+        delete: bin,
+        captionOverlay: showCaptionOverlay,
+        galleryTitle: galleryTitle,
     }
-    //console.log(passObj)
+    // console.log(passObj)
 
     var ajax_url = edit_js_object.ajaxurl;
     jQuery.ajax({

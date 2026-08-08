@@ -161,20 +161,40 @@ class Gallery_5cript_Helper
     public function get_gallery_title($gallery_id)
     {
         global $wpdb;
-        $query = $wpdb->get_results(       
+        $table = $wpdb->prefix . 'gallery_5cript'; // use full table name here
+
+        $query = $wpdb->get_results(
             $wpdb->prepare(
-                " SELECT `name` 
-                FROM %s 
-                WHERE `id` 
-                LIKE %s  ", 
-                array($this->table_gallery,  $gallery_id)
-            ), 
+                "SELECT `name` FROM {$table} WHERE `id` = %d",
+                $gallery_id
+            ),
             ARRAY_A
         );
-        
-        $wpdb->flush();
-        return $query[0]['name'];
+
+        if (!empty($query)) {
+            return $query[0]['name'];
+        }
+
+        return null; // or a default fallback
     }
+
+    /**
+     * Update gallery title.
+     */
+    public function update_gallery_title($gallery_id, $new_title)
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'gallery_5cript';
+
+        return $wpdb->update(
+            $table,
+            ['name' => $new_title],
+            ['id' => $gallery_id],
+            ['%s'],
+            ['%d']
+        );
+    }
+
     /**
      * Get gallery type.
      */
@@ -476,6 +496,74 @@ class Gallery_5cript_Helper
         );
         $wpdb->flush();
     }
+    /**
+     *  Gets the option to apply or not the overaly effect
+     */
+    public function gallery_allows_overlay($gallery_id) {
+        global $wpdb;
+        $table = $wpdb->prefix . 'gallery_5cript';
+        
+        $value = $wpdb->get_var(
+            $wpdb->prepare("SELECT show_caption_overlay FROM $table WHERE id = %d", $gallery_id)
+        );
+
+        // Default to true if not found
+        return $value !== null ? (bool) $value : true;
+    }
+
+    /**
+     *  Updates the option to apply or not the overaly effect
+     */
+    public function update_gallery_option_caption_overlay($gallery_id, $enabled) {
+        global $wpdb;
+        $table = $wpdb->prefix . 'gallery_5cript';
+
+        return $wpdb->update(
+            $table,
+            ['show_caption_overlay' => $enabled ? 1 : 0],
+            ['id' => $gallery_id],
+            ['%d'],
+            ['%d']
+        );
+    }
+
+    /**
+     *  Updates the option to apply or not the overaly effect
+     */
+    public function duplicate_gallery($gallery_id) {
+        global $wpdb;
+
+        $table_gallery = $wpdb->prefix . 'gallery_5cript';
+        $table_media = $wpdb->prefix . 'gallery_5cript_media';
+
+        // 1. Duplicate gallery metadata
+        $gallery = $wpdb->get_row(
+            $wpdb->prepare("SELECT * FROM $table_gallery WHERE id = %d", $gallery_id),
+            ARRAY_A
+        );
+
+        if (!$gallery) return false;
+
+        unset($gallery['id']);
+        $gallery['name'] = $gallery['name'] . ' (Copy)';
+        $wpdb->insert($table_gallery, $gallery);
+        $new_gallery_id = $wpdb->insert_id;
+
+        // 2. Duplicate media items
+        $media_items = $wpdb->get_results(
+            $wpdb->prepare("SELECT * FROM $table_media WHERE gallery_id = %d", $gallery_id),
+            ARRAY_A
+        );
+
+        foreach ($media_items as $media) {
+            unset($media['id']);
+            $media['gallery_id'] = $new_gallery_id;
+            $wpdb->insert($table_media, $media);
+        }
+
+        return $new_gallery_id;
+    }
+
 }
 
 class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
@@ -603,6 +691,9 @@ class Gallery_5cript_Helper_Render extends Gallery_5cript_Helper
                 <p class="g5-text-sm"><?php echo '<i>Created at</i>: ' . esc_html( $created_at ) ?></p>
                 <p class="g5-text-sm g5-text-center"><?php echo '[gallery_shortcode id="'.esc_html( $gallery_id ). '"]'; ?></p>
             </div>
+
+            <a href="<?php echo admin_url('admin-post.php?action=gallery_5cript_duplicate&id=' . $gallery_id); ?>" class="button">Duplicate</a>
+
             <div class="g5-flex g5-justify-end g5-items-center">
                 <a href="?page=edit-gallery-5cript&id=<?php echo esc_html( $gallery_id ); ?>" class="button g5-max-w-[60px] g5-text-center">Edit</a>
             </div>

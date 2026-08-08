@@ -4,7 +4,7 @@
  * Plugin Name:       Gallery 5cript
  * Plugin URI:        https://gallery.5cript.com/
  * Description:       Create a frontend gallery utilizing the fully cross-browser supported <dialog> HTML element, which offers enhanced accessibility and SEO benefits. Additionally, it incorporates the <picture> HTML element to support responsive images, ensuring optimal image sizes based on your website's configuration. This approach minimizes network redundancies by adapting to the device's viewport. The gallery is built using Tailwind CSS and TypeScript, with a simple shortcode for easy implementation.
- * Version:           1.4.2
+ * Version:           2.0.1
  * Requires at least: 6.6.0
  * Requires PHP:      8.1
  * Author:            Billy Basdras
@@ -68,6 +68,7 @@ class Gallery_5cript_Plugin
         add_action('init', [$this, 'initialize_plugin_data']);
         add_action('wp_ajax_save_images', [$this, 'save_images']);
         add_action('delete_attachment', [$this, 'update_galleries_after_attachment_deletion']);    
+        add_action('admin_post_gallery_5cript_duplicate', [$this, 'gallery_5cript_duplicate_callback']);
 
     }
     /***
@@ -93,6 +94,7 @@ class Gallery_5cript_Plugin
             `name` VARCHAR(200) NOT NULL, 
             `type` VARCHAR(200) DEFAULT NULL,
             `css` LONGTEXT DEFAULT NULL,
+            `show_caption_overlay` TINYINT(1) DEFAULT 1,
             `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`)
         ) $charset_collate; ";
@@ -282,45 +284,65 @@ class Gallery_5cript_Plugin
     /**
      * Callback function for the gallery shortcode.
      */
+
     public function gallery_shortcode_callback($atts = [], $content = null, $tag = '')
     {
         $atts = array_change_key_case((array)$atts, CASE_LOWER);
-        ob_start();
-        include_once GALLERY_5CRIPT_PATH . 'front/templates/lightbox.php';
-        include_once GALLERY_5CRIPT_PATH . 'front/templates/dark.php';
-        include_once GALLERY_5CRIPT_PATH . 'front/templates/mansory-light.php';
-    
-        $gallery_atts = shortcode_atts(
-            [
-                'id' => null,
-            ], $atts, $tag
-        );
-        $gallery_id  = $gallery_atts['id'];
 
-        //in case user adds a gallery id that does not exist (anymore)
-        if( !$this->helper->gallery_id_exists($gallery_id) ){
-            echo '<h2>Gallery ID does not exist</h2>' ;
+        $gallery_atts = shortcode_atts([
+            'id' => null,
+        ], $atts, $tag);
+
+        $gallery_id = $gallery_atts['id'];
+
+        ob_start();
+
+        // Validate gallery existence
+        if (!$this->helper->gallery_id_exists($gallery_id)) {
+            echo '<h2>Gallery ID does not exist</h2>';
             return ob_get_clean();
         }
 
+        // Load gallery layout
         $type = $this->helper->get_gallery_type($gallery_id);
-        
-        if('lightbox' == $type ) {
-            esc_html(gallery_5cript_lightbox($gallery_id));
-        }else if('dark' == $type ) {
-            esc_html(gallery_5cript_dark($gallery_id));
-        }else if('mansory-light' == $type ) {
-            esc_html(gallery_5cript_mansory_light($gallery_id));
+
+        // Load layout file + function
+        $map = [
+            'lightbox'      => ['file' => 'lightbox.php',      'fn' => 'lightbox_template'],
+            'dark'          => ['file' => 'dark.php',          'fn' => 'dark_template'],
+            'mansory-light' => ['file' => 'mansory-light.php', 'fn' => 'mansory_light_template'],
+        ];
+
+        if (!isset($map[$type])) {
+            echo '<div>Invalid gallery layout type</div>';
+            return ob_get_clean();
         }
 
-        $css = $this->helper->get_gallery_css($gallery_id)[0]['css'];
-        if(!is_null($css) ) {
-            if(strlen($css) > 0 ) {
-                //add CSS only if it exists
-                wp_register_style( 'gallery_5cript_output_css_inline', false );
-                wp_enqueue_style( 'gallery_5cript_output_css_inline' );
-                wp_add_inline_style( 'gallery_5cript_output_css_inline', $css );
-            }
+        $layout = $map[$type];
+        $template_path = GALLERY_5CRIPT_PATH . 'front/templates/' . $layout['file'];
+
+        if (!file_exists($template_path)) {
+            echo '<div>Gallery layout template not found</div>';
+            return ob_get_clean();
+        }
+
+        include_once $template_path;
+
+        if (!function_exists($layout['fn'])) {
+            echo '<div>Render function not found</div>';
+            return ob_get_clean();
+        }
+
+        echo $layout['fn']($gallery_id);
+
+        // Inject custom CSS
+        $css_records = $this->helper->get_gallery_css($gallery_id);
+        $css = $css_records[0]['css'] ?? null;
+
+        if (!empty($css)) {
+            wp_register_style('gallery_5cript_output_css_inline', false);
+            wp_enqueue_style('gallery_5cript_output_css_inline');
+            wp_add_inline_style('gallery_5cript_output_css_inline', $css);
         }
 
         return ob_get_clean();
@@ -374,6 +396,16 @@ class Gallery_5cript_Plugin
             $query = $this->helper->change_gallery_type($type, $gallery_id);
         }
 
+        if (isset($_POST['captionOverlay']) && $gallery_id) {
+            $enabled = (int) sanitize_text_field( wp_unslash( $_POST['captionOverlay'] ) );
+            $this->helper->update_gallery_option_caption_overlay($gallery_id, $enabled);
+        }
+
+        if (isset($_POST['galleryTitle']) && $gallery_id) {
+            $title = sanitize_text_field( wp_unslash( $_POST['galleryTitle'] ) );
+            $this->helper->update_gallery_title($gallery_id, $title);
+        }
+
         if (empty($query) || $query == []) {
             wp_send_json(['success' => true]);
         }
@@ -417,6 +449,27 @@ class Gallery_5cript_Plugin
         }
 
     }
+
+    public function gallery_5cript_duplicate_callback() {
+        if (!current_user_can('manage_options')) {
+            wp_die('Unauthorized');
+        }
+
+        $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+        if (!$id) wp_die('Invalid ID');
+
+        $helper = new Gallery_5cript_Helper();
+        $new_id = $helper->duplicate_gallery($id);
+
+        if ($new_id) {
+            wp_redirect(admin_url('admin.php?page=' . GALLERY_5CRIPT_EDIT . '&id=' . $new_id));
+            exit;
+        }
+
+        wp_die('Duplication failed');
+    }
+
+
 }
 
 class Gallery_5cript_Settings
