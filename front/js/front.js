@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
     passIds();
+    const applySafariDialogFix = (dialog) => {
+        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        if (!isSafari) {
+            return;
+        }
+        dialog.classList.add('g5-safari-dialog');
+    };
     if (galleries) {
         galleries.forEach((gallery) => {
             const pictures = gallery.querySelectorAll('.g5-gallery picture');
@@ -61,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const dialog = gallery.querySelector('#' + gallery.id + ' dialog');
             if (dialog) {
+                applySafariDialogFix(dialog);
                 const closeButton = gallery.querySelector('.g5-close-dialog');
                 const previousImageBtn = gallery.querySelector('.g5-left-arrow');
                 const nextImageBtn = gallery.querySelector('.g5-right-arrow');

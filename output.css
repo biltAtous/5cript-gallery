@@ -78,12 +78,12 @@
   margin-bottom: 1rem;
 }
 
-.g5-mt-4{
-  margin-top: 1rem;
+.g5-mb-2{
+  margin-bottom: 0.5rem;
 }
 
-.g5-ml-2{
-  margin-left: 0.5rem;
+.g5-mt-4{
+  margin-top: 1rem;
 }
 
 .g5-block{
@@ -275,6 +275,10 @@
   word-break: break-all;
 }
 
+.g5-rounded{
+  border-radius: 0.25rem;
+}
+
 .g5-rounded-full{
   border-radius: 9999px;
 }
@@ -283,8 +287,16 @@
   border-radius: 0.5rem;
 }
 
+.g5-border{
+  border-width: 1px;
+}
+
 .g5-border-2{
   border-width: 2px;
+}
+
+.g5-bg-black\/60{
+  background-color: rgb(0 0 0 / 0.6);
 }
 
 .g5-bg-blue-200{
@@ -305,10 +317,6 @@
 .g5-bg-white{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
-}
-
-.g5-bg-black\/60{
-  background-color: rgb(0 0 0 / 0.6);
 }
 
 .g5-object-contain{
@@ -342,6 +350,11 @@
   padding: 2rem;
 }
 
+.g5-px-2{
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
 .g5-px-4{
   padding-left: 1rem;
   padding-right: 1rem;
@@ -350,11 +363,6 @@
 .g5-py-8{
   padding-top: 2rem;
   padding-bottom: 2rem;
-}
-
-.g5-px-2{
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
 }
 
 .g5-pt-6{
@@ -387,6 +395,10 @@
 .g5-text-xl{
   font-size: 1.25rem;
   line-height: 1.75rem;
+}
+
+.g5-font-semibold{
+  font-weight: 600;
 }
 
 .g5-italic{
@@ -622,6 +634,14 @@
   display: flex;
 }
 
+.g5-safari-dialog {
+  width: 90vw !important;
+  height: 90vh !important;
+  max-width: 90vw !important;
+  max-height: 90vh !important;
+  margin: auto !important;
+}
+
 .hover\:g5-shadow-none:hover{
   --tw-shadow: 0 0 #0000;
   --tw-shadow-colored: 0 0 #0000;
@@ -684,13 +704,5 @@
 @media (min-width: 1280px){
   .xl\:g5-grid-cols-5{
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-color-scheme: dark){
-  @media (min-width: 1024px){
-    .dark\:lg\:hover\:\[paint-order\:markers\]:hover{
-      paint-order: markers;
-    }
   }
 }

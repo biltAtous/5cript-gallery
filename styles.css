@@ -195,3 +195,11 @@
 .g5-drag-drop-element:hover div{
     display: flex;
 }
+
+.g5-safari-dialog {
+    width: 90vw !important;
+    height: 90vh !important;
+    max-width: 90vw !important;
+    max-height: 90vh !important;
+    margin: auto !important;
+}

@@ -4,7 +4,7 @@ Contributors: biltatous
 Tags: image, gallery, modal, dialog, popup
 Requires at least: 6.6
 Tested up to: 7.0.3
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ Even though the youtube-nocookie.com is used, aka "Enable privacy-enhanced mode"
 
 
 == Changelog ==
+
+= 2.1.0 =
+* Fixed a Safari-specific dialog rendering issue that could cause the gallery lightbox to appear as a horizontal strip.
+* Added Safari-specific lightbox sizing for improved cross-browser compatibility.
 
 = 2.0.1 = 
 * Tested with wp version 7.0.3
